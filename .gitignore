@@ -1,67 +1,136 @@
-# .gitignore — slep_idps (RAMA A: proyecto publico, datos versionados)
-# Los datos son agregados publicos de la Agencia de Calidad y se versionan
-# dentro del repo. Por eso NO se incluye el bloque de exclusion de datos.
+# =============================================================================
+# .gitignore común de la cartera (criterio único de versionado), versión 1.1
+# Fuente: herramientas_dev/plantillas/gitignore_cartera.txt. Aprobado por D-32;
+# criterio en POLITICA_PROYECTO.md §3 y §6.3. Llega a los proyectos con el
+# scaffold (v7) y con plantillas/98_alinear_gitignore.R.
+#
+# Este bloque es idéntico en todos los repositorios y no se edita en el
+# proyecto. Lo propio del proyecto va al final, en el bloque local, solo con
+# reglas de las clases N1 a N5 y una línea de motivo por regla.
+#
+# Nunca se ignoran aquí (POLITICA §3): código, documentación, CLAUDE.md,
+# .claude/ del proyecto, _archivo/, 50_documentacion/andamios/,
+# 50_documentacion/estructura/, las copias de los normativos ni los scripts de
+# diagnóstico. Lo que no debe publicarse y no es N1 a N5 sale a la raíz de
+# datos; la tabla de excepciones solo declara lo que se versiona o lo que una
+# regla N1 a N5 ya ignora (POLITICA §6.3).
+# =============================================================================
 
-# Credenciales
+# ===== N1 Datos (defensa en profundidad, también en proyectos públicos) =====
+# 20_insumos/ y 40_salidas/ viven en la raíz de datos en la rama B y en el
+# repositorio, ignoradas, en la rama A (POLITICA §6.2 y §8.2); aquí quedan
+# blindadas en las dos. Lo publicable se autoriza en
+# 50_documentacion/activa/50_datos_versionados_autorizados.md (R1) y se reabre
+# con una línea `!` en el bloque local.
+20_insumos/*
+!20_insumos/publico/
+20_insumos/publico/*
+!20_insumos/publico/ejemplos/
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+*.ods
+*.parquet
+*.feather
+*.arrow
+*.rds
+*.RData
+*.rda
+*.sav
+*.dta
+*.sqlite
+*.sqlite3
+*.db
+*.duckdb
+*.pbix
+*.ndjson
+*.jsonl
+# json y geojson no se ignoran por extensión: package.json o
+# .claude/settings.json son configuración (V3). Los json de datos los detienen
+# R1 del pre-push y el inventario.
+
+# Excepción de datos sintéticos o publicados tal cual (POLITICA §6.3): va
+# después de las extensiones porque gana el último patrón que calza.
+!20_insumos/publico/ejemplos/**
+
+# ===== N2 Credenciales (R2 del pre-push) =====
 .env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+!.env.plantilla
 .Renviron
+.dev.vars
+.netrc
+*.pem
+*.key
+*.p12
 *credentials*
 *secret*
-# Bloquea cualquier nombre con "token" (no solo credenciales). Si un
-# archivo legitimo (ej. tokens de diseno tipografico) colisiona,
-# renombrarlo para evitar el patron; no usar git add -f (P-GITIGNORE-TOKEN,
-# precedente s20).
 *token*
 *password*
 
-# Sistema
+# ===== N3 Entorno, dependencias y herramientas =====
 .Rproj.user/
+renv/library/
+renv/staging/
+renv/sandbox/
+node_modules/
+.venv/
+venv/
+__pycache__/
+.quarto/
+.wrangler/
+.astro/
+.vscode/
+.positron/
+.idea/
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+Claude outputs/
+# Nota: *.Rproj SÍ se versiona (ancla de here::here()).
+
+# ===== N4 Temporales =====
 .Rhistory
 .RData
-.vscode/
-.idea/
-.claude/
+.Ruserdata
 .DS_Store
 Thumbs.db
-# Nota: *.Rproj SI se versiona (ancla del proyecto; sin el, here::here() no
-# resuelve en otra maquina). Solo .Rproj.user/ se ignora.
-
-# Snapshots y backups locales
-_archivo/
 *.bak
+*.log
+*.tmp
+~$*
+.~lock.*
 
-# Outputs accidentales en raiz y scripts de diagnostico
-/*.docx
+# ===== N5 Salidas generadas reproducibles =====
+40_salidas/
+*_freeze/
+_site/
+# Renders accidentales en la raíz (los de un .qmd o .Rmd en otra carpeta van
+# al bloque local con su ruta).
+/*.html
 /*.pdf
+/*.docx
+
+# ===== Local del proyecto (solo N1 a N5; una línea de motivo por regla) =====
+# Heredadas del .gitignore anterior por 98_alinear_gitignore.R v1.1 (2026-12-08): revisar en el bloque 6 de la ordenación
+.claude/
+_archivo/
 diagnostico_*.md
 /verificar_*.R
 /listar_*.R
-
-# Intermedios scratch no reproducibles por el pipeline.
-# Los inventarios fueron generados por encargos one-off (s11); ningun script
-# del flujo (00_build.R, 30_procesamiento/) los regenera, por lo que no son
-# trazables y no se versionan. El resto de 40_salidas/intermedios/ (parquets
-# del pipeline: idps_largo, catalogo_idps, etc.) SI se versiona.
 40_salidas/intermedios/inventario_*.parquet
-
-# Outputs temporales
-*_freeze/
-.quarto/
 20_insumos/auxiliares/directorio_oficial_ee.csv
-
-# suitedoc: documentación interna (NO se publica desde el repo). El TEMA
-# (suite_estilos.css + fonts/ + assets/) SÍ se versiona junto a documentar.R e
-# inline_suite.R, para reproducir la suite desde el repo sin depender del paquete
-# suitedoc (copiar_tema) para el tema. Solo los HTML generados (base + *_standalone)
-# quedan gitignorados: son reproducibles con documentar.R / inline_suite.R.
 50_documentacion/suite/arquitectura_slep_idps.html
 50_documentacion/suite/arquitectura_general_slep_idps.html
 50_documentacion/suite/documentacion_proyecto_slep_idps.html
 50_documentacion/suite/documentacion_general_slep_idps.html
-
-# Gobernanza: viven en la knowledge base del Project, no en el repositorio.
-POLITICA_PROYECTO.md
-SETTINGS_Y_PROMPTS_OPERACIONALES.md
+# Retirada por 98_alinear_gitignore.R v1.1 (2026-12-08): POLITICA_PROYECTO.md (ignoraba copias mecánicas)
+# Retirada por 98_alinear_gitignore.R v1.1 (2026-12-08): SETTINGS_Y_PROMPTS_OPERACIONALES.md (ignoraba copias mecánicas)
 CLAUDE.md
-50_documentacion/activa/POLITICA_PROYECTO.md
-50_documentacion/activa/SETTINGS_Y_PROMPTS_OPERACIONALES.md
+# Retirada por 98_alinear_gitignore.R v1.1 (2026-12-08): 50_documentacion/activa/POLITICA_PROYECTO.md (ignoraba copias mecánicas)
+# Retirada por 98_alinear_gitignore.R v1.1 (2026-12-08): 50_documentacion/activa/SETTINGS_Y_PROMPTS_OPERACIONALES.md (ignoraba copias mecánicas)
