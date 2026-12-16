@@ -1,0 +1,7 @@
+tam=62538
+611
+primera=---
+salto_final=1
+fases=6
+esperados=75 faltantes_esperado=0 obtenidos=75
+j=1 j_sin_rellenar=0

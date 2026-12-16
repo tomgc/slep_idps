@@ -1,0 +1,3 @@
+pre-push: R1 archivo de datos sin autorizar: plantado.parquet (autoriza en 50_documentacion/activa/50_datos_versionados_autorizados.md o quitalo del commit)
+pre-push: 1 hallazgo(s); push RECHAZADO hacia origin.
+pre-push: escape declarado: git config hooks.cartera false (repo ajeno) o git push --no-verify (bajo tu responsabilidad).

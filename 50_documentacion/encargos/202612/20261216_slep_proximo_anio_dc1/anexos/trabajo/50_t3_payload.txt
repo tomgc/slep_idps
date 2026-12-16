@@ -1,0 +1,25 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+claves_iguales=1
+otras_claves=9
+otras_claves_distintas=0
+meta_igual_sin_fecha=1
+estab_filas_antes=9136
+estab_filas_despues=9136
+estab_mismas_filas_y_orden=1
+estab_columnas_sin_slep_identicas=1
+estab_con_slep_antes=2846
+estab_con_slep_despues=2846
+estab_slep_previo_cambiado=0
+estab_slep_asignado_nuevo=0
+estab_nuevo_fuera_de_rama=0
+comunas_con_slep_nuevo=0
+sleps_antes=45
+sleps_despues=45
+sleps_previos_intactos=1
+sleps_nuevos=0
+sleps_nuevos_codigos_distintos=0
+sleps_nuevos_anio=
+sleps_nuevos_fuera_de_rama=0
+sleps_nuevos_md5=d41d8cd98f00b204e9800998ecf8427e
+sleps_con_dos_anios=0
+codigo=0

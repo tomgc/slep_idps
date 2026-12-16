@@ -1,0 +1,18 @@
+ M 30_procesamiento/33_construir_catalogos.R
+ M 40_salidas/intermedios/catalogo_idps.parquet
+ M 40_salidas/intermedios/comunas_chile.parquet
+ M 40_salidas/intermedios/establecimientos_chile.parquet
+ M 40_salidas/intermedios/sleps_chile.parquet
+ M 50_documentacion/suite/documentar.R
+ M tests/verificar_motor.R
+?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/50_encargo.md
+?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/50_0_entorno_esperado.txt
+?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/50_33_construir_catalogos.R
+?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/50_avisos.awk
+?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/50_comparar_intermedios.R
+?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/50_comparar_payload.R
+?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/50_documentar.R
+?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/50_f0_repo.sh
+?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/50_rut_xlsx.R
+?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/50_verificar_motor.R
+?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_filtro/50_evaluacion.md
