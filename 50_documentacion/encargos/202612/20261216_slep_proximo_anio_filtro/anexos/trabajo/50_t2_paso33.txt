@@ -1,0 +1,31 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+
+======================================================================
+[2026-12-16 11:22:06] [run_all] [INFO] PASO 33 — Construir catalogos (territoriales + jerarquia IDPS)
+======================================================================
+[A1] Leyendo directorio oficial DEPURADO (publico)...
+    OK: 16768 filas.
+[A2] comunas_chile.parquet...
+    OK: 345 comunas.
+[A3] establecimientos_chile.parquet...
+    OK: 10945 establecimientos.
+[A4] sleps_chile.parquet...
+    OK: 47 SLEPs, 3140 establecimientos. Costa Central: CONCÓN, PUCHUNCAVÍ, QUINTERO, VIÑA DEL MAR.
+[B1] Catalogo jerarquico IDPS desde el corpus...
+    OK: 30 subdimensiones (22 EST con niveles e id, 8 sin niveles).
+    Textos de nivel por ciclo: 22 EST con texto basica+media; 6 de 2 niveles (sin 'Medio').
+
+=== 33_construir_catalogos.R: OK ===
+  comunas_chile.parquet:          345
+  establecimientos_chile.parquet: 10945
+  sleps_chile.parquet:            3140
+  catalogo_idps.parquet:          30
+[2026-12-16 11:22:07] [run_all] [INFO] Paso 33 OK en 0.5 s.
+
+======================================================================
+[2026-12-16 11:22:07] [run_all] [INFO] RESUMEN — ejecutados: 33
+[2026-12-16 11:22:07] [run_all] [INFO] Saltados (disponibles): 31, 32, 34, 35, 36
+[2026-12-16 11:22:07] [run_all] [INFO] Duracion total: 0.5 s.
+======================================================================
+Aviso:
+package 'fs' was built under R version 4.5.3 

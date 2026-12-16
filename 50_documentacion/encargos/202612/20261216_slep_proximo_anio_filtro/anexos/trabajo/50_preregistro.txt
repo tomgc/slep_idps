@@ -1,0 +1,53 @@
+# preregistro FASE -1
+lecturas previas: ninguna
+excepcion declarada: la llamada del testigo, la de las rutas y el testigo de permisos se registran despues de correr (escrito despues: arranque), segun el encargo (0.1).
+testigo (llamada del testigo, forma con envoltorio bash -c) (escrito despues: arranque)
+esperado: slep_idps
+obtenido: slep_idps
+rutas (escrito despues: arranque)
+esperado: una ruta impresa a la terminal
+obtenido: ruta impresa a la terminal (no se transcribe)
+testigo de permisos (escrito despues: arranque)
+esperado: escrito, leído y editado sin diálogo pendiente
+obtenido: escrito, leído y editado sin diálogo pendiente
+dato: inicio 2026-12-16T11:14:14-03:00
+paso 1 anexos: bash <TRABAJO>/50_fm1_anexos.sh > <TRABAJO>/50_fm1_anexos.txt (criterio)
+esperado: las 8 lineas de 4bis con sus md5, ninguna otra linea
+obtenido: 8 lineas, identicas a las de 4bis (md5 y rutas), ninguna otra linea (archivo 50_fm1_anexos.txt)
+F0 modelo (dato): el modelo que la sesion declara para si
+esperado: claude-opus-5-5
+obtenido: claude-opus-5-5
+F1 shell (criterio): bash -c 'uname -s | grep -c MINGW'
+esperado: 1
+obtenido: 1
+F2 R en una linea y su version (criterio): bash -c 'Rscript --no-init-file -e "cat(1 + 1, R.version[[\"minor\"]])" 2>/dev/null | tail -1'
+esperado: 2 5.2
+obtenido: 2 5.2
+F3 medir.R en la estacion (dato, tres): corrida de medir.R sobre el log de prueba; tres ultimas lineas del log de prueba; --revisar
+esperado: rc 0 y coincide: si a la terminal; ultimas lineas medir:, esperado: a-b, obtenido: a-b; revisar esperado: 1 | medidos: 1 | sin_medir: 0 | escrito_despues: 0 | obtenido: 1
+obtenido: rc 0 y coincide: si a la terminal; ultimas lineas (bloque de codigo en el log) medir: `bash <TRABAJO>/50_fm1_medir.sh`, esperado: a-b, obtenido: a-b; revisar esperado: 1 | medidos: 1 | sin_medir: 0 | escrito_despues: 0 | obtenido: 1
+F4 Rscript con renv, guarda y paquetes (dato, H3 decide): bash <TRABAJO>/50_fm1_rscript.sh
+esperado: fm1_paquetes=14
+obtenido: fm1_paquetes=14
+F5 copia de instalacion en seco (criterio): cp del 50_0_entorno_esperado.txt a <TRABAJO>/50_fm1_cp.txt y su md5
+esperado: d61ecdede7a7ab5109ce6ba82c9b62d4
+obtenido: d61ecdede7a7ab5109ce6ba82c9b62d4
+F6 checkout sin efecto (criterio): touch y git -c core.autocrlf=false checkout -- sobre 30_procesamiento/33_construir_catalogos.R con md5 igual a HEAD
+esperado: fm1_checkout=0 md5_despues=98a090d451865a0d7aae9dae4bf82cac
+obtenido: fm1_checkout=0 md5_despues=98a090d451865a0d7aae9dae4bf82cac
+F7a gancho en seco, calibracion (dato): forma de calibracion de 0.3 punto 9 con salida a <TRABAJO>/50_fm1_prepush_calibracion.txt
+esperado: 1
+obtenido: 1
+F7b gancho en seco, punta (dato): forma de la punta de 0.3 punto 9 con salida a <TRABAJO>/50_fm1_prepush.txt
+esperado: 0
+obtenido: 0
+F8 indexador en seco sobre este encargo (dato): bash <TRABAJO>/50_fm1_indexador.sh
+esperado: 0
+obtenido: 0
+F9 red de git (dato): bash -c 'set -o pipefail; GIT_TERMINAL_PROMPT=0 git ls-remote origin refs/heads/main | cut -c1-7; echo $?'
+esperado: 731b793 y 0
+obtenido: 731b793 y 0
+F10 entorno (criterio en las claves de la regla 3): bash <TRABAJO>/50_fm1_entorno.sh
+esperado: codigo=0 / var.HERRAMIENTAS_DEV_PATH: valida / var.CLAUDE_CODE_EFFORT_LEVEL: ausente / var.CLAUDE_CODE_SUBAGENT_MODEL: (se registra) / comparadas: 10 , difieren: 0
+obtenido: codigo=0 / var.HERRAMIENTAS_DEV_PATH: valida / var.CLAUDE_CODE_EFFORT_LEVEL: ausente / var.CLAUDE_CODE_SUBAGENT_MODEL: ausente / comparadas: 10 , difieren: 0
+dato: fin 2026-12-16T11:16:10-03:00

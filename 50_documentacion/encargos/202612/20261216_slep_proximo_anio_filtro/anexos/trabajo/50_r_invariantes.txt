@@ -1,0 +1,36 @@
+== candado1
+origin_main=731b793
+origin_reflog=2
+731b793
+0
+== candado2
+commits_fuera=0
+status_fuera=7
+== candado3
+payload_t2_existe=1
+== candado4
+datos_versionados=73
+rut_celdas=0
+== candado5
+comunas_chile_md5=addd251f2e2e6ee2fd9c1360cf73d4bc
+establecimientos_chile_md5=582320ff7b86ce7b944a9527fdde67c9
+catalogo_idps_md5=08efce089dead7752369c598b3491c55
+intermedios_commit=0
+== candado6
+medir.R c3431ee70224259d46c344a2629862ab 59c159066a5089c8710d45c25c9e32cc61829b46
+sonda_entorno.R 3155b83480cb30983b1edef1dbd0d30f 076855cea5d65a8dab3434c60018ac0ed9d79654
+98_indexar_encargos.R d9733df0ad5a3223cb56ceb6c807925b dc4ac165c37b72e80615df1b5916c15cb096a398
+pre-push c5b4842573081e2bf409cc78be72e5c7
+kit_modificados_total=0
+kit_head=70c054e
+== candado7
+atribucion=0
+cuerpo=0
+cuatro_digitos=0
+identidad=0
+== candado8
+anexos_iguales=0
+== candado9
+0
+0
+0
