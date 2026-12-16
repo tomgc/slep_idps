@@ -16,7 +16,7 @@
 #                que subdimensiones tienen niveles (solo actor EST) y cuantos.
 #
 # Insumos  : 20_insumos/auxiliares/directorio_oficial_ee_publico.csv
-#            20_insumos/auxiliares/listado_slep_2026.xlsx
+#            20_insumos/auxiliares/20261126_directorio_slep_total_comuna.xlsx
 #            20_insumos/auxiliares/referencias_idps/idps_corpus_conceptual.json
 #            10_utils/10_configuracion.R (crosswalk texto<->id)
 # Salidas  : 40_salidas/intermedios/comunas_chile.parquet
@@ -40,9 +40,18 @@ instalar_si_falta(c("readr", "readxl", "dplyr", "tidyr", "purrr", "tibble",
                     "stringr", "arrow", "jsonlite"))
 source(here::here("10_utils", "10_configuracion.R"))
 
-# Ultimo anio con datos vigente (corte del directorio): gobierna las ramas de
-# traspaso de SLEP (igual que el madre).
+# Ultimo anio con datos vigente (corte del directorio): gobierna la rama de
+# SLEP ya traspasados (COD_DEPE 6).
 ANIO_DATOS_VIGENTE <- 2025L
+
+# Anio en curso: gobierna la rama prospectiva (SLEP que asumen la educacion
+# hasta el anio siguiente, con sus establecimientos aun en COD_DEPE 1 o 2).
+# Constante con nombre, no la fecha del sistema: se actualiza a mano cada anio.
+ANIO_EN_CURSO <- 2026L
+if (as.integer(format(Sys.Date(), "%Y")) != ANIO_EN_CURSO) {
+  warning(sprintf("ANIO_EN_CURSO = %d, pero el anio del sistema es %s: revisa la constante.",
+                  ANIO_EN_CURSO, format(Sys.Date(), "%Y")), call. = FALSE)
+}
 
 dir_out <- here::here("40_salidas", "intermedios")
 if (!fs::dir_exists(dir_out)) fs::dir_create(dir_out, recurse = TRUE)
@@ -108,29 +117,42 @@ escribir_parquet_atomico(df_estab, "establecimientos_chile.parquet")
 message(sprintf("    OK: %d establecimientos.", nrow(df_estab)))
 
 # ---- sleps_chile.parquet (dos ramas: traspasados / prospectivos) ----
+# Fuente canonica SLEP x comuna: directorio de SLEP por comuna (2026-11-26).
+# El anio de traspaso es por comuna y se toma del anio de agno_mes_traspaso_educ
+# (decision de cartera D-C1, 2026-12-16: las comunas que postergaron siguen
+# municipales; igual en slep_simce_adecuado y slep_categoria_desempeno). Un SLEP
+# entra solo con las comunas que cumplen su rama.
 message("[A4] sleps_chile.parquet...")
 df_sleps_raw <- readxl::read_excel(
-  here::here("20_insumos", "auxiliares", "listado_slep_2026.xlsx"),
-  sheet = "Listado SLEP", col_types = "text"
+  here::here("20_insumos", "auxiliares", "20261126_directorio_slep_total_comuna.xlsx"),
+  sheet = "Sheet 1", col_types = "text"
 )
-cols_slep_req <- c("COD_SLEP", "NOMBRE_SLEP_FORMATO", "AGNO_TRASPASO_EDUC", "COD_COM_RBD")
-stopifnot("Faltan columnas en listado_slep_2026.xlsx" =
+cols_slep_req <- c("cod_slep", "nombre_slep_formato", "agno_mes_traspaso_educ", "cod_com_rbd")
+stopifnot("Faltan columnas en 20261126_directorio_slep_total_comuna.xlsx" =
             length(setdiff(cols_slep_req, names(df_sleps_raw))) == 0)
 
 df_slep_comunas <- df_sleps_raw |>
   dplyr::transmute(
-    cod_slep      = as.character(COD_SLEP),
-    nombre_slep   = NOMBRE_SLEP_FORMATO,
-    anio_traspaso = suppressWarnings(as.integer(AGNO_TRASPASO_EDUC)),
-    cod_com_rbd   = as.character(COD_COM_RBD)
+    cod_slep      = as.character(cod_slep),
+    nombre_slep   = nombre_slep_formato,
+    anio_traspaso = suppressWarnings(as.integer(sub("-.*$", "", agno_mes_traspaso_educ))),
+    cod_com_rbd   = as.character(cod_com_rbd)
   ) |>
   dplyr::distinct()
+stopifnot("Comuna repetida en el directorio de SLEP" =
+            !anyDuplicated(df_slep_comunas$cod_com_rbd))
+stopifnot("Anio de traspaso no numerico en el directorio de SLEP (D-C1)" =
+            !anyNA(df_slep_comunas$anio_traspaso))
 
+# Rama traspasados: COD_DEPE 6 en comunas con traspaso <= ANIO_DATOS_VIGENTE.
 comunas_traspasadas <- df_slep_comunas |>
   dplyr::filter(.data$anio_traspaso <= ANIO_DATOS_VIGENTE) |>
   dplyr::pull(cod_com_rbd) |> unique()
+# Rama prospectiva: COD_DEPE 1 o 2 en comunas con traspaso posterior al corte
+# del directorio y no posterior al anio siguiente al anio en curso.
 comunas_prospectivas <- df_slep_comunas |>
-  dplyr::filter(.data$anio_traspaso == ANIO_DATOS_VIGENTE + 1L) |>
+  dplyr::filter(.data$anio_traspaso > ANIO_DATOS_VIGENTE,
+                .data$anio_traspaso <= ANIO_EN_CURSO + 1L) |>
   dplyr::pull(cod_com_rbd) |> unique()
 
 df_dir_slep <- df_dir |>
@@ -147,6 +169,10 @@ df_sleps <- dplyr::inner_join(df_slep_comunas, df_dir_slep, by = "cod_com_rbd") 
   dplyr::select(cod_slep, nombre_slep, anio_traspaso, cod_com_rbd, nom_com_rbd, rbd, nom_rbd) |>
   dplyr::arrange(cod_slep, cod_com_rbd, rbd)
 stopifnot("Join SLEP x directorio devolvio 0 filas" = nrow(df_sleps) > 0)
+# anio_traspaso es etiqueta por SLEP en el motor: un solo valor por cod_slep.
+stopifnot("Un SLEP con mas de un anio_traspaso en sleps_chile" =
+            all(dplyr::summarise(df_sleps, n = dplyr::n_distinct(anio_traspaso),
+                                 .by = cod_slep)$n == 1L))
 escribir_parquet_atomico(df_sleps, "sleps_chile.parquet")
 cc <- df_sleps |> dplyr::filter(nombre_slep == "Costa Central") |> dplyr::distinct(nom_com_rbd)
 message(sprintf("    OK: %d SLEPs, %d establecimientos. Costa Central: %s.",

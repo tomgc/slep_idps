@@ -103,7 +103,7 @@ cfg$insumos <- list(
        d='Jerarquía indicador · dimensión · subdimensión · actor (4 &rarr; 11 &rarr; 30)<br><span class="code-sm">idps_corpus_conceptual.json</span><br>Fuente única de definiciones y niveles de desarrollo')
 )
 cfg$auxiliares <- list(
-  list(t='listado_slep_2026.xlsx', badge='xlsx',
+  list(t='20261126_directorio_slep_total_comuna.xlsx', badge='xlsx',
        d='Catálogo de Servicios Locales y sus comunas<br>Insumo de los catálogos territoriales (solo filtro)'),
   list(t='glosas IDPS', badge='xlsx',
        d='Diccionarios de códigos de indicador/dimensión/subdimensión<br>Homologación de esquema texto &rarr; id numérico')
