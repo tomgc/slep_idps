@@ -1,0 +1,20 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+comunas_chile_filas=345
+comunas_chile_contenido_igual=1
+comunas_chile_md5_igual=1
+establecimientos_chile_filas=10945
+establecimientos_chile_contenido_igual=1
+establecimientos_chile_md5_igual=1
+catalogo_idps_filas=30
+catalogo_idps_contenido_igual=1
+catalogo_idps_md5_igual=1
+sleps_columnas_iguales=1
+sleps_filas_head=3057
+sleps_filas_arbol=3057
+sleps_filas_head_intactas=1
+sleps_filas_nuevas=0
+sleps_slep_nuevos=0
+sleps_comunas_nuevas=0
+sleps_anios_nuevos=
+sleps_con_dos_anios=0
+codigo=0

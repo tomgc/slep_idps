@@ -1,0 +1,45 @@
+rama=main
+head=75017f7
+origin_main=731b793
+head_es_descendiente=0
+origin_reflog=2
+adelante=2
+stash=0
+status:  M 30_procesamiento/33_construir_catalogos.R
+status:  M 40_salidas/intermedios/catalogo_idps.parquet
+status:  M 40_salidas/intermedios/comunas_chile.parquet
+status:  M 40_salidas/intermedios/establecimientos_chile.parquet
+status:  M 40_salidas/intermedios/sleps_chile.parquet
+status:  M 50_documentacion/suite/documentar.R
+status:  M tests/verificar_motor.R
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/50_encargo.md
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/50_log.md
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/50_0_entorno_esperado.txt
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/50_33_construir_catalogos.R
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/50_avisos.awk
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/50_comparar_intermedios.R
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/50_comparar_payload.R
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/50_documentar.R
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/50_f0_repo.sh
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/50_rut_xlsx.R
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/50_verificar_motor.R
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_f0_h0.sh
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_f0_repo.txt
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_fm1_anexos.sh
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_fm1_anexos.txt
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_fm1_cp.txt
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_fm1_entorno.sh
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_fm1_entorno.txt
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_fm1_entorno_err.txt
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_fm1_indexador.sh
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_fm1_indexador.txt
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_fm1_medir.sh
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_fm1_medir_log.md
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_fm1_prepush.txt
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_fm1_prepush_calibracion.txt
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_fm1_rscript.sh
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_fm1_sed.sh
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_fm1_sed.txt
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_preregistro.txt
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_testigo.txt
+status: ?? 50_documentacion/encargos/202612/20261216_slep_proximo_anio_filtro/50_evaluacion.md

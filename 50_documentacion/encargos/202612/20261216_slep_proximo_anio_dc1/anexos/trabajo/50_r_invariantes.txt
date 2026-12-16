@@ -1,0 +1,40 @@
+== candado1
+731b793
+2
+731b793
+0
+== candado2
+0
+0
+== candado3
+otras_claves_distintas=0
+meta_igual_sin_fecha=1
+estab_columnas_sin_slep_identicas=1
+estab_slep_previo_cambiado=0
+sleps_previos_intactos=1
+== candado4
+73
+rut_celdas=0
+== candado5
+e365873904a205a1499447521fb4ee03
+84e476337e56cc7423ded97e7de2a948
+75d3d256bf6406c5ddea794bebc72437
+1
+== candado6
+medir.R c3431ee70224259d46c344a2629862ab 59c159066a5089c8710d45c25c9e32cc61829b46
+sonda_entorno.R 3155b83480cb30983b1edef1dbd0d30f 076855cea5d65a8dab3434c60018ac0ed9d79654
+98_indexar_encargos.R d9733df0ad5a3223cb56ceb6c807925b dc4ac165c37b72e80615df1b5916c15cb096a398
+pre-push c5b4842573081e2bf409cc78be72e5c7
+kit_modificados_total=0
+kit_head=70c054e
+== candado7
+0
+0
+0
+0
+== candado8
+anexos_iguales=0
+== candado9
+0
+0
+0

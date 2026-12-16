@@ -1,0 +1,7 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+control_dispara=1
+control_gemelo_en_falso=0
+hojas=1
+celdas_leidas=8746
+rut_celdas=0
+codigo=0

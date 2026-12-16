@@ -1,0 +1,3 @@
+bash -c 'H="$(git config --get --type=path core.hooksPath)"; printf "refs/heads/main %s refs/heads/main %s\n" "$(git rev-parse HEAD)" "$(git rev-parse origin/main)" | "$H/pre-push" origin simulacion > 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_r_prepush.txt 2>&1; echo $?'
+bash -c 'H="$(git config --get --type=path core.hooksPath)"; T="$(printf "100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tplantado.parquet\n" | git mktree --missing)"; printf "refs/heads/main %s refs/heads/main %s\n" "$T" 0000000000000000000000000000000000000000 | "$H/pre-push" origin simulacion > 50_documentacion/encargos/202612/20261216_slep_proximo_anio_dc1/anexos/trabajo/50_r_prepush_calibracion.txt 2>&1; echo $?'
+exit 0
