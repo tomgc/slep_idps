@@ -7,8 +7,8 @@ sesion_actual: v33
 ultima_actividad: 2026-10-07
 maneja_sensibles: false
 tipo_pendiente: nuevo
-sesion_abierta: false
-maquina: MacBook-Pro-de-Tomas.local
+sesion_abierta: true
+maquina: estacion_windows
 commit_cierre: 3727981
 traspaso_vigente: traspaso_cierre_v33.md
 cierre_incompleto: no
