@@ -1,0 +1,3 @@
+invalida 50_documentacion/encargos/202612/20261216_slep_proximo_anio_filtro: resultado_meta, resultado_meta
+  - resultado_meta: valor fuera de cumplida | parcial | no_cumplida
+  - resultado_meta: 'no cumplida' distinto del bloque J 'no_cumplida'
