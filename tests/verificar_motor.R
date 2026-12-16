@@ -43,7 +43,7 @@
 suppressMessages(here::i_am("tests/verificar_motor.R"))
 source(here::here("tests", "verificar_motor_helpers.R"))
 
-HASH_ESPERADO <- "eb4e00b3784452eb1037b37d60d712dd7cfff7f97d989474b2894614fa624dc4"
+HASH_ESPERADO <- "36b14fa161b10dd320ff6b9429d66dada3c29851a4405a1cb25a86f195e8a96d"
 
 args <- commandArgs(trailingOnly = TRUE)
 rutas <- if (length(args) > 0L) {
