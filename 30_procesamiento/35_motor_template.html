@@ -3616,26 +3616,39 @@ __FONTS_CSS__
     // entrada inicial recibe su identificador (sin tocar la dirección) y cada desplazamiento guarda la posición de la
     // entrada en curso.
     const entradaRef=useRef(null);
+    // s35: la selección de la ficha (establecimiento, nivel y vista) en curso, para los manejadores del historial,
+    // que se registran una sola vez y no ven el estado nuevo (S35-2). Se actualiza en cada render, más abajo.
+    const fichaRef=useRef({rbd:null,grado:null,vista:null});
+    // s35: la entrada inicial lleva además la selección de la ficha vacía (fichaRbd: null; al abrir, y al recargar, no
+    // hay establecimiento elegido: S35-1 y S35-2).
     useLayoutEffect(()=>{try{window.history.scrollRestoration="manual";}catch(e){}
-      let id=entradaActual();
-      if(!id){id=nuevaEntrada();try{window.history.replaceState({...(window.history.state||{}),posVista:id},"");}catch(e){}}
+      let id=entradaActual();if(!id) id=nuevaEntrada();
+      try{window.history.replaceState({...(window.history.state||{}),posVista:id,fichaRbd:null,fichaGrado:null,fichaVista:null},"");}catch(e){}
       entradaRef.current=id;POS_VISTA.set(id,window.scrollY);
       const alDesplazar=()=>{if(entradaRef.current)POS_VISTA.set(entradaRef.current,window.scrollY);};
       window.addEventListener("scroll",alDesplazar,{passive:true});return ()=>window.removeEventListener("scroll",alDesplazar);},[]);
     // Hacia adelante (la pantalla cambió y la dirección aún no la pide): entrada nueva, con su identificador, y la vista
     // nueva arriba, ya dibujada y antes de pintarse (useLayoutEffect: ningún cuadro se pinta en la posición vieja).
     useLayoutEffect(()=>{if(vistaDesdeDireccion()!==pantalla){const id=nuevaEntrada();
-      try{window.history.pushState({posVista:id},"",DIRECCION_VISTA[pantalla]);entradaRef.current=id;}catch(e){}
+      const f=fichaRef.current;
+      try{window.history.pushState({posVista:id,fichaRbd:f.rbd,fichaGrado:f.grado,fichaVista:f.vista},"",DIRECCION_VISTA[pantalla]);entradaRef.current=id;}catch(e){}
       window.scrollTo(0,0);if(entradaRef.current)POS_VISTA.set(entradaRef.current,window.scrollY);}},[pantalla]);
     // Atrás, Adelante, un enlace o la dirección escrita a mano: popstate o hashchange fijan la pantalla sin volver a
     // escribir la dirección y, con la vista ya dibujada (flushSync), se repone la posición guardada de esa entrada (si no
     // hay, arriba). Una entrada sin identificador (una dirección escrita a mano) lo recibe aquí; el popstate y el
     // hashchange de un mismo paso se atienden una sola vez.
     useEffect(()=>{const alCambiar=()=>{let id=entradaActual();
-        if(!id){id=nuevaEntrada();try{window.history.replaceState({...(window.history.state||{}),posVista:id},"");}catch(e){}}
+        if(!id){id=nuevaEntrada();const f=fichaRef.current;
+          try{window.history.replaceState({...(window.history.state||{}),posVista:id,fichaRbd:f.rbd,fichaGrado:f.grado,fichaVista:f.vista},"");}catch(e){}}
         if(id===entradaRef.current) return;
         entradaRef.current=id;
-        const fijar=()=>setPantalla(vistaDesdeDireccion());
+        // s35: si la entrada guarda la selección de la ficha (fichaRbd) y la dirección pide la ficha, se repone ese
+        // establecimiento con su nivel y su vista (o la invitación, si fichaRbd es null) (S35-2).
+        const st=window.history.state;
+        const conEE=!!st&&typeof st==="object"&&Object.prototype.hasOwnProperty.call(st,"fichaRbd");
+        const fijar=()=>{const v=vistaDesdeDireccion();setPantalla(v);
+          if(v==="ficha"&&conEE){const r=st.fichaRbd;setRbdSel(r);
+            if(r){setFichaGrado(g=>gradoValido(r,st.fichaGrado||g));if(st.fichaVista) setVistaFicha(st.fichaVista);}}};
         if(typeof ReactDOM!=="undefined"&&ReactDOM.flushSync) ReactDOM.flushSync(fijar); else fijar();
         window.scrollTo(0,POS_VISTA.get(id)||0);POS_VISTA.set(id,window.scrollY);};
       window.addEventListener("popstate",alCambiar);window.addEventListener("hashchange",alCambiar);
@@ -3644,6 +3657,22 @@ __FONTS_CSS__
     const fichaAnios=DATA.meta.grado_anios[fichaGrado]||[];
     const fichaAgno=fichaAnios[fichaAnios.length-1];
     const [vistaFicha,setVistaFicha]=useState("actual");
+    fichaRef.current={rbd:rbdSel,grado:fichaGrado,vista:vistaFicha};
+    // s35: cambiar de establecimiento dentro de la ficha (su buscador o el de la invitación) es un paso hacia adelante
+    // (S35-2, D-3 (b) de s34b): entrada nueva en el historial, con la misma dirección (#ficha) y la selección elegida
+    // en su estado, y la ficha arriba. Atrás vuelve al establecimiento anterior (o a la invitación), con su nivel y su
+    // vista, en la posición en que se dejó. Elegir el establecimiento que ya está abierto no crea entrada.
+    const [pasoFicha,setPasoFicha]=useState(0);
+    const elegirEnFicha=r=>{if(r===rbdSel) return;setRbdSel(r);setFichaGrado(gradoValido(r,fichaGrado));setPasoFicha(n=>n+1);};
+    useLayoutEffect(()=>{if(!pasoFicha) return;const id=nuevaEntrada();const f=fichaRef.current;
+      try{window.history.pushState({posVista:id,fichaRbd:f.rbd,fichaGrado:f.grado,fichaVista:f.vista},"",DIRECCION_VISTA.ficha);entradaRef.current=id;}catch(e){}
+      window.scrollTo(0,0);if(entradaRef.current)POS_VISTA.set(entradaRef.current,window.scrollY);},[pasoFicha]);
+    // s35: en la ficha, la entrada en curso guarda el nivel y la vista que se van eligiendo sin crear entrada, para que
+    // Atrás los reponga tal como se dejaron.
+    useEffect(()=>{if(pantalla!=="ficha"||!rbdSel) return;const st=window.history.state;
+      if(!st||typeof st!=="object"||st.posVista!==entradaRef.current||st.fichaRbd!==rbdSel) return;
+      if(st.fichaGrado===fichaGrado&&st.fichaVista===vistaFicha) return;
+      try{window.history.replaceState({...st,fichaGrado:fichaGrado,fichaVista:vistaFicha},"");}catch(e){}},[pantalla,rbdSel,fichaGrado,vistaFicha]);
     // Comparador (#31): abre EN BLANCO (0 chips) con la invitacion a agregar.
     const [cmpTerr,setCmpTerr]=useState([]);
     const [cmpGrado,setCmpGrado]=useState(grados.includes("4b")?"4b":grados[0]);
@@ -3879,9 +3908,9 @@ __FONTS_CSS__
               buscador + invitacion cuando no hay EE elegido. */}
           {pantalla==="ficha" && (rbdSel
             ? <Ficha rbd={rbdSel} grado={fichaGrado} agno={fichaAgno} grados={grados} gradosEE={gradosDe(rbdSel)} anios={fichaAnios}
-                     onGrado={setFichaGrado} vista={vistaFicha} onVista={setVistaFicha} onPickEE={r=>{setRbdSel(r);setFichaGrado(gradoValido(r,fichaGrado));}}/>
+                     onGrado={setFichaGrado} vista={vistaFicha} onVista={setVistaFicha} onPickEE={elegirEnFicha}/>
             : <div>
-                <EstabSearch onPick={r=>{setRbdSel(r);setFichaGrado(gradoValido(r,fichaGrado));}}/>
+                <EstabSearch onPick={elegirEnFicha}/>
                 <div className="screen-stub">
                   <div className="screen-stub-title">Panorama IDPS por establecimiento</div>
                   <div className="screen-stub-msg">Busca un establecimiento arriba (por nombre o RBD), o elígelo en <b>Panorama territorial</b> (clic en una tarjeta).</div>
