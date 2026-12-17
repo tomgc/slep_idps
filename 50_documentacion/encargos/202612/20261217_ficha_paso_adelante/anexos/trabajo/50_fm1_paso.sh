@@ -1,0 +1,4 @@
+NODE_PATH=../slep_servicio_educativo_regional/node_modules node 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/anexos/50_paso_ficha.js docs/index.html > 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/anexos/trabajo/50_fm1_paso.txt 2> 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/anexos/trabajo/50_fm1_paso_err.txt; c=$?; echo "codigo_node=$c"
+tr -d '\r' < 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/anexos/trabajo/50_fm1_paso.txt | grep -E '^navegador='
+tr -d '\r' < 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/anexos/trabajo/50_fm1_paso.txt | grep -E '^(r0_ficha_arriba|r0_atras_panorama_en_su_posicion|r1_eligio|r1_cambio_ee|r1_entradas_nuevas|r1_estado_con_ee|r1_atras_vuelve_ee1|r2_eligio|r2_entradas_nuevas|r4_nivel_repuesto|r4_vista_repuesta|peticiones_red|codigo)='
+exit 0

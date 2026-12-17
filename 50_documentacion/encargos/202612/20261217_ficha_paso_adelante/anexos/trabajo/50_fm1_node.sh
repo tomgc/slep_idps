@@ -1,0 +1,1 @@
+v="$(node --version 2>/dev/null | tr -d 'v\r')"; M="${v%%.*}"; r="${v#*.}"; m="${r%%.*}"; if [ -n "$M" ] && { [ "$M" -gt 22 ] || { [ "$M" -eq 22 ] && [ "$m" -ge 12 ]; }; }; then echo node_ok=1; else echo node_ok=0; fi; echo "node_version=$v"

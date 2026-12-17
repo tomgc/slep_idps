@@ -1,0 +1,3 @@
+bash 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/anexos/trabajo/50_r_privacidad.sh > 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/anexos/trabajo/50_l_privacidad.txt
+cat 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/anexos/trabajo/50_l_privacidad.txt
+exit 0

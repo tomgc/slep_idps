@@ -1,0 +1,10 @@
+echo "lineas=$(wc -l < 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/50_log.md)"
+echo "primera=$(head -1 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/50_log.md | tr -d '\r')"
+echo "termina_en_salto=$(tail -c 1 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/50_log.md | wc -l)"
+echo "fases=$(grep -c '^### FASE' 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/50_log.md)"
+echo "esperados=$(grep -c '^esperado:' 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/50_log.md)"
+echo "faltantes_esperado=$(grep -c '^- faltante: esperado de' 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/50_log.md)"
+echo "obtenidos=$(grep -c '^obtenido:' 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/50_log.md)"
+echo "bloque_j=$(grep -c '^## J' 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/50_log.md)"
+echo "j_sin_rellenar=$(grep -c '^(lo rellena FASE L)' 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/50_log.md)"
+exit 0

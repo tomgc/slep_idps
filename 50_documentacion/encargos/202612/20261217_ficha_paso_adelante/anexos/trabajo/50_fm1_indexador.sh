@@ -1,0 +1,1 @@
+bash -c 'Rscript --no-init-file "$HERRAMIENTAS_DEV_PATH/encargos_autonomos/98_indexar_encargos.R" --repo="$(git rev-parse --show-toplevel)" --anexo=50_documentacion/encargos/202612/20261217_ficha_paso_adelante/50_encargo.md > 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/anexos/trabajo/50_fm1_indexador.txt 2>&1; echo $?'

@@ -1,0 +1,59 @@
+# preregistro FASE -1
+lecturas previas: ninguna
+Excepción declarada (§0.1): la llamada del testigo, la de las rutas y el testigo de permisos se registran después de correrlos (escrito después: arranque).
+testigo (llamada con el envoltorio bash -c, diferencia (24)): bash -c 'B="$(basename "$(pwd -P)")"; if [ "$(cygpath -m "$(pwd -P)")" = "$(git rev-parse --show-toplevel)" ] && [ "$B" = slep_idps ]; then mkdir -p 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/anexos/trabajo && echo "$B"; else echo "detenido:$B"; fi' (escrito después: arranque)
+esperado: slep_idps
+obtenido: slep_idps (escrito después: arranque)
+rutas: bash -c 'cygpath -m "$(pwd -P)"' (escrito después: arranque)
+esperado: una ruta impresa a la terminal
+obtenido: ruta impresa a la terminal (no se transcribe) (escrito después: arranque)
+testigo de permisos: <TRABAJO>/50_testigo.txt escrito con la línea testigo, leído y editado a testigo editado (escrito después: arranque)
+esperado: escrito, leído y editado sin diálogo pendiente
+obtenido: escrito, leído y editado sin diálogo pendiente (escrito después: arranque)
+dato: inicio 2026-12-17T11:12:44-03:00
+paso 1, anexos: bash <TRABAJO>/50_fm1_anexos.sh > <TRABAJO>/50_fm1_anexos.txt (leído con la herramienta de lectura)
+esperado: las 5 líneas de §4bis con sus md5 (d61ecded… 50_0_entorno_esperado.txt, 81fb4b42… 50_35_motor_template.html, 222da17b… 50_avisos.awk, 646a9c84… 50_f0_repo.sh, 2c3ee8b5… 50_paso_ficha.js), ninguna otra línea
+obtenido: las 5 líneas de §4bis, md5 iguales (d61ecdede7a7ab5109ce6ba82c9b62d4, 81fb4b42d276b440e9ad3f3410a0da10, 222da17b5da987b21d3cacebe46a25e7, 646a9c845607379fa6f0799bf513764a, 2c3ee8b5ec409a47776696a514314a4c), ninguna otra línea
+F0, modelo (dato): el modelo que la sesión declara para sí
+esperado: claude-opus-5-5
+obtenido: claude-opus-5-5
+F1, shell (criterio): bash -c 'uname -s | grep -c MINGW'
+esperado: 1
+obtenido: 1
+F2, R en una línea y su versión (criterio): bash -c 'Rscript --no-init-file -e "cat(1 + 1, R.version[[\"minor\"]])" 2>/dev/null | tail -1'
+esperado: 2 5.2
+obtenido: 2 5.2
+F3, medir.R en la estación (dato, las tres): Rscript --no-init-file "$HERRAMIENTAS_DEV_PATH/encargos_autonomos/medir.R" --log=<TRABAJO>/50_fm1_medir_log.md --esperado='a-b' --comando='bash <TRABAJO>/50_fm1_medir.sh'; las tres últimas líneas del log de prueba; medir.R --revisar=<TRABAJO>/50_fm1_medir_log.md
+esperado: rc 0 y coincide: si a la terminal / medir:, esperado: a-b y obtenido: a-b / esperado: 1 | medidos: 1 | sin_medir: 0 | escrito_despues: 0 | obtenido: 1
+obtenido: rc 0 y coincide: si / las tres últimas líneas del log de prueba: ` medir: `bash <TRABAJO>/50_fm1_medir.sh``, ` esperado: a-b`, ` obtenido: a-b` / esperado: 1 | medidos: 1 | sin_medir: 0 | escrito_despues: 0 | obtenido: 1
+F4, Rscript con renv, la guarda y los paquetes (dato): bash <TRABAJO>/50_fm1_rscript.sh
+esperado: fm1_paquetes=14
+obtenido: fm1_paquetes=14
+F5, copia de instalación en seco (criterio): bash -c 'cp -- <EXP>/anexos/50_0_entorno_esperado.txt <TRABAJO>/50_fm1_cp.txt && md5sum <TRABAJO>/50_fm1_cp.txt | cut -d" " -f1'
+esperado: d61ecdede7a7ab5109ce6ba82c9b62d4
+obtenido: d61ecdede7a7ab5109ce6ba82c9b62d4
+F6a, gancho en seco, calibración (dato): forma de calibración de §0.3 punto 7 con la salida a <TRABAJO>/50_fm1_prepush_calibracion.txt
+esperado: 1
+obtenido: 1
+F6b, gancho en seco, punta (dato): forma de la punta de §0.3 punto 7 con la salida a <TRABAJO>/50_fm1_prepush.txt
+esperado: 0
+obtenido: 0
+F7, indexador en seco sobre este encargo (dato): bash <TRABAJO>/50_fm1_indexador.sh
+esperado: 0
+obtenido: 0
+F8, red de git (dato): bash -c 'set -o pipefail; GIT_TERMINAL_PROMPT=0 git ls-remote origin refs/heads/main | cut -c1-7; echo $?'
+esperado: 09c3e27 / 0
+obtenido: 09c3e27 / 0
+F9, entorno (criterio en las claves de la regla 3): bash <TRABAJO>/50_fm1_entorno.sh (sonda_entorno.R con el comando de H4, salidas a <TRABAJO>/50_fm1_entorno.txt y _err.txt, lectura con tr '|' ',')
+esperado: codigo=0 / var.HERRAMIENTAS_DEV_PATH: valida / var.CLAUDE_CODE_EFFORT_LEVEL: ausente / var.CLAUDE_CODE_SUBAGENT_MODEL: (se registra) / comparadas: 10 , difieren: 0
+obtenido: codigo=0 / var.HERRAMIENTAS_DEV_PATH: valida / var.CLAUDE_CODE_EFFORT_LEVEL: ausente / var.CLAUDE_CODE_SUBAGENT_MODEL: ausente / comparadas: 10 , difieren: 0
+F10, los dos sed -i en seco (criterio): bash <TRABAJO>/50_fm1_sed.sh
+esperado: 0 / 1
+obtenido: 0 / 1
+F11a, node (criterio en node_ok; node_version dato): bash <TRABAJO>/50_fm1_node.sh
+esperado: node_ok=1 / node_version=(se registra)
+obtenido: node_ok=1 / node_version=26.13.0 (previsto 26.5.0 en §1: premisa refutada, dato; no detiene)
+F11b, calibración de <PASO> sobre el motor publicado (criterio, salvo navegador): medir.R sobre el log de prueba con --timeout=590 y --comando='bash <TRABAJO>/50_fm1_paso.sh'
+esperado: codigo_node=0 / navegador=(se registra) / r0_ficha_arriba=1 / r0_atras_panorama_en_su_posicion=1 / r1_eligio=1 / r1_cambio_ee=1 / r1_entradas_nuevas=0 / r1_estado_con_ee=0 / r1_atras_vuelve_ee1=0 / r2_eligio=1 / r2_entradas_nuevas=0 / r4_nivel_repuesto=0 / r4_vista_repuesta=0 / peticiones_red=0 / codigo=0
+obtenido: codigo_node=0 / navegador=chrome / r0_ficha_arriba=1 / r0_atras_panorama_en_su_posicion=1 / r1_eligio=1 / r1_cambio_ee=1 / r1_entradas_nuevas=0 / r1_estado_con_ee=0 / r1_atras_vuelve_ee1=0 / r2_eligio=1 / r2_entradas_nuevas=0 / r4_nivel_repuesto=0 / r4_vista_repuesta=0 / peticiones_red=0 / codigo=0 (medir.R: rc 0, coincide: no solo por navegador, que es dato; las demás claves iguales)
+dato: fin 2026-12-17T11:15:08-03:00
