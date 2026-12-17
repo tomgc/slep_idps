@@ -1,0 +1,6 @@
+?? 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/50_encargo.md
+?? 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/anexos/50_0_entorno_esperado.txt
+?? 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/anexos/50_35_motor_template.html
+?? 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/anexos/50_avisos.awk
+?? 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/anexos/50_f0_repo.sh
+?? 50_documentacion/encargos/202612/20261217_ficha_paso_adelante/anexos/50_paso_ficha.js

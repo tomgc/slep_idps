@@ -1,0 +1,2 @@
+r1: Error: Execution context was destroyed, most likely because of a navigation.
+r2: Error: Execution context was destroyed, most likely because of a navigation.
