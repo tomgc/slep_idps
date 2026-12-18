@@ -15,7 +15,7 @@
 > anteriores; un error se corrige con una entrada nueva. La numeración global es
 > permanente y no se reinicia.
 >
-> **Versión:** consolidado a v33 (2026-10-07). **Total reconciliado: 201 cambios.**
+> **Versión:** consolidado a v34 (2026-12-18). **Total reconciliado: 207 cambios.**
 
 ---
 
@@ -78,7 +78,8 @@ distinguibles que el titular pidió, no como cada commit técnico.
 | 32 | v31 | 9 | 161–169 | Opus 5.5 | Cuatro pendientes menores de s31, IDPS 2025 definitivos y la ruta de interfaz (tabla del comparador, foco del modal, rótulo del estado, contraste §5.6), todo desplegado |
 | 33 | v32 | 24 | 170–193 | Opus 5.5 | pendientes de v31 cerrados, matriz de usabilidad entre motores y sus adopciones (sin red, exportación SVG y PNG, verificador, direcciones), todo desplegado |
 | 34 | v33 | 8 | 194–201 | Opus 5.5 | Atrás y posición por vista, cabecera con el logo del servicio, fuentes de marca que cargan, gobCL Bold y verificador de fuentes, todo desplegado |
-| **Total** | | **201** | **1–201** | | |
+| 35 | v34 | 6 | 202–207 | Opus 5.5 | Filtro SLEP D-C1 publicado, ficha con paso hacia adelante y criterios, orientación y lienzo de «Avances y alertas» |
+| **Total** | | **207** | **1–207** | | |
 
 > **Nota de reconciliación A22 (sesión 14):** las sesiones 1–9 mantuvieron
 > numeración global verificable y taxonomía recalculada en cada cierre (total 83
@@ -92,7 +93,7 @@ distinguibles que el titular pidió, no como cada commit técnico.
 
 ---
 
-## Clasificación temática (actualizada a v33, sobre 201 cambios)
+## Clasificación temática (actualizada a v34, sobre 207 cambios)
 
 > Taxonomía orgánica heredada de v09 (10 categorías), con dos categorías nuevas
 > que emergen al consolidar v10–v14. Categorías mutuamente excluyentes por
@@ -104,15 +105,15 @@ distinguibles que el titular pidió, no como cada commit técnico.
 | Infraestructura y scaffold | 5 | 2% | Estructura canónica, stubs, git, repo remoto, orquestador run_all |
 | Gobernanza de datos | 6 | 3% | Verificación sensibilidad, decisión Rama A, depuración directorio, ignore, gitignore inventarios scratch |
 | Visualización / diseño — motor base/datos | 14 | 7% | Prototipo, motor base, nacional, GSE eje, drill-down, estética, radares, evolución, EntityModal |
-| Visualización / diseño — rediseño UI | 71 | 35% | Rediseño 3 pantallas, auditoría de fidelidad, lote de corrección, barras vista histórica, pestaña SLEP, rampa de niveles + separador de dimensión (P-PALETA-v2), tanda s19 de 9 ítems UI/UX del motor (#111–119: ancla GSE primaria, signo %, definición abierta, techo 100, realce año vigente, media móvil, grados por EE, modal multiselección, botón comparador), lote UI directo s20 (#121–130: leyenda redundante, comunas por SLEP, nivel seleccionado, nombre completo rcard, definición estática, leyenda subdim, preliminar/significancia, comparador nombre/Territorio), s21 (#131–133: polígono GSE en el radar, texto del bloque azul, leyenda duplicada), s22 (#135–140: alto de barras, leyenda media móvil, tope comparador 4→10, color sin-diferencia, señalética sigdif temporal, etiqueta externa segmentos finos) y s23 (#142–144: anclas del indicador en una fila, etiquetas del radar sin colisión, eliminación del rótulo "Mirada integral") y s25 (#145–147: valor de la media móvil en la vista histórica, distancia vs GSE en el tooltip de indicador, señalética «·» para años históricos sin comparación publicada) |
+| Visualización / diseño — rediseño UI | 73 | 35% | Rediseño 3 pantallas, auditoría de fidelidad, lote de corrección, barras vista histórica, pestaña SLEP, rampa de niveles + separador de dimensión (P-PALETA-v2), tanda s19 de 9 ítems UI/UX del motor (#111–119: ancla GSE primaria, signo %, definición abierta, techo 100, realce año vigente, media móvil, grados por EE, modal multiselección, botón comparador), lote UI directo s20 (#121–130: leyenda redundante, comunas por SLEP, nivel seleccionado, nombre completo rcard, definición estática, leyenda subdim, preliminar/significancia, comparador nombre/Territorio), s21 (#131–133: polígono GSE en el radar, texto del bloque azul, leyenda duplicada), s22 (#135–140: alto de barras, leyenda media móvil, tope comparador 4→10, color sin-diferencia, señalética sigdif temporal, etiqueta externa segmentos finos) y s23 (#142–144: anclas del indicador en una fila, etiquetas del radar sin colisión, eliminación del rótulo "Mirada integral") y s25 (#145–147: valor de la media móvil en la vista histórica, distancia vs GSE en el tooltip de indicador, señalética «·» para años históricos sin comparación publicada) |
 | Perfilado / exploración de datos | 4 | 2% | Censo, mapa de cobertura, lectura utils madre, diagnóstico P4 |
 | Limpieza / deuda técnica | 23 | 11% | P1-P2, commits atómicos, consolidación 20_insumos, gobernanza s5, fix encoding, higiene andamios, renombrado de glosas, snapshot escáner, reorganización del directorio (P-ORG), consolidación del backlog a v16/107 (#108), tokenización tipográfica a 7 tokens --fs-* (P-TIPOGRAFIA, #120, s20), jerarquía `.axis-lab.b` por peso (#134, s22, cierra REVISAR s20) |
-| Documentación conceptual / contenido | 10 | 5% | Corpus dual IDPS, niveles por ciclo, reconciliación, serialización de textos de nivel, P-meta, texto "qué refleja un puntaje alto" por indicador (#141, s22, nivel indicador desde el corpus) |
-| Pipeline / motor (código productivo) | 11 | 5% | Catálogos (33), lectura/normalización (34), exposición anio_traspaso (35), carga histórica 2014–2019, serie histórica server-side |
+| Documentación conceptual / contenido | 11 | 5% | Corpus dual IDPS, niveles por ciclo, reconciliación, serialización de textos de nivel, P-meta, texto "qué refleja un puntaje alto" por indicador (#141, s22, nivel indicador desde el corpus) |
+| Pipeline / motor (código productivo) | 12 | 6% | Catálogos (33), lectura/normalización (34), exposición anio_traspaso (35), carga histórica 2014–2019, serie histórica server-side |
 | Saneamiento / calidad de datos de presentación | 23 | 11% | Auditoría FASE I, correcciones H1-H8, tildes, dependencia vigente, saneamiento de nombres, bugfix dedup de establecimientos por RBD (#93, s12) |
 | Deploy / publicación | 9 | 4% | Deploy Pages inicial, republicaciones, verificación byte a byte docs/, deploys s9–s14 |
 | Verificación / auditoría (independiente) | 10 | 5% | Auditoría de integración histórica, censo de valores, fidelidad censal del build, auditoría de decimales nativos |
-| Decisión / gobernanza de producto | 4 | 2% | Decisión de ponderación, decisión H-FID-2 (dependencia vigente), decisión de paleta del folleto |
+| Decisión / gobernanza de producto | 6 | 3% | Decisión de ponderación, decisión H-FID-2 (dependencia vigente), decisión de paleta del folleto |
 | Documentación de proyecto (suite/política) | 4 | 2% | Suite `suitedoc` (4 HTML, v14) + P-DOC-RENDER (HTML autocontenidos + tema versionado, v15) + saneamiento del paquete `suitedoc` con inlining offline integrado (#109, v17) + regeneración de la suite como 4 standalone offline y retiro de `inline_suite.R` (#110, v17) |
 | Exportación de datos | 7 | 3% | sacar del motor, como archivo, lo que la pantalla ya dibuja, para que el equipo lo abra fuera de la herramienta. Ejemplo del proyecto: #154, CSV del comparador con los filtros vigentes, en formato Excel español. Se crea porque las tres entradas no son presentación (no cambian lo que se ve) ni pipeline (no tocan el dato), y meterlas en "Visualización / diseño — rediseño UI" habría engordado la categoría que ya está en observación por umbral con entradas que no son suyas. |
 
@@ -268,6 +269,13 @@ mockups y la decisión de contraste.
 - **#199** — **Instrumentos de s34c guardados fuera de `/tmp`**, en `_archivo/instrumentos/s34c/` con un `LEEME.md`, sin versionar.
 - **#200** — **El verificador revisa las fuentes embebidas**: una línea por archivo que falla sin caras, con saltos o espacios en `url(data:…)` o con un base64 que no decodifica a un OpenType entero.
 - **#201** — **gobCL Bold embebida**: lo que la interfaz pide en negrita sale en la Bold y no en la Heavy; el generador se detiene si falta una fuente.
+- **Sesión 35** (2026-12-16 / 2026-12-18): cambios **202–207** (detalle en v34 §4 y en los 3 expedientes de `50_documentacion/encargos/202612/`; cubre los encargos `20261216_slep_proximo_anio_filtro` (congelado), `20261216_slep_proximo_anio_dc1` y `20261217_ficha_paso_adelante`, sin traspaso intermedio). Filtro SLEP D-C1 publicado, ficha con paso hacia adelante y criterios, orientación y lienzo de «Avances y alertas»:
+- **#202** — **Filtro SLEP por año de traspaso (D-C1)**: el año de cada comuna sale de `agno_mes_traspaso_educ` y el filtro muestra los nueve SLEP que reciben establecimientos en 2027, sin Chacabuco ni Los Viñedos; publicado junto a los productos hermanos y revisado en el sitio.
+- **#203** — **Cambiar de establecimiento en la ficha es un paso hacia adelante**: entrada nueva con `#ficha` y la ficha arriba; Atrás repone el anterior con su nivel, su vista y su posición. Resuelve s34b D-3 (S35-2).
+- **#204** — **Criterios de «Avances y alertas» de idps**: alerta por indicador bajo su GSE, prioridades crítica, alta y seguimiento, avances, unidad por establecimiento y grado (D1 a D3), cambio frente a la evaluación anterior y denominador con los excluidos visibles.
+- **#205** — **Orientación de uso de la sección**, alineada al material de formación en uso de datos del Área: cuáles indicadores, años rotulados, lenguaje de apoyo, referencia nacional por grado, panel con el Modelo de uso de datos de la Agencia y prácticas por indicador.
+- **#206** — **Lienzo aprobado de «Avances y alertas»**: resumen en párrafos que se adaptan a cualquier territorio, marcador amarillo claro, marcas por indicador con leyenda y recuadro emergente, bloque fijo al hacer scroll y panel desplegable; fija la norma común de los tres productos.
+- **#207** — **Decisiones sobre las dudas abiertas de s34** (S35-1 a S35-6): recarga arriba, paso hacia adelante en la ficha, bancos de prueba por estación, convención del puntero, instrumentos solo en el expediente y la Heavy 900 sin cambios.
 
 
 ---
@@ -561,3 +569,14 @@ mockups y la decisión de contraste.
 - **Reclasificaciones:** ninguna.
 - **Lectura:** La sesión empieza validando y termina en identidad visual; el hallazgo de más peso (fuentes que nunca cargaron) salió de medir un cambio estético, y quedó cubierto por el verificador para que no vuelva.
 - **Verificación de cuadre (cuatro totales):** suma de la columna N° de la tabla temática = **201** (5+6+14+71+4+23+10+11+23+9+10+4+4+7); correlativo global (detalle cronológico, último #201) = **201**; fila Total del resumen estadístico = **201**; encabezado del archivo = v33/**201**. Los cuatro cuadran. Suma de porcentajes redondeados: 97%.
+
+## Delta del backlog (consolidación v34)
+
+> Integra **s35** (sesión 35; tres encargos autónomos bajo un solo traspaso, v34, sin traspaso intermedio: `20261216_slep_proximo_anio_filtro`, congelado, su relanzamiento `20261216_slep_proximo_anio_dc1` y `20261217_ficha_paso_adelante`). Verificado contra el detalle cronológico (último #201 a v33). Sexto cierre instrumentado del repositorio (`cierre_sesion_autonomo_cc_v20.md`).
+
+- **s35: +6 entradas** (202–207). Foco: Filtro SLEP D-C1 publicado, ficha con paso hacia adelante y criterios, orientación y lienzo de «Avances y alertas». Total 201 → **207**.
+- **Clasificación (reparto de autoría):** #202 → "Pipeline / motor (código productivo)"; #203 → "Visualización / diseño — rediseño UI"; #204 → "Decisión / gobernanza de producto"; #205 → "Documentación conceptual / contenido"; #206 → "Visualización / diseño — rediseño UI"; #207 → "Decisión / gobernanza de producto". "Pipeline / motor (código productivo)" 11 → **12**; "Visualización / diseño — rediseño UI" 71 → **73**; "Decisión / gobernanza de producto" 4 → **6**; "Documentación conceptual / contenido" 10 → **11**.
+- **Categorías nuevas:** ninguna.
+- **Reclasificaciones:** ninguna.
+- **Lectura:** La sesión sube el peso de las decisiones de producto, que preparan la sección común de alertas de los tres productos.
+- **Verificación de cuadre (cuatro totales):** suma de la columna N° de la tabla temática = **207** (5+6+14+73+4+23+11+12+23+9+10+6+4+7); correlativo global (detalle cronológico, último #207) = **207**; fila Total del resumen estadístico = **207**; encabezado del archivo = v34/**207**. Los cuatro cuadran. Suma de porcentajes redondeados: 99%.
