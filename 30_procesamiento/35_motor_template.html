@@ -818,6 +818,107 @@ __FONTS_CSS__
     :focus,:focus-visible{outline:none !important;}
     .cmp-tscroll,.vt-scroll{overflow:visible !important;}
   }
+  /* s36: pestaña «Avances y alertas» (D-S35-E; norma común §4 bis del diseño de los productos hermanos).
+     Resumen en párrafos con marcador; tarjetas; tabla con bloque fijo bajo la barra de pantallas (--al-top,
+     medida en el cliente); panel «Cómo usar esta lista» desplegable. Sin mayúsculas sostenidas. */
+  .al{display:flex;flex-direction:column;gap:24px;padding-top:16px;}
+  .al-ctl{background:var(--panel);border:1px solid var(--linea);border-top:3px solid var(--azul);border-radius:9px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;}
+  .al-ctl-g{display:flex;align-items:center;gap:12px;}
+  .al-ctl-lab{font-weight:700;font-size:15px;color:var(--gris);}
+  .al-terr{font:inherit;font-size:16px;font-weight:500;color:#23303A;background:#FFFFFF;border:1px solid #E4DCC6;border-radius:5px;padding:6px 12px;min-width:210px;text-align:left;cursor:pointer;}
+  .al-seg{display:inline-flex;background:#F4E9CC;border:1px solid #E4DCC6;border-radius:5px;padding:2px;gap:2px;}
+  .al-seg-b{border:0;background:transparent;padding:6px 13px;font:inherit;font-size:16px;font-weight:500;color:var(--gris);border-radius:3px;cursor:pointer;min-height:36px;}
+  .al-seg-b.on{background:#FFFFFF;color:var(--azul);font-weight:700;box-shadow:0 1px 0 rgba(28,18,18,.05);}
+  .al-head{display:flex;flex-direction:column;gap:14px;}
+  .al-titulo{margin:4px 0 0;font-family:var(--font-display);font-size:28px;font-weight:800;letter-spacing:-0.01em;color:var(--azul);line-height:1.1;}
+  .al-apoyo{margin:0;font-size:17px;line-height:1.55;}
+  .al-resumen{background:#FFFDF7;border:1px solid #E4DCC6;border-radius:9px;padding:18px 24px;display:flex;flex-direction:column;gap:14px;}
+  .al-resumen p{margin:0;padding:0 .32em;font-size:16px;line-height:1.7;}   /* el margen del marcador queda dentro del párrafo */
+  .al-mark{padding:.14em .32em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:#FFF3C4;color:#23303A;font-weight:inherit;}
+  .al-bloque{display:flex;flex-direction:column;gap:10px;}
+  .al-h3{margin:0;font-size:18px;font-weight:700;color:var(--azul);}
+  .al-h3.av{color:#0062A0;}
+  .al-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+  @media (max-width:720px){ .al-cards{grid-template-columns:1fr;} }
+  .al-card{font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:14px 16px;background:#FFFDF7;color:#23303A;border:1px solid #E4DCC6;border-radius:9px;}
+  .al-card.av{border-color:#0062A0;}
+  .al-card.grave{background:#CE112C;border-color:#CE112C;color:#FFFFFF;}
+  .al-card.on{box-shadow:0 0 0 3px #0062A0;border-color:#0062A0;}
+  .al-card-n{font-size:36px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;}
+  .al-card.av .al-card-n{color:#0062A0;}
+  .al-card-t{font-size:14px;line-height:1.3;font-weight:700;}
+  .al-card-d{font-size:12px;line-height:1.4;color:var(--gris);}
+  .al-card.grave .al-card-d{color:#FFFFFF;opacity:.9;}
+  .al-nota{margin:0;font-size:14px;color:var(--gris);}
+  .al-pill{font:inherit;background:#FFFFFF;border:1px solid #8A7F68;border-radius:9999px;padding:6px 14px;font-size:14px;font-weight:600;color:#23303A;cursor:pointer;min-height:36px;}
+  .al-stk{position:sticky;top:var(--al-top,0px);z-index:4;background:var(--cream);padding:14px 0 0;display:flex;flex-direction:column;gap:10px;}
+  .al-barra{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;min-height:40px;}
+  .al-estado{font-size:14px;color:#23303A;}
+  .al-acc{display:flex;gap:10px;align-items:center;}
+  /* Leyenda (D-S36-5): una grilla de dos filas con las mismas columnas, para que los textos de las dos filas empiecen en la
+     misma columna; cada marca en una caja de 30 px, centrada (decisión del titular del 2026-12-18). El relleno inferior
+     se ajusta midiendo la tinta en una captura, no la caja de la línea (alineamiento vertical, misma decisión). */
+  .al-ley{background:#FFFDF7;border:1px solid #E4DCC6;border-radius:8px;padding:10px 14px 9px;display:grid;
+    grid-template-columns:max-content repeat(4,max-content);justify-content:start;align-items:center;gap:8px 16px;font-size:13px;line-height:1.3;}
+  .al-ley-k{font-weight:700;color:var(--azul);}
+  .al-ley-b{color:#3F4A52;}
+  .al-ley-ayuda{margin:-2px 0 0;font-size:13px;color:var(--gris);}
+  .al-lg.n{border-style:dashed;}
+  @media (max-width:1240px){ .al-ley{grid-template-columns:max-content repeat(2,max-content);} .al-ley-k{grid-column:1;} .al-lgi{white-space:normal;} }
+  @media (max-width:900px){ .al-ley{display:flex;flex-wrap:wrap;gap:8px 16px;} .al-ley-k{flex-basis:100%;} .al-lgi{min-width:0;} }
+  .al-lgi{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;}
+  .al-lg{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:22px;box-sizing:border-box;border:1px solid #E4DCC6;border-radius:4px;background:#FFFFFF;font-weight:700;font-size:12px;color:#5F6A78;}
+  .al-lg.b{color:#CE112C;background:#FBE3E6;border-color:#F3B9C1;}
+  .al-lg.a{color:#1E6EA9;background:#E2F0FB;border-color:#B7D7F0;}
+  .al-thead{display:grid;grid-template-columns:25% 10% 8% 9% 19% 15% 7% 7%;align-items:center;background:#F4E9CC;border:1px solid #E4DCC6;border-radius:9px 9px 0 0;}
+  .al-thead span{padding:12px 10px;font-size:14px;font-weight:700;color:#23303A;text-align:center;line-height:1.25;}
+  .al-thead span.izq{text-align:left;}
+  .al-tbw{background:#FFFFFF;border:1px solid #E4DCC6;border-top:0;border-radius:0 0 9px 9px;}
+  .al-tb{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;}
+  .al-tb td,.al-tb th{padding:12px 10px;border-bottom:1px solid #E4DCC6;text-align:center;vertical-align:middle;font-size:14px;font-weight:400;color:#23303A;}
+  .al-tb tr:last-child td,.al-tb tr:last-child th{border-bottom:0;}
+  .al-tb .izq{text-align:left;}
+  .al-tb .nw{white-space:nowrap;}
+  .al-sub{display:block;margin-top:4px;font-size:12px;color:var(--gris);}
+  .al-tipo{display:block;font-weight:600;}
+  .al-lnk{font:inherit;font-weight:600;color:#0062A0;background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:2px;}
+  .al-tag{display:inline-block;padding:3px 10px;border-radius:9999px;font-size:12px;font-weight:600;white-space:nowrap;}
+  .al-tag.critica{background:#CE112C;color:#FFFFFF;}
+  .al-tag.alta{background:#FBE3E6;color:#9E0D22;}
+  .al-tag.seguimiento{background:#F4E9CC;color:#23303A;}
+  .al-tag.av{background:#FFFFFF;color:#00314F;box-shadow:inset 0 0 0 1px #0062A0;}
+  .al-mks{display:inline-flex;gap:4px;}
+  .al-mk{position:relative;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:36px;height:26px;padding:0 5px;border-radius:4px;font-size:12px;line-height:1.2;font-weight:700;border:1px solid #E4DCC6;background:#FFFFFF;color:#5F6A78;cursor:help;}
+  .al-mk.b{color:#CE112C;background:#FBE3E6;border-color:#F3B9C1;}
+  .al-mk.a{color:#1E6EA9;background:#E2F0FB;border-color:#B7D7F0;}
+  .al-mk.n{border-style:dashed;}
+  .al-tip{display:none;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:300px;z-index:6;text-align:left;background:#0A3A5C;color:#FFF6E0;border-radius:8px;padding:12px 14px;font-size:13px;font-weight:400;line-height:1.45;box-shadow:0 6px 18px rgba(10,58,92,.25);}
+  .al-tip b{display:block;font-size:14px;margin-bottom:4px;}
+  .al-tip .d{display:block;margin-top:6px;opacity:.85;}
+  .al-mk:hover .al-tip,.al-mk:focus .al-tip,.al-mk.abierta .al-tip{display:block;}
+  .al-vacio{padding:18px;color:var(--gris);font-size:14px;}
+  .al-mas{display:flex;justify-content:center;}
+  @media (max-width:1180px){ .al-tabla{overflow-x:auto;} .al-tabla .al-thead,.al-tabla .al-tbw{min-width:1080px;} .al-stk{position:static;} }
+  .al-uso{background:#EEF3F7;border:1px solid #D4E2EC;border-radius:9px;padding:16px 22px;color:#23303A;}
+  .al-uso summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .al-uso summary::-webkit-details-marker{display:none;}
+  .al-uso .chev{transition:transform .15s;}
+  .al-uso[open] .chev{transform:rotate(180deg);}
+  .al-uso-t{display:flex;flex-direction:column;gap:2px;}
+  .al-uso-t b{font-size:18px;font-weight:700;color:var(--azul);}
+  .al-uso-t span{font-size:14px;color:#3D5566;}
+  .al-uso-v{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#0062A0;white-space:nowrap;}
+  .al-uso-c{margin-top:14px;padding-top:14px;border-top:1px solid #D4E2EC;display:flex;flex-direction:column;gap:12px;font-size:15px;}
+  .al-uso-c p{margin:0;}
+  .al-uso-c ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;}
+  .al-uso-c h4{margin:4px 0 0;font-size:16px;font-weight:700;color:var(--azul);}
+  .al-uso-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;font-size:14px;}
+  @media (max-width:720px){ .al-uso-g{grid-template-columns:1fr;} }
+  .al-uso-g i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;}
+  .al-notas{font-size:14px;color:var(--gris);display:flex;flex-direction:column;gap:8px;}
+  .al-notas p{margin:0;}
+  .al-notas b{color:#23303A;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 </style>
 </head>
 <body>
@@ -849,6 +950,10 @@ __FONTS_CSS__
     const DATA = JSON.parse(pako.inflate(
       Uint8Array.from(atob("__JSON_DATA__"), c => c.charCodeAt(0)), { to: "string" }));
     window.__tDecode = performance.now() - window.__t0;
+    // s36 (D-S36-2): bloque de «Avances y alertas» en su propio marcador, fuera del payload de siempre
+    // (su hash §8.2 no cambia). Las reglas y los textos vienen de R (10_utils/10_alertas.R); el motor solo los muestra.
+    const ALERTAS_B64 = "__ALERTAS_DATA__";
+    const ALERTAS = JSON.parse(pako.inflate(Uint8Array.from(atob(ALERTAS_B64), c => c.charCodeAt(0)), { to: "string" }));
     // Header dinamico: cobertura real de anios desde el dato (no el literal estatico).
     (function(){var c=DATA.meta.cobertura_anios,el=document.getElementById("cob-anios");
       if(c&&el)el.textContent=c.min+"–"+c.max;})();
@@ -3544,6 +3649,197 @@ __FONTS_CSS__
       </div>);
   }
 
+  // ===== s36: pestaña «Avances y alertas» (D-S35-A a D-S35-E; D-S36-1 a D-S36-5) =====
+  // Las reglas, la clase de cada fila, su detalle y los textos del resumen vienen de R (10_utils/10_alertas.R, bloque
+  // ALERTAS): aquí solo se acota por territorio y nivel (con pasaTerr, como el resto del motor), se cuentan las filas
+  // para las tarjetas y se dibuja. Ninguna regla se calcula en el motor.
+  const AL_GRADOS=ALERTAS.meta.grados;                       // grados de la pestaña (D-S36-1: 4° básico y 2° medio)
+  const AL_NIVEL=ALERTAS.meta.nivel;                         // grado -> "basica" | "media"
+  const AL_ULT=ALERTAS.meta.ultima, AL_ANT=ALERTAS.meta.anterior;
+  const AL_NIVELES=[["todos","Todos"],["basica","Básica"],["media","Media"]];
+  const AL_POR_TRAMO=50;                                     // filas por tramo de la tabla (D-S35-E)
+  const AL_GLIFO={b:"▼",a:"▲",s:"=",n:"·"};
+  const AL_EST={b:"Bajo su GSE",a:"Sobre su GSE",s:"Sin diferencia significativa con su GSE",n:"Sin comparación con su GSE"};
+  // Año común de los grados, o null si difieren (entonces los textos dicen «la evaluación anterior»).
+  const alAnioComun=m=>{const v=[...new Set(AL_GRADOS.map(g=>m[g]))];return v.length===1?v[0]:null;};
+  const AL_A=alAnioComun(AL_ANT), AL_Y=alAnioComun(AL_ULT);
+  const AL_FRENTE=AL_A!=null?"frente a "+AL_A:"frente a la evaluación anterior";
+  const AL_K={
+    salio:{av:true,ord:1,t:"Salió de alerta",tp:"Salieron de alerta",
+      desc:"Algún indicador bajo su GSE en "+(AL_A!=null?AL_A:"la evaluación anterior")+" y ninguno en "+(AL_Y!=null?AL_Y:"la última")},
+    subio:{av:true,ord:2,t:"Subió "+AL_FRENTE,tp:"Subieron "+AL_FRENTE,desc:"Subida significativa en 2 o más indicadores "+AL_FRENTE},
+    sobre:{av:true,ord:3,t:"Sobre su GSE",tp:"Sobre su GSE",desc:"2 o más indicadores sobre lo esperado para su GSE, y ninguno bajo"},
+    critica:{ord:4,t:"Prioridad crítica",prio:"Crítica",desc:"Los 4 indicadores bajo lo esperado para su grupo socioeconómico",grave:true},
+    alta:{ord:5,t:"Prioridad alta",prio:"Alta",desc:"2 o 3 de los 4 indicadores bajo su GSE"},
+    seguimiento:{ord:6,t:"Seguimiento",prio:"Seguimiento",desc:"1 de los 4 indicadores bajo su GSE"}};
+  const AL_FILAS=(()=>{const F=ALERTAS.filas,out=[];
+    for(let i=0;i<F.rows;i++) out.push({rbd:F.rbd[i],g:F.g[i],k:F.k[i],b:F.b[i],s:F.s[i],m:F.m[i],pr:F.pr[i],dg:F.dg[i],det:F.det[i]});
+    return out;})();
+  // Indicadores en el orden del catálogo, con su letra, color y dimensiones (para la leyenda y los recuadros).
+  const alOracion=t=>{const x=String(t||"").toLowerCase();return x.charAt(0).toUpperCase()+x.slice(1);};
+  const AL_IND=[...DATA.indicadores].sort((a,b)=>a.id-b.id).map(d=>({id:d.id,l:(d.corto||d.nombre||"?").charAt(0).toUpperCase(),
+    nom:alOracion(d.nombre),color:d.color,
+    dims:"Dimensiones: "+DATA.dimensiones.filter(x=>x.id_ind===d.id).map(x=>{const n=String(x.nombre||"");return n.charAt(0).toLowerCase()+n.slice(1);}).join("; ")+"."}));
+  // Clave del resumen: la misma que arma R (tipo|código|dependencia); el foco es su SLEP.
+  const alClave=t=>{const dep=t.dep||"";
+    if(t.kind==="foco") return "slep|"+SLEP_FOCO+"|"+dep;
+    if(t.kind==="nacional") return "nacional|CL|"+dep;
+    return t.kind+"|"+t.cod+"|"+dep;};
+  const alEstadoTxt=(ch,pr,dg)=>{
+    if(ch==="n"||pr==="") return AL_EST.n+(pr===""?".":": "+pr+" puntos.");
+    const d=Number(dg),ad=Math.abs(d);
+    const rel=d===0?"igual al promedio de su GSE":ad+(ad===1?" punto ":" puntos ")+(d<0?"bajo":"sobre")+" el promedio de su GSE";
+    return AL_EST[ch]+": "+pr+" puntos, "+rel+".";};
+  const alNomGrado=g=>DATA.meta.grados[g]||g;
+  const alParrafo=(p,i)=>{const seg=Array.isArray(p)?p:[p];
+    return <p key={i}>{seg.map((t,j)=>j%2?<mark key={j} className="al-mark">{t}</mark>:<React.Fragment key={j}>{t}</React.Fragment>)}</p>;};
+
+  function filasAlertasCSV(vis){
+    const cab=["Establecimiento","RBD","Comuna","Grado","Año","Prioridad","Avance o alerta","Detalle"]
+      .concat(AL_IND.map(d=>"Frente a su GSE: "+d.nom)).concat(["Indicadores bajo su GSE","Indicadores sobre su GSE"]);
+    return [cab].concat(vis.map(r=>{const e=est[r.rbd],K=AL_K[r.k];
+      return [nomEE(e),r.rbd,comNom(e.cod_com),alNomGrado(r.g),AL_ULT[r.g],K.av?"Avance":K.prio,K.av?K.t:r.b+" de 4 bajo su GSE",r.det]
+        .concat(r.m.split("").map(ch=>AL_EST[ch])).concat([numCSV(r.b),numCSV(r.s)]);}));
+  }
+
+  function AlertasPantalla({terr,terrTxt,depNom,onTerritorio,onQuitarDep,onVolverFoco,nivel,onNivel,filtro,onFiltro,cuantos,onMas,onAbrir}){
+    const [abierta,setAbierta]=useState(null);   // marca con el recuadro abierto por toque o teclado
+    useEffect(()=>{const nav=document.querySelector(".app-nav"),raiz=document.documentElement;
+      const medir=()=>raiz.style.setProperty("--al-top",(nav?nav.offsetHeight:0)+"px");
+      medir(); if(!nav||typeof ResizeObserver==="undefined") return;
+      const ro=new ResizeObserver(medir); ro.observe(nav); return ()=>ro.disconnect();},[]);
+    const clave=alClave(terr);
+    const parrafos=(ALERTAS.resumen[clave]||ALERTAS.vacio)[nivel]||[];
+    const enNivel=useMemo(()=>AL_FILAS.filter(r=>(nivel==="todos"||AL_NIVEL[r.g]===nivel)&&est[r.rbd]&&pasaTerr(est[r.rbd],terr))
+      .sort((x,y)=>AL_K[x.k].ord-AL_K[y.k].ord||AL_GRADOS.indexOf(x.g)-AL_GRADOS.indexOf(y.g)||y.b-x.b||y.s-x.s
+        ||nomEE(est[x.rbd]).localeCompare(nomEE(est[y.rbd]),"es")||(x.rbd<y.rbd?-1:x.rbd>y.rbd?1:0)),[terr,nivel]);
+    const vis=filtro?enNivel.filter(r=>r.k===filtro):enNivel;
+    const nE=l=>new Set(l.map(r=>r.rbd)).size;
+    const unidad=l=>nE(l)===l.length?(l.length===1?"establecimiento":"establecimientos")
+      :(l.length===1?"fila":"filas")+" ("+fmt(nE(l))+(nE(l)===1?" establecimiento)":" establecimientos)");
+    const nVis=Math.min(cuantos,vis.length),quedan=vis.length-nVis;
+    const estado=vis.length===0?(filtro?"Ningún establecimiento de este territorio está en esta tarjeta.":"Ningún establecimiento de este territorio tiene un avance o una alerta.")
+      :(quedan>0||filtro)?"Mostrando "+fmt(nVis)+" de "+fmt(vis.length)+" "+unidad(vis)+(filtro?" de esta tarjeta":" con avance o alerta, avances primero")
+      :vis.length===1?"Mostrando el único establecimiento con avance o alerta"
+      :"Mostrando "+(nE(vis)===vis.length?"los ":"las ")+fmt(vis.length)+" "+unidad(vis)+" con avance o alerta, avances primero";
+    const tarjeta=k=>{const n=enNivel.filter(r=>r.k===k).length,K=AL_K[k];
+      return <button key={k} className={"al-card"+(K.av?" av":"")+(K.grave?" grave":"")+(filtro===k?" on":"")}
+        aria-pressed={filtro===k} onClick={()=>onFiltro(filtro===k?null:k)}>
+        <span className="al-card-n">{fmt(n)}</span>
+        <span className="al-card-t">{K.av?(n===1?K.t:K.tp):K.t}</span>
+        <span className="al-card-d">{K.desc}</span></button>;};
+    const nomArchivo="idps_avances_alertas_"+slugArchivo(terrTxt+(depNom?" "+depNom:""))+"_"+nivel+(filtro?"_"+filtro:"")+".csv";
+    return (<div className="al">
+      <section className="al-ctl" aria-label="Territorio y nivel">
+        <div className="al-ctl-g"><span className="al-ctl-lab">Territorio</span>
+          <button className="al-terr" onClick={onTerritorio} aria-label={"Territorio: "+terrTxt+". Cambiar territorio o dependencia"}>{terrTxt} ▾</button></div>
+        <div className="al-ctl-g"><span className="al-ctl-lab">Nivel</span>
+          <div className="al-seg" role="group" aria-label="Nivel">{AL_NIVELES.map(([k,l])=>
+            <button key={k} className={"al-seg-b"+(nivel===k?" on":"")} aria-pressed={nivel===k} onClick={()=>onNivel(k)}>{l}</button>)}</div></div>
+        {(terr.dep||(SLEP_FOCO!=null&&terr.kind!=="foco")) && <div className="picker-extra">
+          {terr.dep && <span className="sel-chip"><span className="k">Dependencia</span> {depNom} <button onClick={onQuitarDep} aria-label="Quitar la dependencia del territorio">✕</button></span>}
+          {SLEP_FOCO!=null && (terr.kind!=="foco"||terr.dep) && <button className="sel-link" onClick={onVolverFoco}>volver a {SLEP_FOCO_NOM}</button>}
+        </div>}
+      </section>
+
+      <div className="al-head">
+        <h2 className="al-titulo">Avances y alertas en {terrTxt}{depNom?" ("+depNom.toLowerCase()+")":""}</h2>
+        <p className="al-apoyo">Esta lista sirve para orientar el apoyo y reconocer lo que mejoró. La comparación es con establecimientos de similar grupo socioeconómico: una alerta indica dónde orientar el apoyo, no un juicio sobre la comunidad.</p>
+      </div>
+
+      <section className="al-resumen" aria-label="Resumen del territorio">{parrafos.map(alParrafo)}</section>
+
+      <div className="al-bloque">
+        <h3 className="al-h3 av">Avances</h3>
+        <div className="al-cards" role="group" aria-label="Filtrar la tabla por avance">{["salio","subio","sobre"].map(tarjeta)}</div>
+        <p className="al-nota">Un avance que se apoya en una sola evaluación puede ser una variación puntual: conviene confirmarlo en la próxima medición.</p>
+      </div>
+      <div className="al-bloque">
+        <h3 className="al-h3">Alertas</h3>
+        <div className="al-cards" role="group" aria-label="Filtrar la tabla por alerta">{["critica","alta","seguimiento"].map(tarjeta)}</div>
+      </div>
+
+      <div className="al-tabla">
+        <div className="al-stk">
+          <div className="al-barra">
+            <span className="al-estado" role="status">{estado}</span>
+            <div className="al-acc">
+              {filtro && <button className="al-pill" onClick={()=>onFiltro(null)}>Quitar filtro</button>}
+              <button className="al-pill" disabled={vis.length===0} onClick={()=>descargarCSV(filasAlertasCSV(vis),nomArchivo)}
+                title={vis.length===0?"No hay filas que descargar":"Descarga en CSV las filas de esta vista, con el filtro activo"}>Descargar lista (CSV)</button>
+            </div>
+          </div>
+          <div className="al-ley">
+            <span className="al-ley-k">Indicadores:</span>
+            {AL_IND.map(d=><span key={d.id} className="al-lgi"><span className="al-lg" style={{borderTop:"3px solid "+d.color}}>{d.l}</span>{d.nom}</span>)}
+            <span className="al-ley-k">Frente a su GSE:</span>
+            <span className="al-lgi al-ley-b"><span className="al-lg b">▼</span>Bajo su GSE</span>
+            <span className="al-lgi al-ley-b"><span className="al-lg a">▲</span>Sobre su GSE</span>
+            <span className="al-lgi al-ley-b"><span className="al-lg">=</span>Sin diferencia significativa</span>
+            <span className="al-lgi al-ley-b"><span className="al-lg n">·</span>Sin comparación</span>
+          </div>
+          <p className="al-ley-ayuda">Pasa el cursor o toca una marca para ver el detalle del indicador.</p>
+          <div className="al-thead" aria-hidden="true">
+            <span className="izq">Establecimiento</span><span className="izq">Comuna</span><span>Nivel</span><span>Prioridad</span>
+            <span className="izq">Avance o alerta</span><span>Frente a su GSE</span><span>Bajo su GSE</span><span>Sobre su GSE</span></div>
+        </div>
+        <div className="al-tbw">
+          {vis.length===0 ? <div className="al-vacio">{estado}</div> :
+          <table className="al-tb">
+            <caption className="sr-only">Establecimientos con avance o alerta en {terrTxt}</caption>
+            <colgroup><col style={{width:"25%"}}/><col style={{width:"10%"}}/><col style={{width:"8%"}}/><col style={{width:"9%"}}/>
+              <col style={{width:"19%"}}/><col style={{width:"15%"}}/><col style={{width:"7%"}}/><col style={{width:"7%"}}/></colgroup>
+            <thead className="sr-only"><tr><th scope="col">Establecimiento</th><th scope="col">Comuna</th><th scope="col">Nivel</th><th scope="col">Prioridad</th>
+              <th scope="col">Avance o alerta</th><th scope="col">Frente a su GSE</th><th scope="col">Bajo su GSE</th><th scope="col">Sobre su GSE</th></tr></thead>
+            <tbody>{vis.slice(0,nVis).map(r=>{const e=est[r.rbd],K=AL_K[r.k],pr=r.pr.split("|"),dg=r.dg.split("|"),fk=r.rbd+"|"+r.g;
+              return <tr key={fk}>
+                <th scope="row" className="izq"><button className="al-lnk" onClick={()=>onAbrir(r.rbd,r.g)}>{nomEE(e)}</button><span className="al-sub">RBD {r.rbd}</span></th>
+                <td className="izq nw">{comNom(e.cod_com)}</td>
+                <td className="nw"><span style={{display:"block"}}>{alNomGrado(r.g)}</span><span className="al-sub">{AL_ULT[r.g]}</span></td>
+                <td><span className={"al-tag "+(K.av?"av":r.k)}>{K.av?"Avance":K.prio}</span></td>
+                <td className="izq"><span className="al-tipo">{K.av?K.t:r.b+" de 4 bajo su GSE"}</span><span className="al-sub">{r.det}</span></td>
+                <td><span className="al-mks">{r.m.split("").map((ch,i)=>{const d=AL_IND[i],et=alEstadoTxt(ch,pr[i]||"",dg[i]||""),mk=fk+"|"+i;
+                  return <button key={i} className={"al-mk "+ch+(abierta===mk?" abierta":"")} style={{borderTop:"3px solid "+d.color}}
+                    aria-label={d.nom+". "+et} onClick={()=>setAbierta(abierta===mk?null:mk)} onBlur={()=>setAbierta(a=>a===mk?null:a)}>
+                    <span aria-hidden="true">{d.l}</span><span aria-hidden="true">{AL_GLIFO[ch]}</span>
+                    <span className="al-tip" aria-hidden="true"><b>{d.nom}</b><span>{et}</span><span className="d">{d.dims}</span></span></button>;})}</span></td>
+                <td style={{fontVariantNumeric:"tabular-nums"}}>{r.b}</td>
+                <td style={{fontVariantNumeric:"tabular-nums"}}>{r.s}</td></tr>;})}</tbody>
+          </table>}
+        </div>
+      </div>
+      {quedan>0 && <div className="al-mas"><button className="al-pill" onClick={onMas}>Mostrar {fmt(Math.min(AL_POR_TRAMO,quedan))} más</button></div>}
+
+      <details className="al-uso">
+        <summary><span className="al-uso-t"><b>Cómo usar esta lista</b><span>Cuatro pasos para pasar de la lista a una decisión, cautelas de lectura y qué refleja un puntaje alto en cada indicador.</span></span>
+          <span className="al-uso-v">Ver más <span className="chev" aria-hidden="true">▾</span></span></summary>
+        <div className="al-uso-c">
+          <p>Sigue los cuatro pasos del Modelo de uso de datos para el mejoramiento escolar de la Agencia de Calidad de la Educación (2021):</p>
+          <ol>
+            <li>Definir el problema: elegir un establecimiento o un grupo de la lista y formular la pregunta del equipo, por ejemplo, qué explica que la convivencia se perciba bajo lo esperado en 4° básico.</li>
+            <li>Seleccionar datos válidos y relevantes: sumar las dimensiones y subdimensiones de la ficha del establecimiento, los resultados Simce, la asistencia y la Categoría de Desempeño.</li>
+            <li>Analizar e interpretar las causas en equipo, junto con el establecimiento y con quienes respondieron los cuestionarios.</li>
+            <li>Decidir y planificar acciones con seguimiento. La lista es un insumo del diagnóstico del PME y de la planificación del Servicio, no un veredicto.</li>
+          </ol>
+          <p>Cautelas de lectura: los IDPS recogen percepciones de estudiantes, docentes y apoderados en los Cuestionarios de Calidad y Contexto, y ya se comparan con establecimientos de similar grupo socioeconómico, así que no son un ranking. Que una diferencia no sea significativa no significa que no exista: con pocos estudiantes evaluados es más difícil detectarla. En cada evaluación responden estudiantes distintos.</p>
+          <h4>Qué refleja un puntaje alto en cada indicador</h4>
+          <div className="al-uso-g">
+            <p><i style={{background:AL_IND[0].color}}></i><b>Autoestima académica y motivación escolar.</b> Estudiantes que se perciben capaces de aprender, con interés y disposición frente al estudio; suele acompañar a establecimientos que confían en sus capacidades y tratan el error como parte del aprendizaje.</p>
+            <p><i style={{background:AL_IND[1].color}}></i><b>Clima de convivencia escolar.</b> Un ambiente que estudiantes, docentes y apoderados perciben respetuoso, organizado y seguro, con normas claras y resolución formativa de los conflictos.</p>
+            <p><i style={{background:AL_IND[2].color}}></i><b>Participación y formación ciudadana.</b> Estudiantes y apoderados que se involucran en la vida del establecimiento, con canales de comunicación efectivos y organizaciones representativas activas.</p>
+            <p><i style={{background:AL_IND[3].color}}></i><b>Hábitos de vida saludable.</b> Actitudes favorables hacia la alimentación, la actividad física y el autocuidado, en un establecimiento que promueve esos hábitos.</p>
+          </div>
+          <p style={{fontSize:12,color:"#3D5566"}}>Fuente: textos del motor, basados en Mineduc (2019), «Qué son los IDPS y qué hacen los establecimientos para promoverlos».</p>
+        </div>
+      </details>
+
+      <section className="al-notas">
+        <p><b>Notas.</b> Evaluación anterior: la de {AL_A!=null?AL_A:"cada grado"} en {AL_GRADOS.map(alNomGrado).join(" y ")}. La comparación con el grupo socioeconómico (GSE), su diferencia en puntos y su significancia son las que informa la Agencia, sin recalcular.</p>
+        <p>En «Todos» solo hay conteos de establecimientos, nunca distribuciones ni porcentajes: cada fila de la tabla es un establecimiento en un grado (así cuentan también las tarjetas y el cambio), y el total cuenta establecimientos distintos, con su desglose por grado. Los porcentajes van siempre por grado.</p>
+      </section>
+    </div>);
+  }
+
   // ===== Andamiaje de navegacion: 3 pantallas (rediseno Fase 1; completado en Fase 4) =====
   // Las 3 pantallas estan funcionales: territorio (panorama por GSE), ficha (todo
   // desplegado) y comparar (matriz territorios x GSE x indicador). Ya no quedan
@@ -3551,13 +3847,14 @@ __FONTS_CSS__
   // cuando no hay establecimiento seleccionado.
   const PANTALLAS=[["territorio",ROT.panCeja],
                    ["ficha","Panorama IDPS por establecimiento"],
-                   ["comparar",ROT.cmpTitulo]];
+                   ["comparar",ROT.cmpTitulo],
+                   ["alertas","Avances y alertas"]];   // s36: cuarta pantalla (D-S36-3)
   // s33u: vistas con dirección. Cada pantalla tiene su dirección (el nombre que ve el usuario; en el código siguen las
   // claves territorio, ficha y comparar), en un solo mapa. La dirección fija la pantalla al abrir y al cambiar
   // (Atrás, Adelante, un enlace o la dirección escrita a mano); una vacía o desconocida abre el panorama. Solo la vista:
   // la selección (territorio, establecimiento, entidades) no viaja en la dirección (matriz de s33n §5.2; como el hermano
   // slep_simce_adecuado, vistaDesdeDireccion y hashchange).
-  const DIRECCION_VISTA={territorio:"#panorama",ficha:"#ficha",comparar:"#comparador"};
+  const DIRECCION_VISTA={territorio:"#panorama",ficha:"#ficha",comparar:"#comparador",alertas:"#alertas"};
   const vistaDesdeDireccion=()=>Object.keys(DIRECCION_VISTA).find(k=>DIRECCION_VISTA[k]===window.location.hash)||"territorio";
   // s34b: posición por vista (D-2 (b) de s34a, la forma estándar de la web). Toda vista a la que se llega HACIA ADELANTE
   // (tarjeta, fila de la vista histórica, búsqueda, pestaña, "Ir a Panorama territorial") abre ARRIBA; toda vista a la
@@ -3678,10 +3975,18 @@ __FONTS_CSS__
     const [cmpGrado,setCmpGrado]=useState(grados.includes("4b")?"4b":grados[0]);
     const [cmpGseVis,setCmpGseVis]=useState(()=>new Set(DATA.meta.gse));
     const [cmpModalOpen,setCmpModalOpen]=useState(false);
+    // s36: estado de «Avances y alertas» (nivel, filtro de tarjeta y filas visibles); vive aquí para que volver a la
+    // pantalla lo conserve. Cambiar el territorio o el nivel quita el filtro y vuelve al primer tramo.
+    const [alNivel,setAlNivel]=useState("todos");
+    const [alFiltro,setAlFiltro]=useState(null);
+    const [alCuantos,setAlCuantos]=useState(AL_POR_TRAMO);
+    useEffect(()=>{setAlFiltro(null);setAlCuantos(AL_POR_TRAMO);},[terr,alNivel]);
     const agnoCmp=(DATA.meta.grado_anios[cmpGrado]||[]).at(-1);
     // Abrir la ficha de un EE desde la grilla territorial; sincroniza el nivel de la
     // ficha con el de la grilla en ese instante (luego son independientes).
     const irFicha=r=>{setRbdSel(r);setFichaGrado(gradoValido(r,panGrado));setPantalla("ficha");};
+    // s36: el nombre de una fila de «Avances y alertas» abre la ficha en el grado de la fila (paso hacia adelante).
+    const irFichaGrado=(r,g)=>{setRbdSel(r);setFichaGrado(gradoValido(r,g));setPantalla("ficha");};
     const toggleGse=g=>setGseVis(prev=>{const n=new Set(prev);n.has(g)?n.delete(g):n.add(g);return n;});
 
     // Vista historica solo con serie (>1 anio del nivel de la ficha); si no, "actual".
@@ -3802,6 +4107,12 @@ __FONTS_CSS__
           {/* Router de pantalla. Sin cifra agregada: el territorio acota, no promedia. */}
           {pantalla==="comparar" && <Comparador cmpTerr={cmpTerr} cmpGrado={cmpGrado} agnoCmp={agnoCmp} cmpGseVis={cmpGseVis} grados={grados}
             onNivel={setCmpGrado} onToggleGse={toggleCmpGse} onRemove={removeTerr} onAdd={()=>setCmpModalOpen(true)} onReset={()=>setCmpTerr([])}/>}
+
+          {/* s36: «Avances y alertas». Usa el mismo territorio que el panorama (terr) y su selector. */}
+          {pantalla==="alertas" && <AlertasPantalla terr={terr} terrTxt={terrTxt} depNom={depNom}
+            onTerritorio={()=>setModalOpen(true)} onQuitarDep={()=>setTerr(t=>({...t,dep:""}))} onVolverFoco={()=>setTerr(FOCO_INICIAL)}
+            nivel={alNivel} onNivel={setAlNivel} filtro={alFiltro} onFiltro={k=>{setAlFiltro(k);setAlCuantos(AL_POR_TRAMO);}}
+            cuantos={alCuantos} onMas={()=>setAlCuantos(n=>n+AL_POR_TRAMO)} onAbrir={irFichaGrado}/>}
 
           {/* PANORAMA TERRITORIAL (revision P3): banner oscuro (meta + Nivel) ->
               picker de Territorio -> filtro GSE multi-select -> secciones por GSE. */}

@@ -42,6 +42,8 @@ library(fs)
 source(here::here("10_utils", "10_utils.R"))
 instalar_si_falta(c("dplyr", "arrow", "jsonlite", "readr", "readxl"))
 source(here::here("10_utils", "10_configuracion.R"))
+source(here::here("10_utils", "10_alertas.R"))   # s36: reglas de «Avances y alertas» (D-S36)
+stopifnot("[ALERTAS] los grados de la pestana deben ser los del motor (D-S36-1)" = identical(ALERTAS_GRADOS, GRADOS_MOTOR))
 
 # Paleta canonica de los 4 indicadores: identidad cromatica del folleto oficial de
 # la Agencia de Calidad ("¿Cuales son los Indicadores de Desarrollo Personal y
@@ -536,6 +538,20 @@ json_root <- list(meta = meta, regiones = regiones_lst, sleps = sleps_lst, comun
                   dimensiones = dimensiones_lst, subdimensiones = subdim_lst,
                   roster = roster_lst, ind = ind_lst, dim = dim_lst, niv = niv_lst)
 
+# s36 (D-S36-2): bloque de «Avances y alertas» en su propio marcador (__ALERTAS_DATA__),
+# fuera de json_root: el payload de siempre no cambia y su hash §8.2 sigue igual. Las
+# reglas viven en 10_utils/10_alertas.R (fuente unica, probada por tests/test_alertas.R).
+message("[3b] Avances y alertas (10_alertas.R)...")
+alertas_lst <- alertas_bloque(P, establecimientos_lst, comunas_lst)
+alertas_str <- enc2utf8(jsonlite::toJSON(alertas_lst, auto_unbox = TRUE, na = "null",
+                                         dataframe = "rows", digits = NA))
+alertas_b64 <- gsub("\n", "", jsonlite::base64_enc(memCompress(charToRaw(alertas_str), type = "gzip")), fixed = TRUE)
+message(sprintf("    alertas: %d filas con avance o alerta, %d territorios; %.2f MB gzip+base64.",
+                alertas_lst$filas$rows, length(alertas_lst$resumen), nchar(alertas_b64, type = "bytes") / 1e6))
+message(sprintf("    alertas Costa Central: %s", paste(table(factor(
+  alertas_lst$filas$k[alertas_lst$filas$rbd %in% establecimientos_lst$rbd[establecimientos_lst$cod_slep %in% slep_foco]],
+  levels = ALERTAS_CLASES)), collapse = " ")))
+
 json_str <- enc2utf8(jsonlite::toJSON(json_root, auto_unbox = TRUE, na = "null",
                                       dataframe = "rows", digits = NA))
 bytes_plano <- nchar(json_str, type = "bytes")
@@ -687,7 +703,7 @@ pako_code <- paste(readLines(pako_path, encoding = "UTF-8", warn = FALSE), colla
 # s34c: logo de la cabecera (opcion C) en linea como data URI; base64 sin saltos de linea,
 # como las fuentes.
 logo_b64  <- gsub("\n", "", jsonlite::base64_enc(readBin(logo_path, "raw", n = file.info(logo_path)$size)), fixed = TRUE)
-for (ph in c("__FONTS_CSS__", "__D3_INLINE__", "__PAKO_INLINE__", "__JSON_DATA__",
+for (ph in c("__FONTS_CSS__", "__D3_INLINE__", "__PAKO_INLINE__", "__JSON_DATA__", "__ALERTAS_DATA__",
              "__REACT_INLINE__", "__REACTDOM_INLINE__", "__LOGO_CABECERA__"))
   if (!grepl(ph, plantilla, fixed = TRUE)) stop("La plantilla no contiene ", ph)
 
@@ -724,13 +740,14 @@ html <- sub("__JSON_DATA__",   json_b64,  html,      fixed = TRUE)
 html <- reemplazar_literal(html, "__REACT_INLINE__",    react_code)
 html <- reemplazar_literal(html, "__REACTDOM_INLINE__", reactdom_code)
 html <- reemplazar_literal(html, "__LOGO_CABECERA__",   logo_b64)
+html <- reemplazar_literal(html, "__ALERTAS_DATA__",    alertas_b64)
 
 ruta_salida <- here::here("40_salidas", "motor_idps.html")
 con <- file(ruta_salida, open = "wb", encoding = "UTF-8")
 writeBin(charToRaw(enc2utf8(html)), con); close(con)
 tamano_kb <- file.info(ruta_salida)$size / 1024
 n_roster <- roster_lst$rows; n_est <- nrow(establecimientos_lst); n_reg <- nrow(regiones_lst)
-rm(json_str, json_gzip, json_b64, html, d3_code, pako_code, plantilla, fonts_css,
+rm(json_str, json_gzip, json_b64, alertas_str, alertas_b64, html, d3_code, pako_code, plantilla, fonts_css,
    react_code, reactdom_code, babel_code, app_jsx, app_js, resto); gc(verbose = FALSE)
 
 
