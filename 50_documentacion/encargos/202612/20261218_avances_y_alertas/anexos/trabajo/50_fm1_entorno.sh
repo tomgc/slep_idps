@@ -1,0 +1,3 @@
+Rscript --no-init-file "$HERRAMIENTAS_DEV_PATH/encargos_autonomos/sonda_entorno.R" --variables=HERRAMIENTAS_DEV_PATH,CLAUDE_CODE_EFFORT_LEVEL,CLAUDE_CODE_SUBAGENT_MODEL --esperado=50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/50_0_entorno_esperado.txt > 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_entorno.txt 2> 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_entorno_err.txt; echo "codigo=$?"
+grep -E '^(difiere|comparadas|var\.)' 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_entorno.txt | tr -d '\r' | tr '|' ','
+exit 0

@@ -1,0 +1,10 @@
+?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/50_encargo.md
+?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/50_0_entorno_esperado.txt
+?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/50_10_alertas.R
+?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/50_35_generar_motor_html.R
+?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/50_35_motor_template.html
+?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/50_avisos.awk
+?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/50_decision_avances_y_alertas.md
+?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/50_f0_repo.sh
+?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/50_paso_alertas.js
+?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/50_test_alertas.R

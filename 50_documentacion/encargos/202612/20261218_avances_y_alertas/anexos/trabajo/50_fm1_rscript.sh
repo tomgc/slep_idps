@@ -1,0 +1,1 @@
+Rscript -e 'source(here::here("10_utils", "10_locale.R")); asegurar_locale_utf8("fm1"); cat("fm1_paquetes=", sum(vapply(c("here", "fs", "readr", "readxl", "dplyr", "tidyr", "purrr", "tibble", "stringr", "arrow", "jsonlite", "rprojroot", "V8", "openssl"), requireNamespace, logical(1), quietly = TRUE)), "\n", sep = "")' 2>/dev/null | tr -d '\r' | tail -1
