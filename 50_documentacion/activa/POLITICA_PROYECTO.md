@@ -1,30 +1,26 @@
 # POLITICA_PROYECTO.md
 
-> **Versión 6.8 — vigente.** Documento maestro único de arquitectura y
+> **Versión 6.9 — vigente.** Documento maestro único de arquitectura y
 > gobernanza. Su fuente es `gobernanza/` del kit; se copia a
 > `50_documentacion/activa/` de cada proyecto y no vive en la
 > knowledge base de los Projects (SETTINGS, «Dónde vive cada normativo»).
 > Aplica a Claude, Claude Code y cualquier agente que trabaje sobre el
 > proyecto.
 >
-> **Cambios respecto a v6.7:** emitida con SETTINGS v53 (encargo
-> `20261207_e4b_versionado_normativos` de `herramientas_dev`; la fecha es la
-> de su entrada del `changelog.md`). **El criterio único de versionado entra
-> a la política** (decisiones D-26 a D-34, D-37, D-38 y D-42 a D-45 del
-> titular): §3 lo incorpora
-> (principio C0, precedencia, lo que se versiona siempre y lo que nunca, los
-> casos de borde, las dos declaraciones por repositorio, `activa/` y la
-> regla de fuente o salida) con sus instrumentos y su verificación (I10 del
-> cierre y la línea `Versionado:` de `/apertura`); §6.3 remite al
-> `.gitignore` común de `plantillas/gitignore_cartera.txt`, el mismo en todo
-> repositorio; §6.2 y §8.2, la rama A ya no versiona datos, salvo lo
-> publicable autorizado (§3, B12); §1.1 y §1.3,
-> `activa/` guarda solo documentación vigente en texto; §1.5, los ejemplos
-> de formatos no ignorados; §7.2 y §7.4, el escáner v6 lista solo lo
-> versionable y poda los sellados sin su marca; §8.3 y §10, la tabla de
-> excepciones de versionado. El criterio aprobado
-> (`50_criterio_versionado.md` v1.2) pasa a `_archivo/` (su ruta, en la
-> entrada del `changelog.md`). Nada más cambia.
+> **Cambios respecto a v6.8:** emitida con SETTINGS v55 (encargo
+> `20261217_nada_fuera_del_repositorio` de `herramientas_dev`; la fecha es la
+> de su entrada del `changelog.md`). **Nada necesario para continuar vive
+> fuera del repositorio** (pendiente M18 del titular; decisiones D-88 a
+> D-104, en los anexos de ese expediente): §0.7, nueva, lleva el principio
+> C0 de §3.1 del proyecto al trabajo de las sesiones, dice qué cuenta como
+> «fuera» (la base de conocimiento, la memoria y las instrucciones de un
+> Project, la conversación, el temporal de una sesión y lo que una estación
+> no publicó) y remite su comprobación a SETTINGS (§1.2.2 punto 4quinquies,
+> §1.5 y §2.2.18); y §0.5, el registro de un error se deposita en el
+> repositorio aunque la sesión no cierre, y ya no queda «provisional» en el
+> historial de la conversación. Nada más cambia.
+>
+> **Registro de v6.8 (una línea):** el criterio único de versionado entra a la política: §3 (principio C0, precedencia, lo que se versiona siempre y lo que nunca, los casos de borde, las dos declaraciones por repositorio, `activa/` y la regla de fuente o salida), §6.3 con el `.gitignore` común de la cartera, y los ajustes de §1.1, §1.3, §1.5, §6.2, §7.2, §7.4, §8.2, §8.3 y §10 (2026-12-08, con SETTINGS v53).
 >
 > **Registro de v6.7 (una línea):** los normativos dejan la knowledge base: el encabezado, el failsafe de §0.2, la excepción de nombre de §2 y el checklist de §8.4 dejan de citarla; el orden de lectura es el de SETTINGS (2026-11-25, con SETTINGS v52).
 >
@@ -165,11 +161,12 @@ asistente reconoce (aunque sea implícitamente, ajustando su respuesta)
 que una acción previa no siguió la regla vigente.
 
 **Cuándo se registra:** en el momento en que el error se identifica
-(no se difiere "para el cierre"), como una entrada provisional que se
-consolida en la sección de errores del traspaso al cerrar la sesión. Si
-la sesión termina sin cierre formal, el registro provisional igual debe
-quedar visible en el historial de la conversación para que una sesión
-futura pueda reconstruirlo.
+(no se difiere "para el cierre"), como una entrada en el archivo de
+registro de la sesión, que se consolida en la sección de errores del
+traspaso al cerrar. Si la sesión termina sin cierre formal, ese archivo se
+deposita igual en el repositorio (regla 0.7; v6.9): un registro que queda
+solo en el historial de la conversación no existe para la sesión
+siguiente.
 
 **Por qué existe esta regla:** las salvaguardas existentes (este
 documento, SETTINGS, `CLAUDE.md`, `userPreferences`) no han sido
@@ -194,6 +191,45 @@ desde fuente secundaria teniendo la primaria disponible) es el 43,5% de las
 desviaciones registradas de la cartera. El contrato completo, con el alcance
 de cada tipo y el fundamento de por qué es slot y no recordatorio, vive en
 `SETTINGS_Y_PROMPTS_OPERACIONALES.md` §1.2.6.
+
+### 0.7 Nada necesario para continuar vive fuera del repositorio
+
+Todo lo que haga falta para continuar un trabajo (decisiones, acuerdos,
+pendientes, diseños, mediciones, instrucciones heredadas y los artefactos
+mismos) queda en el repositorio, versionado y publicado, antes de cerrar la
+sesión que lo produjo. Es el principio C0 de §3.1 llevado del proyecto al
+trabajo de las sesiones.
+
+**Qué es «fuera».** La base de conocimiento de un Project, la memoria de una
+cuenta o de un Project, las instrucciones de un Project, el texto de una
+conversación, el contenedor o el temporal de una sesión, y un archivo sin
+seguimiento o un commit sin publicar en una estación. Ninguno es fuente:
+pueden guardar una copia o una comodidad, y lo que una sesión lea ahí es
+hipótesis hasta verificarlo contra el repositorio (regla 0.6).
+
+**Sin excepciones de necesidad.** Lo que §3 no versiona nunca sigue fuera
+por gobernanza. De los datos, las credenciales y el entorno (N1 a N3), el
+repositorio lleva su declaración: de dónde se obtiene y cómo se comprueba
+(`ventana_insumos`, `.Renviron.example`, `renv.lock`). Los temporales (N4)
+no hacen falta, y las salidas reproducibles (N5) se vuelven a obtener con
+el código versionado. Las instrucciones
+personalizadas de la cuenta tienen su fuente en `gobernanza/` del kit, y la
+cuenta carga una copia.
+
+**Por qué.** El repositorio es el único lugar que ven todas las cuentas,
+todas las estaciones, las sesiones de chat y Claude Code, y el único con
+historia y con verificadores. Una base de conocimiento o una memoria
+pertenece a una cuenta, Claude Code no la lee, no guarda historia y envejece
+sin aviso.
+
+**Cómo se comprueba.** Al cerrar, la sesión declara lo que quedó fuera y por
+qué no hace falta (`SETTINGS_Y_PROMPTS_OPERACIONALES.md` §2.2.18 y §1.5), y
+en el cierre de un proyecto el instrumento de cierre verifica que esa
+declaración existe (SETTINGS §2.1). Al abrir, una
+sesión que encuentra en su Project material del trabajo que el repositorio
+no tiene lo declara y propone depositarlo (SETTINGS §1.2.2, punto
+4quinquies). Dejar fuera algo necesario es una desviación registrable
+(regla 0.5).
 
 ---
 
