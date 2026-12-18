@@ -1,0 +1,10 @@
+echo "10_utils/10_alertas.R $(md5sum 10_utils/10_alertas.R | cut -d' ' -f1) $(git show HEAD:10_utils/10_alertas.R | md5sum | cut -d' ' -f1)"
+echo "tests/test_alertas.R $(md5sum tests/test_alertas.R | cut -d' ' -f1) $(git show HEAD:tests/test_alertas.R | md5sum | cut -d' ' -f1)"
+echo "30_procesamiento/35_motor_template.html $(md5sum 30_procesamiento/35_motor_template.html | cut -d' ' -f1) $(git show HEAD:30_procesamiento/35_motor_template.html | md5sum | cut -d' ' -f1)"
+echo "50_documentacion/activa/decisiones/20261218_decision_avances_y_alertas.md $(md5sum 50_documentacion/activa/decisiones/20261218_decision_avances_y_alertas.md | cut -d' ' -f1) $(git show HEAD:50_documentacion/activa/decisiones/20261218_decision_avances_y_alertas.md | md5sum | cut -d' ' -f1)"
+echo "40_salidas/motor_idps.html $(md5sum 40_salidas/motor_idps.html | cut -d' ' -f1) $(git show HEAD:40_salidas/motor_idps.html | md5sum | cut -d' ' -f1)"
+echo "docs/index.html $(md5sum docs/index.html | cut -d' ' -f1) $(git show HEAD:docs/index.html | md5sum | cut -d' ' -f1)"
+echo "30_procesamiento/35_generar_motor_html.R $(md5sum 30_procesamiento/35_generar_motor_html.R | cut -d' ' -f1) $(git show HEAD:30_procesamiento/35_generar_motor_html.R | md5sum | cut -d' ' -f1)"
+echo "tests/verificar_motor.R $(md5sum tests/verificar_motor.R | cut -d' ' -f1) $(git show HEAD:tests/verificar_motor.R | md5sum | cut -d' ' -f1)"
+echo "tests/verificar_motor_helpers.R $(md5sum tests/verificar_motor_helpers.R | cut -d' ' -f1) $(git show HEAD:tests/verificar_motor_helpers.R | md5sum | cut -d' ' -f1)"
+exit 0

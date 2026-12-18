@@ -1,0 +1,56 @@
+# preregistro FASE -1
+dato: inicio 2026-12-18T15:07:17-03:00
+
+Paso 1. Anexos (criterio): bash <TRABAJO>/50_fm1_anexos.sh > <TRABAJO>/50_fm1_anexos.txt
+esperado: las 7 lineas de 4bis: d61ecdede7a7ab5109ce6ba82c9b62d4 50_0_entorno_esperado.txt / b36416e007d3062b830cb55a6f79c448 50_10_alertas.R / 34123dbc305575460b27eaa9f4362b94 50_35_motor_template.html / 222da17b5da987b21d3cacebe46a25e7 50_avisos.awk / f2b2c4034e04355f16f26f27d2dad7e9 50_decision_avances_y_alertas.md / cbbc8a42d02ae36345ca4ac5fc3f0b39 50_f0_repo.sh / 19c1c699ffa12bd1af30c7f10eddc740 50_test_alertas.R (rutas completas bajo <EXP>/anexos/), ninguna otra linea
+obtenido: las 7 lineas de 4bis, con sus md5 y en ese orden; ninguna otra linea (leido de <TRABAJO>/50_fm1_anexos.txt)
+
+F0. Modelo (dato):
+esperado: claude-opus-5-5
+obtenido: claude-opus-5-5
+
+F1. Shell (criterio): bash -c 'uname -s | grep -c MINGW'
+esperado: 1
+obtenido: 1
+
+F2. R en una linea y su version (criterio): bash -c 'Rscript --no-init-file -e "cat(1 + 1, R.version[[\"minor\"]])" 2>/dev/null | tail -1'
+esperado: 2 5.2
+obtenido: 2 5.2
+
+F3. medir.R en la estacion (dato, un solo esperado para las tres)
+esperado: terminal rc 0 y coincide: si; ultimas tres lineas del log de prueba medir: / esperado: a-b / obtenido: a-b; --revisar esperado: 1 \| medidos: 1 \| sin_medir: 0 \| escrito_despues: 0 \| obtenido: 1
+obtenido: terminal rc 0 y coincide: si; ultimas tres lineas del log de prueba medir: / esperado: a-b / obtenido: a-b; --revisar esperado: 1 \| medidos: 1 \| sin_medir: 0 \| escrito_despues: 0 \| obtenido: 1
+
+F4. Rscript con renv, la guarda y los paquetes (dato): bash <TRABAJO>/50_fm1_rscript.sh
+esperado: fm1_paquetes=14
+obtenido: fm1_paquetes=14
+
+F5. Copia de instalacion en seco (criterio)
+esperado: d61ecdede7a7ab5109ce6ba82c9b62d4
+obtenido: d61ecdede7a7ab5109ce6ba82c9b62d4
+
+F6a. Gancho en seco, calibracion (dato): forma de calibracion de 0.3 punto 7 a <TRABAJO>/50_fm1_prepush_calibracion.txt
+esperado: 1
+obtenido: 1
+
+F6b. Gancho en seco, punta (dato): forma de la punta de 0.3 punto 7 a <TRABAJO>/50_fm1_prepush.txt
+esperado: 0
+obtenido: 0
+
+F7. Indexador en seco (dato): bash <TRABAJO>/50_fm1_indexador.sh
+esperado: 0
+obtenido: 0
+
+F8. Red de git (dato): bash -c 'set -o pipefail; GIT_TERMINAL_PROMPT=0 git ls-remote origin refs/heads/main | cut -c1-7; echo $?'
+esperado: a2455d4 / 0
+obtenido: a2455d4 / 0
+
+F9. Entorno (criterio en las claves de la regla 3): bash <TRABAJO>/50_fm1_entorno.sh
+esperado: codigo=0 / var.HERRAMIENTAS_DEV_PATH: valida / var.CLAUDE_CODE_EFFORT_LEVEL: ausente / var.CLAUDE_CODE_SUBAGENT_MODEL: (se registra) / comparadas: 10 , difieren: 0
+obtenido: codigo=0 / var.HERRAMIENTAS_DEV_PATH: valida / var.CLAUDE_CODE_EFFORT_LEVEL: ausente / var.CLAUDE_CODE_SUBAGENT_MODEL: ausente / comparadas: 10 , difieren: 0
+
+F10. Los dos sed -i en seco (criterio): bash <TRABAJO>/50_fm1_sed.sh
+esperado: 0 / 1
+obtenido: 0 / 1
+
+dato: fin 2026-12-18T15:08:38-03:00

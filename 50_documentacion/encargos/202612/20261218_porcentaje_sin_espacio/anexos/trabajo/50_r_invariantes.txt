@@ -1,0 +1,32 @@
+== candado1
+a2455d4
+5
+a2455d4
+0
+== candado2
+0
+0
+== candado3
+2
+0
+== candado4
+73
+== candado5
+medir.R c3431ee70224259d46c344a2629862ab 59c159066a5089c8710d45c25c9e32cc61829b46
+sonda_entorno.R 3155b83480cb30983b1edef1dbd0d30f 076855cea5d65a8dab3434c60018ac0ed9d79654
+98_indexar_encargos.R d9733df0ad5a3223cb56ceb6c807925b dc4ac165c37b72e80615df1b5916c15cb096a398
+10_locale.R dc900c1b0d2d252c9e5730875be5d632 fef0ed3ca3006d3a46386e68a053693e5743d20e
+pre-push c5b4842573081e2bf409cc78be72e5c7
+kit_modificados_total=0
+kit_head=e1551c7
+== candado6
+0
+0
+0
+0
+== candado7
+anexos_iguales=0
+== candado8
+0
+0
+0
