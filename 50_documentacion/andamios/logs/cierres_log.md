@@ -516,3 +516,118 @@ I4 — apariciones de magnitudes viejas (`193`, `v32`, `Sesión 33`), todas clas
 - Escáner: `Rscript 00_escanear_proyecto.R`, exit 0.
 - Expediente de encargo: `encargos: legado sin migrar (144 archivos fuera de encargos/)`.
 - push: por publicar (al final de F9, junto con el commit del log y el de estado).
+
+## v34 — 2026-12-18
+
+Instrumento: cierre_sesion_autonomo_cc_v20.md | kit 40840ec
+
+**F0.0.** kit: sincronizado (`fetch` + `merge --ff-only`, sin trackeados sucios; lo hizo el PASO A
+de `/cierre` y se reutiliza). normativos: actualizados desde el kit (POLITICA 6.8 → 6.9; SETTINGS v53 → v55);
+las dos copias de `activa/` están versionadas (la regla que las ignoraba se retiró el 2026-12-08), así que
+entran al commit de documentación.
+
+### Tabla de severidades
+
+| condicion | severidad | resultado |
+|---|---|---|
+| F0.0 kit sincronizado | ADVIERTE | pasa |
+| F0.0 normativos (kit más nuevo que `activa/`) | REPARA | reparada: POLITICA 6.8 → 6.9 y SETTINGS v53 → v55 copiados desde el kit a `activa/` en F6 y commiteados en F7.2 |
+| F0.0 normativo del proyecto más nuevo que el kit | BLOQUEA | pasa |
+| F0.1 `.git` y `traspasos/` | BLOQUEA | pasa |
+| F0.1 alias de estación (`slep.estacion`) | BLOQUEA | pasa (`estacion_windows`) |
+| F0.2 un solo paquete; cuatro delimitadores; cero placeholders | BLOQUEA | pasa (`paquete_cierre_v34.md`) |
+| F0.2 campo derivado con valor o `raiz_proyecto` | ADVIERTE | pasa (ninguno) |
+| F0.3 guardia de repo (raíz y `proyecto` = remoto `origin`) | BLOQUEA | pasa (prefijo vacío; `slep_idps` = `slep_idps`) |
+| F0.4 correlativo triple (v34 = paquete = máx v33 + 1) | BLOQUEA | pasa |
+| F0.5 `n` = `backlog_entradas_nuevas` | BLOQUEA | pasa (6 = 6; patrón de entrada `- **#[0-9]+** —`) |
+| F0.5 numeración provisional contigua | BLOQUEA | pasa (202→207) |
+| F0.5 desplazamiento `k` | REPARA | no aplica: `U` = 201, `k` = 0 |
+| F0.5 `sesion_nueva` = última en disco + 1 | ADVIERTE | pasa (35 = 34 + 1) |
+| F0.5 `fecha_cierre` = fecha de la máquina | ADVIERTE | pasa (2026-12-18) |
+| F0.5 referencias cruzadas al rango provisional | ADVIERTE | no aplica (`k` = 0) |
+| F0.5 `sello_escaner`, `escaner` | BLOQUEA | pasa (`regenerar`; `00_escanear_proyecto.R`) |
+| F0.5 `push_autorizado` | BLOQUEA | pasa (`si`) |
+| F0.5bis `reparto` (6 líneas = provisionales; categorías; control positivo) | BLOQUEA | pasa: 202 → Pipeline / motor (código productivo); 203,206 → Visualización / diseño — rediseño UI; 204,207 → Decisión / gobernanza de producto; 205 → Documentación conceptual / contenido; las 4 existen en disco |
+| F0.5ter `recuento_tematico` | REPARA | no aplica (campo ausente: rige `vigente`); medido: suma N en disco 201 = `U` |
+| F0.6 `settings_version` = kit | BLOQUEA | pasa (línea íntegra de la v55) |
+| F0.6 `compuerta_dudas: 4 registradas` | BLOQUEA | pasa (sección presente, 4 filas) |
+| F0.6 `fuera_del_repositorio: 4 declarados` | BLOQUEA | pasa (sección «Fuera del repositorio» presente, 4 filas en su tabla) |
+| F0.7 árbol limpio en lo que el cierre escribe | BLOQUEA | pasa |
+| F0.7bis sucio fuera (lista para F7.1) | BLOQUEA | pasa; lista vacía: árbol limpio salvo el propio paquete |
+| F0.8 `commit_cierre` y `maquina` = `<<EJECUTOR>>` | BLOQUEA | pasa |
+| F2 encabezados estructurales únicos | BLOQUEA | pasa: `Detalle cronológico`, `Resumen estadístico por sesión`, `Clasificación temática` 1 vez cada uno; `Delta del backlog`: criterio de v29–v33 (sección nueva `## Delta del backlog (consolidación v34)`, misma grafía que las 13 anteriores) |
+| F2 fila del resumen | REPARA | pasa: compuesta por el ejecutor antes de `**Total**`: `\| 35 \| v34 \| 6 \| 202–207 \| Opus 5.5 \| … \|`; Total 201 → 207, `1–201` → `1–207`; Modelo según `ejecucion_modelo` de los tres expedientes (claude-opus-5-5) |
+| F2 encabezado de sesión | REPARA | pasa: compuesto desde la grafía de la Sesión 34: `- **Sesión 35** (2026-12-16 / 2026-12-18): cambios **202–207** (detalle en v34 §4 y en los 3 expedientes …). <foco>:` |
+| F3 catálogo aplicable sin disparo | ADVIERTE | pasa (R1, R11, R12 dispararon) |
+| F3 cifras sin rótulo | ADVIERTE | pasa (ninguna nueva) |
+| F4 I1 | BLOQUEA | pasa |
+| F4 I2 | BLOQUEA | pasa (31 filas de datos suman 207) |
+| F4 I2bis | BLOQUEA | pasa (N = 207; 202–207 una vez cada una; sin N < 0; % suman 99, dentro del redondeo) |
+| F4 I3 | BLOQUEA | pasa (30 + 1 = 31) |
+| F4 I4 | ADVIERTE | advertencia: apariciones de magnitudes viejas, todas clasificadas históricas (abajo) |
+| F4 I5 | ADVIERTE | advertencia: el TRASPASO §5 dice "Seis entradas nuevas (202 a 207)" (autoría; se lista, no se reescribe) |
+| F4 I6 | BLOQUEA | pasa (0 RUT, 0 OneDrive, 0 credenciales, 0 coautoría, 0 placeholders vivos; también sobre el diff staged de F7.2) |
+| F4 I7 | BLOQUEA | pasa (tras archivar v33, un solo vigente: v34) |
+| F4.1 IE1 ningún archivo de encargo fuera de un expediente | ADVIERTE | pasa (0 rutas; `historico/50_migracion_rutas.md` presente) |
+| F4.1 IE2 fichas válidas | ADVIERTE | pasa: fichas: 3 \| validas: 3 \| invalidas: 0 \| interrumpidas: 0 |
+| F4.1 IE4 raíz de `andamios/` sin archivos de encargo | ADVIERTE | pasa (0 rutas) |
+| F7.2 IE3 índice de encargos | REPARA | pasa: indice al dia (`filas_cambiadas: 0`; versionado, sin diferencia) |
+| F7.1 trabajo de la sesión | BLOQUEA | no aplica: lista de F0.7bis vacía |
+| F7.2 staging sin rutas excluidas | BLOQUEA | pasa: 11 rutas (traspaso nuevo, traspaso archivado, backlog, 2 normativos, 6 del escáner); sin `ESTADO.md`, sin el paquete |
+| F8 distribución | BLOQUEA | pasa (TRASPASO y ESTADO con marcadores idénticos al bloque; BACKLOG_ENTRADAS byte a byte, `k` = 0); paquete eliminado |
+
+renumeracion: sin desplazamiento (`U` = 201; provisionales 202→207; `k` = 0).
+
+reparacion: normativos actualizados desde el kit — POLITICA 6.8 → 6.9; SETTINGS v53 → v55
+
+advertencia: I4, magnitudes viejas sobrevivientes, todas clasificadas históricas — backlog_acumulativo.md (fila v33 del Resumen, Sesión 34 del Detalle, delta v33, citas del delta v34)
+
+advertencia: I5, autorreferencia de cifras en texto de autoría — traspaso_cierre_v34.md §5 ("Seis entradas nuevas (202 a 207)")
+
+### Rótulos (F3) — disparos de este cierre = catálogo aplicable del siguiente
+
+| ID | rótulo | disparos | resultado |
+|---|---|---|---|
+| R1 | encabezado: "Total reconciliado: N cambios" | 1 | 201 → 207 |
+| R11 | encabezado: "consolidado a vNN (fecha)" | 1 | v33 (2026-10-07) → v34 (2026-12-18) |
+| R12 | título y tabla de Clasificación temática | 5 | título "actualizada a v34, sobre 207 cambios"; 4 filas con N y/o % recalculados |
+| catálogo no aplicable (cero disparos) | R2, R3, R4, R5, R6, R7, R8, R9, R10, R13 | (10 de 13) | sin cambio respecto del cierre anterior |
+
+cifra sin rotulo: ninguna nueva (las mismas cifras históricas legítimas de v14–v33, sin tocar).
+
+### Invariantes (F4)
+
+I1 pasa (148–207 contiguos sin duplicados en la grafía vigente; 60 entradas; 1–147 verificados en cierres previos) · I2 pasa (207) · I2bis pasa (N 207; % suman 99) · I3 pasa (31) · I4 advertencia · I5 advertencia · I6 pasa · I7 pasa.
+
+I4 — apariciones de magnitudes viejas (`201`, `v33`, `Sesión 34`), todas clasificadas históricas legítimas: fila v33 del Resumen; bullet de la Sesión 34 del Detalle (incluido "#201" y su rango 194–201); sección `Delta del backlog (consolidación v33)` entera (append-only); y las citas deliberadas dentro del delta v34 nuevo ("Total 201 → 207", "último #201 a v33", "71 → 73", "11 → 12", "10 → 11", "4 → 6"), que son el "antes" del cuadre.
+
+### Expediente de encargo (F4.1 y F7.2)
+
+Encargos: expedientes 3; fichas validas 3/3 (interrumpidos 0); indice al dia; fuera de encargos/ 0.
+
+### Clasificación temática resultante (recuento vigente)
+
+| Categoría | N° | % |
+|---|---|---|
+| Infraestructura y scaffold | 5 | 2% |
+| Gobernanza de datos | 6 | 3% |
+| Visualización / diseño — motor base/datos | 14 | 7% |
+| Visualización / diseño — rediseño UI | 73 | 35% |
+| Perfilado / exploración de datos | 4 | 2% |
+| Limpieza / deuda técnica | 23 | 11% |
+| Documentación conceptual / contenido | 11 | 5% |
+| Pipeline / motor (código productivo) | 12 | 6% |
+| Saneamiento / calidad de datos de presentación | 23 | 11% |
+| Deploy / publicación | 9 | 4% |
+| Verificación / auditoría (independiente) | 10 | 5% |
+| Decisión / gobernanza de producto | 6 | 3% |
+| Documentación de proyecto (suite/política) | 4 | 2% |
+| Exportación de datos | 7 | 3% |
+| **Suma** | **207** | 99% (redondeo simple) |
+
+### Commits
+
+- hash de trabajo: ninguno (árbol limpio salvo el paquete al abrir el cierre; F0.7bis dio lista vacía).
+- hash de documentación: `db0cbcd` — `docs(cierre): traspaso v34 y backlog de sesion` — 11 rutas: `traspasos/traspaso_cierre_v34.md` (nuevo), `traspasos/archivo/traspaso_cierre_v33.md` (`git mv`), `activa/backlog_acumulativo.md`, `activa/POLITICA_PROYECTO.md`, `activa/SETTINGS_Y_PROMPTS_OPERACIONALES.md`, `estructura/` (snapshot `20261218_101817_estructura.{md,txt}` nuevo, aliases `estructura_actual.{md,txt}`, poda de `20260926_094323_estructura.{md,txt}`; escáner: 60 carpetas, 740 archivos).
+- Escáner: `Rscript 00_escanear_proyecto.R`, exit 0.
+- push: por publicar (al final de F9, junto con el commit del log y el de estado).
