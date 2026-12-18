@@ -1,0 +1,10 @@
+sistema: windows
+r_version: 4.5.2
+rscript_en_path: si
+shell: ~^bash
+bash_en_path: *
+git: *
+claude: *
+var.HERRAMIENTAS_DEV_PATH: valida
+var.CLAUDE_CODE_EFFORT_LEVEL: ausente
+var.CLAUDE_CODE_SUBAGENT_MODEL: ~^(ausente|vacia|claude-opus-5-5)$

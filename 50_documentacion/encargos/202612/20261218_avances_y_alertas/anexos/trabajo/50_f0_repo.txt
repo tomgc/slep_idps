@@ -1,0 +1,44 @@
+rama=main
+head=a2455d4
+origin_main=a2455d4
+head_es_descendiente=0
+origin_reflog=5
+adelante=0
+stash=0
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/50_encargo.md
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/50_log.md
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/50_0_entorno_esperado.txt
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/50_10_alertas.R
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/50_35_generar_motor_html.R
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/50_35_motor_template.html
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/50_avisos.awk
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/50_decision_avances_y_alertas.md
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/50_f0_repo.sh
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/50_paso_alertas.js
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/50_test_alertas.R
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_f0_h0.sh
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_f0_h1.sh
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_f0_h10.sh
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_f0_h2.sh
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_f0_repo.txt
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_anexos.sh
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_anexos.txt
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_cp.txt
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_entorno.sh
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_entorno.txt
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_entorno_err.txt
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_indexador.sh
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_indexador.txt
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_medir.sh
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_medir_log.md
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_node.sh
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_paso.sh
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_paso.txt
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_paso_err.txt
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_prepush.txt
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_prepush_calibracion.txt
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_rscript.sh
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_sed.sh
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_fm1_sed.txt
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_preregistro.txt
+status: ?? 50_documentacion/encargos/202612/20261218_avances_y_alertas/anexos/trabajo/50_testigo.txt

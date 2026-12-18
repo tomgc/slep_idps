@@ -1,0 +1,10 @@
+H="$(git log -1 --format=%h --grep='^feat(alertas): pestana avances y alertas')"
+echo "t1=$H"
+echo "10_utils/10_alertas.R $(git show "$H":10_utils/10_alertas.R | md5sum | cut -d' ' -f1)"
+echo "tests/test_alertas.R $(git show "$H":tests/test_alertas.R | md5sum | cut -d' ' -f1)"
+echo "30_procesamiento/35_generar_motor_html.R $(git show "$H":30_procesamiento/35_generar_motor_html.R | md5sum | cut -d' ' -f1)"
+echo "30_procesamiento/35_motor_template.html $(git show "$H":30_procesamiento/35_motor_template.html | md5sum | cut -d' ' -f1)"
+echo "50_documentacion/activa/decisiones/20261218_decision_avances_y_alertas.md $(git show "$H":50_documentacion/activa/decisiones/20261218_decision_avances_y_alertas.md | md5sum | cut -d' ' -f1)"
+echo "testigo_t1=$(git show "$H":40_salidas/motor_idps.html | grep -o 'ALERTAS_B64 = "' | wc -l)"
+echo "testigo_inicial=$(git show 8c7ba23:docs/index.html | grep -o 'ALERTAS_B64 = "' | wc -l)"
+exit 0

@@ -1,0 +1,5 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+textos: 6 casos, 0 fallas
+reglas: Costa Central 11 2 6 14 10 15
+motor: 1167 territorios, 10190 parrafos revisados, 6406 filas
+=== ALERTAS OK (21 comprobaciones) ===

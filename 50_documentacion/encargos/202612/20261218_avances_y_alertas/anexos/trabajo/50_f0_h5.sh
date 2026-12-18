@@ -1,0 +1,11 @@
+echo "30_procesamiento/35_motor_template.html $(md5sum 30_procesamiento/35_motor_template.html | cut -d' ' -f1) $(git show HEAD:30_procesamiento/35_motor_template.html | md5sum | cut -d' ' -f1)"
+echo "30_procesamiento/35_generar_motor_html.R $(md5sum 30_procesamiento/35_generar_motor_html.R | cut -d' ' -f1) $(git show HEAD:30_procesamiento/35_generar_motor_html.R | md5sum | cut -d' ' -f1)"
+echo "40_salidas/motor_idps.html $(md5sum 40_salidas/motor_idps.html | cut -d' ' -f1) $(git show HEAD:40_salidas/motor_idps.html | md5sum | cut -d' ' -f1)"
+echo "docs/index.html $(md5sum docs/index.html | cut -d' ' -f1) $(git show HEAD:docs/index.html | md5sum | cut -d' ' -f1)"
+echo "tests/verificar_motor.R $(md5sum tests/verificar_motor.R | cut -d' ' -f1) $(git show HEAD:tests/verificar_motor.R | md5sum | cut -d' ' -f1)"
+echo "tests/verificar_motor_helpers.R $(md5sum tests/verificar_motor_helpers.R | cut -d' ' -f1) $(git show HEAD:tests/verificar_motor_helpers.R | md5sum | cut -d' ' -f1)"
+test -e 10_utils/10_alertas.R; echo "10_utils/10_alertas.R existe=$?"
+test -e tests/test_alertas.R; echo "tests/test_alertas.R existe=$?"
+test -e 50_documentacion/activa/decisiones/20261218_decision_avances_y_alertas.md; echo "50_documentacion/activa/decisiones/20261218_decision_avances_y_alertas.md existe=$?"
+test -d 50_documentacion/activa/decisiones; echo "decisiones_dir=$?"
+exit 0

@@ -1,0 +1,6 @@
+navegador=chrome
+pestana_existe=0
+excepciones=0
+errores_pagina=0
+peticiones_red=0
+codigo=0

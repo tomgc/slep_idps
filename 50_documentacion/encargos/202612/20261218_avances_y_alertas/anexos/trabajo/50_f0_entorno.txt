@@ -1,0 +1,16 @@
+sistema: windows
+r_version: 4.5.2
+rscript_en_path: si
+locale_inicial: Spanish_Chile.utf8
+locale_utf8: si
+locale_ctype: Spanish_Chile.utf8
+shell: bash.exe
+bash_en_path: 5.3.15
+git: 2.56.0
+claude: 2.1.352
+zona_horaria: America/Santiago
+modo_permisos: no_medible
+var.HERRAMIENTAS_DEV_PATH: valida
+var.CLAUDE_CODE_EFFORT_LEVEL: ausente
+var.CLAUDE_CODE_SUBAGENT_MODEL: ausente
+comparadas: 10 | difieren: 0
