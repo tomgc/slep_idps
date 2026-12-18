@@ -81,7 +81,7 @@ __FONTS_CSS__
   .app-header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:stretch;gap:44px;}
   /* s34c: cabecera con logo (opcion C, "columna con divisor", aprobada por el titular en la sesion 34). El texto
      de siempre a la izquierda; a la derecha la marca del servicio (logo oficial con las letras en --cream, en
-     linea como data URI desde 10_utils/) y "Area de Monitoreo", separada por un divisor --cream al 22 %
+     linea como data URI desde 10_utils/) y "Area de Monitoreo", separada por un divisor --cream al 22%
      (rgba(255,246,224,.22): --cream con transparencia, no un color nuevo). Hasta 720 px la marca sube sobre el
      titulo, sin divisor. */
   .app-header-texto{flex:1 1 auto;min-width:0;}
@@ -530,7 +530,7 @@ __FONTS_CSS__
   .s100-ext-it.ext-neutro{margin-left:auto;margin-right:auto;color:var(--st-neutro-txt);}
   .s100-ext-it.ext-sobre{margin-left:auto;color:var(--destaca-txt);}
   /* s31: nota bajo la barra para los EE con puntaje y sin comparacion publicada
-     (fuera del 100 %). Texto de interfaz en --gris (4,5:1 sobre todos los fondos
+     (fuera del 100%). Texto de interfaz en --gris (4,5:1 sobre todos los fondos
      claros del motor desde s29d), --fs-overline; sin color de estado porque no
      afirma ninguno. Va despues de la tira externa. */
   .s100-sin{font-size:var(--fs-overline);color:var(--gris);margin-top:3px;line-height:1.2;}
@@ -1188,7 +1188,7 @@ __FONTS_CSS__
   // LEIDO de sigdifgru (misma clasificacion que alertSummary/la tarjeta). Cero
   // agregacion: es % (n) de establecimientos, jamas un promedio de puntajes.
   // s31 (decision 20260917 §6): el sigdifgru NULO ya no cae en `neutro`. Un EE con
-  // puntaje y sin comparacion publicada se cuenta en `sin` y queda FUERA del 100 %:
+  // puntaje y sin comparacion publicada se cuenta en `sin` y queda FUERA del 100%:
   // N = bajo + neutro + sobre = EE CON comparacion publicada. Antes, "sin
   // diferencia" absorbia la ausencia (en la seccion Medio del SLEP foco, 4b 2025,
   // Autoestima: N=28 con 17 neutros; el dato publicado es N=26 con 15).
@@ -1268,7 +1268,7 @@ __FONTS_CSS__
     cmpTitulo:"Comparación entre territorios",
     cmpCeja:"Comparador IDPS",
     prelimParen:" (preliminar)",
-    nBarra:"N es el número de establecimientos con comparación válida con su GSE (el 100 % de la barra); los que tienen puntaje sin comparación válida se cuentan aparte (+k), fuera del 100 %.",
+    nBarra:"N es el número de establecimientos con comparación válida con su GSE (el 100% de la barra); los que tienen puntaje sin comparación válida se cuentan aparte (+k), fuera del 100%.",
     pieFuente:"Indicadores de Desarrollo Personal y Social · Agencia de Calidad de la Educación",
     pieMotor:"Motor IDPS",
     pieExportado:"Exportado el "};
@@ -1295,7 +1295,7 @@ __FONTS_CSS__
     panCeja:"Panorama territorial",
     subGsePan:" · grupo socioeconómico",
     distPan:"Distribución por estado vs su GSE",
-    cienBarra:"El 100 % de cada barra son los establecimientos con comparación válida con su GSE; los que tienen puntaje sin comparación válida se cuentan aparte (+k), fuera del 100 %.",
+    cienBarra:"El 100% de cada barra son los establecimientos con comparación válida con su GSE; los que tienen puntaje sin comparación válida se cuentan aparte (+k), fuera del 100%.",
     franjaTit:"Estado vs su GSE, por año",
     sinEstadoNivel:"La Agencia no publica el estado vs GSE en ningún año de este nivel.",
     antesEstado:": la Agencia no publicó el estado vs GSE. ",
@@ -1359,11 +1359,11 @@ __FONTS_CSS__
   const esBasePequena=N=>N>=1 && N<BASE_PEQUENA_U;
   function trazarBarra({rep,conN,ancho,medir,anchoLinea}){
     const N=rep.N, sin=rep.sin||0;
-    // s31 (decision 20260917 §6): los EE con puntaje y sin comparacion publicada (rep.sin) quedan FUERA del 100 % y se
+    // s31 (decision 20260917 §6): los EE con puntaje y sin comparacion publicada (rep.sin) quedan FUERA del 100% y se
     // declaran en una nota bajo la barra (y bajo la tira externa, si la hay), tambien con N=0. Es texto en --gris y
     // --fs-overline: no es un cuarto segmento ni una trama nueva (alternativa descartada por el titular), y no entra en
     // la regla de etiquetado de la barra.
-    const tituloSin="Establecimientos con puntaje sin comparación válida con su GSE: "+fmt(sin)+". No entran en el 100 % de la barra.";
+    const tituloSin="Establecimientos con puntaje sin comparación válida con su GSE: "+fmt(sin)+". No entran en el 100% de la barra.";
     const textoSin="+"+fmt(sin)+" sin comparación válida";
     // s33o T1: base pequeña. Con conN (solo la celda del comparador) y N >= 1, "N = n" en la linea y el estilo de la
     // nota s100-sin, compartiendo linea con ella si hay "sin"; con N < u, asterisco. N = 0 no cambia (rama de "sin dato").
@@ -1387,7 +1387,7 @@ __FONTS_CSS__
     // a11y: la distribucion completa se expone como TEXTO (no solo color) en el aria-label del contenedor; los
     // segmentos quedan ocultos al lector de pantalla.
     const aria="Distribución de "+nEE(N)+" con comparación válida: "+parts.map(s=>s.lbl+" "+s.count+" ("+s.p+"%)").join("; ")
-      +(sin>0?"; además "+sin+" con puntaje sin comparación válida, fuera del 100 %":"")
+      +(sin>0?"; además "+sin+" con puntaje sin comparación válida, fuera del 100%":"")
       +(basePeq?"; "+avisoBasePeq:"");
     // REGLA UNICA de etiquetado (s29): dentro del segmento va SOLO el dato completo "p% (n)", y solo si cabe entero con
     // holgura. Lo que no cabe no se recorta ni se degrada a "p%" a secas: baja ENTERO a la tira externa, con su glifo de
@@ -2560,7 +2560,7 @@ __FONTS_CSS__
   // UNION de sus columnas: una fila de territorio deja vacias las de establecimiento
   // y al reves. Es un solo archivo porque es una sola pantalla.
   // s31 (decision 20260917 §6): la columna del N pasa a ser N = EE CON comparacion
-  // valida (el 100 % de la barra) y se agrega `n_sin_comparacion` (con puntaje,
+  // valida (el 100% de la barra) y se agrega `n_sin_comparacion` (con puntaje,
   // sin sigdifgru), justo despues de `n_sobre`. s32f: renombrada de `n_con_dato` a
   // `n_con_comparacion` por decision del titular (D-1 de s31).
   const CSV_CMP_COLS=["tipo","entidad","tipo_entidad","dependencia","rbd","comuna",
@@ -3128,7 +3128,7 @@ __FONTS_CSS__
   // parte por palabras dentro de su celda. Cuerpos, pesos y colores se leen del CSS vigente con una sonda oculta que arma
   // el mismo marcado del comparador (incluidos los fondos que el CSS da en literal): aqui no se escribe ninguno.
   // Universo de las cifras de la imagen: el texto de la banda .cmp-noagg de la pantalla, mas lo que en pantalla dicen el
-  // title de la barra y la nota al pie (que N es el 100 % de la barra y que el "+k" queda fuera).
+  // title de la barra y la nota al pie (que N es el 100% de la barra y que el "+k" queda fuera).
   // s33t T1: sale de la banda de la pantalla (NOAGG_CMP) con la definición de N (ROT.nBarra) tras "no una media de puntajes.".
   const TXT_UNIVERSO_CMP=textoPiezas(NOAGG_CMP).replace("no una media de puntajes. ","no una media de puntajes. "+ROT.nBarra+" ");
   const _SONDA_CMP='<div class="gse-sec"><div class="gse-sec-h"><span class="gse-sec-name">x</span><span class="gse-sec-sub">x</span></div>'+

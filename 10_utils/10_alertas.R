@@ -53,7 +53,7 @@ alertas_f <- function(n) formatC(as.integer(n), format = "d", big.mark = ".", de
 alertas_pct <- function(x) {
   r <- floor(x * 10 + 0.5 + 1e-9) / 10
   s <- if (r == round(r)) formatC(r, format = "d") else formatC(r, format = "f", digits = 1)
-  paste0(sub(".", ",", s, fixed = TRUE), " %")
+  paste0(sub(".", ",", s, fixed = TRUE), "%")
 }
 
 alertas_pl <- function(n, uno, varios) if (n == 1) uno else varios

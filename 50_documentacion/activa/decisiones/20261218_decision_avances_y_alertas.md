@@ -28,7 +28,7 @@ Constantes: `ALERTAS_GRADOS`, `ALERTAS_ULTIMA`, `ALERTAS_ANTERIOR`, `ALERTAS_NIV
 - **Una fila por establecimiento y grado.** Las tarjetas y el cambio cuentan filas; la cifra principal cuenta establecimientos distintos, con su desglose por grado.
 - **Selector «Todos | Básica | Media»** solo en esta pestaña (Básica es 4° básico; Media, 2° medio). **«Todos» junta grados solo en conteos de establecimientos;** los porcentajes van siempre por grado, nunca en «Todos».
 - **Cambio frente a 2024**, por grado: los que tenían sus cuatro indicadores bajo su GSE y hoy siguen, ya no lo están, ya no tienen comparación o ya no tienen resultados; los que no lo estaban y ahora sí; y, aparte, **los que en 2024 no tenían comparación con su GSE y ahora tienen los cuatro bajo** (D-S36-4, sesión 36: en Costa Central, 12 y 1 en 4° básico; el lienzo los sumaba como 13).
-- **Referencia nacional** por grado («en el país, Q %»), salvo cuando el territorio es el país.
+- **Referencia nacional** por grado («en el país, Q%»), salvo cuando el territorio es el país.
 
 ## 4. Orientación de uso (D-S35-D)
 
@@ -56,6 +56,6 @@ Orden de la pestaña: controles (Territorio y Nivel); título «Avances y alerta
 
 ## 7. Cifras de referencia en Costa Central (paso 35 y prueba, sesión 36)
 
-13 de los 65 establecimientos con comparación tienen sus cuatro indicadores bajo su GSE (13 en 4° básico y 1 en 2° medio; 1 en los dos); 22,4 % en 4° básico y 8,3 % en 2° medio, frente a 8,2 % y 5,2 % en el país. Filas: salió 11, subió 2, sobre su GSE 6, crítica 14, alta 10 y seguimiento 15 (58 filas). 19 establecimientos con avance y 36 con alerta; 2 fuera del total. Las fija `tests/test_alertas.R`.
+13 de los 65 establecimientos con comparación tienen sus cuatro indicadores bajo su GSE (13 en 4° básico y 1 en 2° medio; 1 en los dos); 22,4% en 4° básico y 8,3% en 2° medio, frente a 8,2% y 5,2% en el país. Filas: salió 11, subió 2, sobre su GSE 6, crítica 14, alta 10 y seguimiento 15 (58 filas). 19 establecimientos con avance y 36 con alerta; 2 fuera del total. Las fija `tests/test_alertas.R`.
 
-El salto de 4° básico (3 establecimientos en 2024 y 13 en 2025) no se explica por un cambio de GSE: 2 de los 13 cambiaron de grupo, los dos hacia uno de promedio igual o menor; 12 bajaron significativamente frente a 2024 en al menos un indicador; y el promedio de cada GSE se movió un punto como máximo. En el país la proporción también subió (de 5,9 % a 8,2 %). Medición de la sesión 36, sobre `idps_largo.parquet` (md5 `b2aab20da2901bfb5152ba223a885be4`).
+El salto de 4° básico (3 establecimientos en 2024 y 13 en 2025) no se explica por un cambio de GSE: 2 de los 13 cambiaron de grupo, los dos hacia uno de promedio igual o menor; 12 bajaron significativamente frente a 2024 en al menos un indicador; y el promedio de cada GSE se movió un punto como máximo. En el país la proporción también subió (de 5,9% a 8,2%). Medición de la sesión 36, sobre `idps_largo.parquet` (md5 `b2aab20da2901bfb5152ba223a885be4`).

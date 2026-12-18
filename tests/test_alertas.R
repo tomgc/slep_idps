@@ -72,7 +72,7 @@ casos <- list(
                      cambio = list(cambio0("4b", siguen = 200, salieron = 138, entraron = 271),
                                    cambio0("2m", siguen = 80, salieron = 64, sincmp = 3, entraron = 75)),
                      n_av = 1500, n_al = 3000), "nacional", c(
-    "En la \u00faltima evaluaci\u00f3n de 4\u00b0 b\u00e1sico y 2\u00b0 medio (2025), [600 de los 8.000 establecimientos] con comparaci\u00f3n tienen sus cuatro indicadores bajo lo esperado para su grupo socioecon\u00f3mico (GSE): 471 en 4\u00b0 b\u00e1sico y 155 en 2\u00b0 medio; 26 est\u00e1n en los dos grados. Por grado, la proporci\u00f3n es de 8,2 % en 4\u00b0 b\u00e1sico y 5,2 % en 2\u00b0 medio.",
+    "En la \u00faltima evaluaci\u00f3n de 4\u00b0 b\u00e1sico y 2\u00b0 medio (2025), [600 de los 8.000 establecimientos] con comparaci\u00f3n tienen sus cuatro indicadores bajo lo esperado para su grupo socioecon\u00f3mico (GSE): 471 en 4\u00b0 b\u00e1sico y 155 en 2\u00b0 medio; 26 est\u00e1n en los dos grados. Por grado, la proporci\u00f3n es de 8,2% en 4\u00b0 b\u00e1sico y 5,2% en 2\u00b0 medio.",
     "En 4\u00b0 b\u00e1sico, 338 establecimientos ten\u00edan en 2024 sus cuatro indicadores bajo su GSE; hoy 200 siguen en esa condici\u00f3n y 138 ya no lo est\u00e1n, pero [271 establecimientos] que no lo estaban ahora s\u00ed lo est\u00e1n. En 2\u00b0 medio, 147 establecimientos ten\u00edan en 2024 sus cuatro indicadores bajo su GSE; hoy 80 siguen en esa condici\u00f3n, 64 ya no lo est\u00e1n y 3 ya no tienen comparaci\u00f3n con su GSE, pero 75 establecimientos que no lo estaban ahora s\u00ed lo est\u00e1n. En cada evaluaci\u00f3n responden estudiantes distintos.",
     "De esos 600, [100 est\u00e1n en A], 90 en B, 80 en C, 70 en D, 60 en E y 200 en otras 2 comunas.",
     "[1.500] establecimientos tienen un avance y [3.000] una alerta. Elige una tarjeta para filtrar la tabla.")),
@@ -86,7 +86,7 @@ casos <- list(
                                 comunas = data.frame(com_nom = "Valpara\u00edso", n = 3L),
                                 cambio = list(cambio0("2m", siguen = 1, salieron = 2, sinreg = 1, entraron = 2)),
                                 n_av = 2), "region", c(
-    "En la \u00faltima evaluaci\u00f3n de 2\u00b0 medio (2025), [los 3 establecimientos] con comparaci\u00f3n tienen sus cuatro indicadores bajo lo esperado para su grupo socioecon\u00f3mico (GSE). Es el [100 %] de los establecimientos con comparaci\u00f3n; en el pa\u00eds, el 5,2 %.",
+    "En la \u00faltima evaluaci\u00f3n de 2\u00b0 medio (2025), [los 3 establecimientos] con comparaci\u00f3n tienen sus cuatro indicadores bajo lo esperado para su grupo socioecon\u00f3mico (GSE). Es el [100%] de los establecimientos con comparaci\u00f3n; en el pa\u00eds, el 5,2%.",
     "En 2\u00b0 medio, 4 establecimientos ten\u00edan en 2024 sus cuatro indicadores bajo su GSE; hoy 1 sigue en esa condici\u00f3n, 2 ya no lo est\u00e1n y 1 ya no tiene resultados, pero [2 establecimientos] que no lo estaban ahora s\u00ed lo est\u00e1n. En cada evaluaci\u00f3n responden estudiantes distintos.",
     "Los 3 est\u00e1n en Valpara\u00edso. Adem\u00e1s, [1 establecimiento] tiene resultados sin comparaci\u00f3n con su GSE (la Agencia no la informa) y queda fuera del total.",
     "[2] establecimientos tienen un avance y ninguno tiene una alerta. Elige una tarjeta para filtrar la tabla.")),
@@ -95,7 +95,7 @@ casos <- list(
                                    comunas = data.frame(com_nom = c("Quintero", "Conc\u00f3n"), n = c(1L, 1L)),
                                    cambio = list(cambio0("4b", siguen = 1, entraron_sc = 1), cambio0("2m")),
                                    n_av = 1, n_al = 4), "slep", c(
-    "En la \u00faltima evaluaci\u00f3n de 4\u00b0 b\u00e1sico y 2\u00b0 medio (2025), [2 de los 9 establecimientos] con comparaci\u00f3n tienen sus cuatro indicadores bajo lo esperado para su grupo socioecon\u00f3mico (GSE), todos en 4\u00b0 b\u00e1sico. Es el [22,2 %] de los establecimientos con comparaci\u00f3n en 4\u00b0 b\u00e1sico; en el pa\u00eds, el 8,2 %.",
+    "En la \u00faltima evaluaci\u00f3n de 4\u00b0 b\u00e1sico y 2\u00b0 medio (2025), [2 de los 9 establecimientos] con comparaci\u00f3n tienen sus cuatro indicadores bajo lo esperado para su grupo socioecon\u00f3mico (GSE), todos en 4\u00b0 b\u00e1sico. Es el [22,2%] de los establecimientos con comparaci\u00f3n en 4\u00b0 b\u00e1sico; en el pa\u00eds, el 8,2%.",
     "En 4\u00b0 b\u00e1sico, 1 establecimiento ten\u00eda en 2024 sus cuatro indicadores bajo su GSE; hoy sigue en esa condici\u00f3n, pero 1 establecimiento que en 2024 no ten\u00eda comparaci\u00f3n con su GSE ahora lo est\u00e1. En cada evaluaci\u00f3n responden estudiantes distintos.",
     "De esos 2, [1 est\u00e1 en Quintero] y 1 en Conc\u00f3n.",
     "[1] establecimiento tiene un avance y [4] una alerta. Elige una tarjeta para filtrar la tabla."))
@@ -111,8 +111,8 @@ for (nm in names(casos)) {
             "\n  esperado: ", if (i > 0L) esp[i] else paste(length(esp), "parrafos"))
   }
 }
-comprobar(identical(alertas_pct(22.35), "22,4 %") && identical(alertas_pct(100), "100 %") &&
-            identical(alertas_pct(0), "0 %") && identical(alertas_f(1234567), "1.234.567"),
+comprobar(identical(alertas_pct(22.35), "22,4%") && identical(alertas_pct(100), "100%") &&
+            identical(alertas_pct(0), "0%") && identical(alertas_f(1234567), "1.234.567"),
           "Formato de porcentaje y de miles")
 comprobar(identical(alertas_tc(u("VI\u00d1A DEL MAR")), u("Vi\u00f1a del Mar")) &&
             identical(alertas_tc("LOS ANDES"), "Los Andes"), "Titulo de comuna (tc)")
@@ -163,9 +163,9 @@ if (!file.exists(ruta)) {
   D <- jsonlite::fromJSON(extraer_payload(html))
   est <- D$establecimientos
   comprobar(A$filas$rows == sum(!is.na(f$k[f$rbd %in% est$rbd])), "Motor: filas con avance o alerta, igual al recalculo")
-  comprobar(identical(unlist(A$meta$pais), c("4b" = 8.2, "2m" = 5.2)), "Motor: referencia nacional 8,2 % y 5,2 %")
+  comprobar(identical(unlist(A$meta$pais), c("4b" = 8.2, "2m" = 5.2)), "Motor: referencia nacional 8,2% y 5,2%")
   esp_cc <- u(c(
-    "En la \u00faltima evaluaci\u00f3n de 4\u00b0 b\u00e1sico y 2\u00b0 medio (2025), [13 de los 65 establecimientos] con comparaci\u00f3n tienen sus cuatro indicadores bajo lo esperado para su grupo socioecon\u00f3mico (GSE): 13 en 4\u00b0 b\u00e1sico y 1 en 2\u00b0 medio; 1 est\u00e1 en los dos grados. Por grado, la proporci\u00f3n es de [22,4 % en 4\u00b0 b\u00e1sico] y 8,3 % en 2\u00b0 medio; en el pa\u00eds, de 8,2 % y 5,2 %.",
+    "En la \u00faltima evaluaci\u00f3n de 4\u00b0 b\u00e1sico y 2\u00b0 medio (2025), [13 de los 65 establecimientos] con comparaci\u00f3n tienen sus cuatro indicadores bajo lo esperado para su grupo socioecon\u00f3mico (GSE): 13 en 4\u00b0 b\u00e1sico y 1 en 2\u00b0 medio; 1 est\u00e1 en los dos grados. Por grado, la proporci\u00f3n es de [22,4% en 4\u00b0 b\u00e1sico] y 8,3% en 2\u00b0 medio; en el pa\u00eds, de 8,2% y 5,2%.",
     "En 4\u00b0 b\u00e1sico, 3 establecimientos ten\u00edan en 2024 sus cuatro indicadores bajo su GSE; hoy ninguno de ellos est\u00e1 en esa condici\u00f3n, pero [12 establecimientos] que no lo estaban ahora s\u00ed lo est\u00e1n, y 1 establecimiento que en 2024 no ten\u00eda comparaci\u00f3n con su GSE ahora lo est\u00e1. En 2\u00b0 medio, 1 establecimiento ten\u00eda en 2024 sus cuatro indicadores bajo su GSE; hoy ya no est\u00e1 en esa condici\u00f3n, pero otro establecimiento que no lo estaba ahora s\u00ed lo est\u00e1. En cada evaluaci\u00f3n responden estudiantes distintos.",
     "De esos 13, [8 est\u00e1n en Vi\u00f1a del Mar], 4 en Puchuncav\u00ed y 1 en Quintero. Adem\u00e1s, [2 establecimientos] tienen resultados sin comparaci\u00f3n con su GSE (la Agencia no la informa) y quedan fuera del total.",
     "[19] establecimientos tienen un avance y [36] una alerta. Elige una tarjeta para filtrar la tabla."))
@@ -179,7 +179,7 @@ if (!file.exists(ruta)) {
   anios <- unique(c(ALERTAS_ULTIMA, ALERTAS_ANTERIOR))
   defectos <- c("\\b1 establecimientos\\b", "\\b1 tienen\\b", "\\b1 est\u00e1n\\b", "\\bde los 1 ", "\\blos 1 ",
                 "\\bde los 0\\b", "\\b0 de los\\b", "\\bde el\\b", "  ", " ,", " \\.", "\\.\\.", ",,", "[Pp]eor",
-                "\\bEs el 0 %", "\\bNA\\b", "\\bNaN\\b", "\\bInf\\b")
+                "\\bEs el 0%", "[0-9] %", "\\bNA\\b", "\\bNaN\\b", "\\bInf\\b")
   n_par <- 0L; malos <- character(0)
   todos <- c(lapply(names(A$resumen), function(cl) list(cl, A$resumen[[cl]])), list(list("vacio", A$vacio)))
   for (x in todos) for (nv in ALERTAS_NIVELES) for (p in x[[2]][[nv]]) {
