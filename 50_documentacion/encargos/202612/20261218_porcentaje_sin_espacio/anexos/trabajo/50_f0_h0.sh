@@ -1,0 +1,1 @@
+bash 50_documentacion/encargos/202612/20261218_porcentaje_sin_espacio/anexos/50_f0_repo.sh 2e27998 > 50_documentacion/encargos/202612/20261218_porcentaje_sin_espacio/anexos/trabajo/50_f0_repo.txt 2>&1; grep -v '^status: ' 50_documentacion/encargos/202612/20261218_porcentaje_sin_espacio/anexos/trabajo/50_f0_repo.txt
