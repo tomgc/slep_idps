@@ -9,7 +9,7 @@ maneja_sensibles: false
 tipo_pendiente: nuevo
 sesion_abierta: true
 maquina: estacion_windows
-commit_cierre: 9c9400b
+commit_cierre: bc0a983
 traspaso_vigente: traspaso_cierre_v34.md
 cierre_incompleto: no
 insumos_verificados: 2026-10-07
