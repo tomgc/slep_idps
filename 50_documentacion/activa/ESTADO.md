@@ -7,7 +7,7 @@ sesion_actual: v35
 ultima_actividad: 2026-12-29
 maneja_sensibles: false
 tipo_pendiente: deuda_heredada
-sesion_abierta: false
+sesion_abierta: true
 maquina: estacion_windows
 commit_cierre: bf7c50a
 traspaso_vigente: traspaso_cierre_v35.md
