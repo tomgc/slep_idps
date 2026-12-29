@@ -15,7 +15,7 @@
 > anteriores; un error se corrige con una entrada nueva. La numeración global es
 > permanente y no se reinicia.
 >
-> **Versión:** consolidado a v34 (2026-12-18). **Total reconciliado: 207 cambios.**
+> **Versión:** consolidado a v35 (2026-12-29). **Total reconciliado: 213 cambios.**
 
 ---
 
@@ -79,7 +79,8 @@ distinguibles que el titular pidió, no como cada commit técnico.
 | 33 | v32 | 24 | 170–193 | Opus 5.5 | pendientes de v31 cerrados, matriz de usabilidad entre motores y sus adopciones (sin red, exportación SVG y PNG, verificador, direcciones), todo desplegado |
 | 34 | v33 | 8 | 194–201 | Opus 5.5 | Atrás y posición por vista, cabecera con el logo del servicio, fuentes de marca que cargan, gobCL Bold y verificador de fuentes, todo desplegado |
 | 35 | v34 | 6 | 202–207 | Opus 5.5 | Filtro SLEP D-C1 publicado, ficha con paso hacia adelante y criterios, orientación y lienzo de «Avances y alertas» |
-| **Total** | | **207** | **1–207** | | |
+| 36 | v35 | 6 | 208–213 | Opus 5.5 | Salto de 4° básico medido, pestaña «Avances y alertas» publicada con reglas en R y porcentajes sin espacio |
+| **Total** | | **213** | **1–213** | | |
 
 > **Nota de reconciliación A22 (sesión 14):** las sesiones 1–9 mantuvieron
 > numeración global verificable y taxonomía recalculada en cada cierre (total 83
@@ -93,7 +94,7 @@ distinguibles que el titular pidió, no como cada commit técnico.
 
 ---
 
-## Clasificación temática (actualizada a v34, sobre 207 cambios)
+## Clasificación temática (actualizada a v35, sobre 213 cambios)
 
 > Taxonomía orgánica heredada de v09 (10 categorías), con dos categorías nuevas
 > que emergen al consolidar v10–v14. Categorías mutuamente excluyentes por
@@ -105,15 +106,15 @@ distinguibles que el titular pidió, no como cada commit técnico.
 | Infraestructura y scaffold | 5 | 2% | Estructura canónica, stubs, git, repo remoto, orquestador run_all |
 | Gobernanza de datos | 6 | 3% | Verificación sensibilidad, decisión Rama A, depuración directorio, ignore, gitignore inventarios scratch |
 | Visualización / diseño — motor base/datos | 14 | 7% | Prototipo, motor base, nacional, GSE eje, drill-down, estética, radares, evolución, EntityModal |
-| Visualización / diseño — rediseño UI | 73 | 35% | Rediseño 3 pantallas, auditoría de fidelidad, lote de corrección, barras vista histórica, pestaña SLEP, rampa de niveles + separador de dimensión (P-PALETA-v2), tanda s19 de 9 ítems UI/UX del motor (#111–119: ancla GSE primaria, signo %, definición abierta, techo 100, realce año vigente, media móvil, grados por EE, modal multiselección, botón comparador), lote UI directo s20 (#121–130: leyenda redundante, comunas por SLEP, nivel seleccionado, nombre completo rcard, definición estática, leyenda subdim, preliminar/significancia, comparador nombre/Territorio), s21 (#131–133: polígono GSE en el radar, texto del bloque azul, leyenda duplicada), s22 (#135–140: alto de barras, leyenda media móvil, tope comparador 4→10, color sin-diferencia, señalética sigdif temporal, etiqueta externa segmentos finos) y s23 (#142–144: anclas del indicador en una fila, etiquetas del radar sin colisión, eliminación del rótulo "Mirada integral") y s25 (#145–147: valor de la media móvil en la vista histórica, distancia vs GSE en el tooltip de indicador, señalética «·» para años históricos sin comparación publicada) |
+| Visualización / diseño — rediseño UI | 74 | 35% | Rediseño 3 pantallas, auditoría de fidelidad, lote de corrección, barras vista histórica, pestaña SLEP, rampa de niveles + separador de dimensión (P-PALETA-v2), tanda s19 de 9 ítems UI/UX del motor (#111–119: ancla GSE primaria, signo %, definición abierta, techo 100, realce año vigente, media móvil, grados por EE, modal multiselección, botón comparador), lote UI directo s20 (#121–130: leyenda redundante, comunas por SLEP, nivel seleccionado, nombre completo rcard, definición estática, leyenda subdim, preliminar/significancia, comparador nombre/Territorio), s21 (#131–133: polígono GSE en el radar, texto del bloque azul, leyenda duplicada), s22 (#135–140: alto de barras, leyenda media móvil, tope comparador 4→10, color sin-diferencia, señalética sigdif temporal, etiqueta externa segmentos finos) y s23 (#142–144: anclas del indicador en una fila, etiquetas del radar sin colisión, eliminación del rótulo "Mirada integral") y s25 (#145–147: valor de la media móvil en la vista histórica, distancia vs GSE en el tooltip de indicador, señalética «·» para años históricos sin comparación publicada) |
 | Perfilado / exploración de datos | 4 | 2% | Censo, mapa de cobertura, lectura utils madre, diagnóstico P4 |
 | Limpieza / deuda técnica | 23 | 11% | P1-P2, commits atómicos, consolidación 20_insumos, gobernanza s5, fix encoding, higiene andamios, renombrado de glosas, snapshot escáner, reorganización del directorio (P-ORG), consolidación del backlog a v16/107 (#108), tokenización tipográfica a 7 tokens --fs-* (P-TIPOGRAFIA, #120, s20), jerarquía `.axis-lab.b` por peso (#134, s22, cierra REVISAR s20) |
 | Documentación conceptual / contenido | 11 | 5% | Corpus dual IDPS, niveles por ciclo, reconciliación, serialización de textos de nivel, P-meta, texto "qué refleja un puntaje alto" por indicador (#141, s22, nivel indicador desde el corpus) |
-| Pipeline / motor (código productivo) | 12 | 6% | Catálogos (33), lectura/normalización (34), exposición anio_traspaso (35), carga histórica 2014–2019, serie histórica server-side |
-| Saneamiento / calidad de datos de presentación | 23 | 11% | Auditoría FASE I, correcciones H1-H8, tildes, dependencia vigente, saneamiento de nombres, bugfix dedup de establecimientos por RBD (#93, s12) |
+| Pipeline / motor (código productivo) | 13 | 6% | Catálogos (33), lectura/normalización (34), exposición anio_traspaso (35), carga histórica 2014–2019, serie histórica server-side |
+| Saneamiento / calidad de datos de presentación | 25 | 12% | Auditoría FASE I, correcciones H1-H8, tildes, dependencia vigente, saneamiento de nombres, bugfix dedup de establecimientos por RBD (#93, s12) |
 | Deploy / publicación | 9 | 4% | Deploy Pages inicial, republicaciones, verificación byte a byte docs/, deploys s9–s14 |
-| Verificación / auditoría (independiente) | 10 | 5% | Auditoría de integración histórica, censo de valores, fidelidad censal del build, auditoría de decimales nativos |
-| Decisión / gobernanza de producto | 6 | 3% | Decisión de ponderación, decisión H-FID-2 (dependencia vigente), decisión de paleta del folleto |
+| Verificación / auditoría (independiente) | 11 | 5% | Auditoría de integración histórica, censo de valores, fidelidad censal del build, auditoría de decimales nativos |
+| Decisión / gobernanza de producto | 7 | 3% | Decisión de ponderación, decisión H-FID-2 (dependencia vigente), decisión de paleta del folleto |
 | Documentación de proyecto (suite/política) | 4 | 2% | Suite `suitedoc` (4 HTML, v14) + P-DOC-RENDER (HTML autocontenidos + tema versionado, v15) + saneamiento del paquete `suitedoc` con inlining offline integrado (#109, v17) + regeneración de la suite como 4 standalone offline y retiro de `inline_suite.R` (#110, v17) |
 | Exportación de datos | 7 | 3% | sacar del motor, como archivo, lo que la pantalla ya dibuja, para que el equipo lo abra fuera de la herramienta. Ejemplo del proyecto: #154, CSV del comparador con los filtros vigentes, en formato Excel español. Se crea porque las tres entradas no son presentación (no cambian lo que se ve) ni pipeline (no tocan el dato), y meterlas en "Visualización / diseño — rediseño UI" habría engordado la categoría que ya está en observación por umbral con entradas que no son suyas. |
 
@@ -276,6 +277,13 @@ mockups y la decisión de contraste.
 - **#205** — **Orientación de uso de la sección**, alineada al material de formación en uso de datos del Área: cuáles indicadores, años rotulados, lenguaje de apoyo, referencia nacional por grado, panel con el Modelo de uso de datos de la Agencia y prácticas por indicador.
 - **#206** — **Lienzo aprobado de «Avances y alertas»**: resumen en párrafos que se adaptan a cualquier territorio, marcador amarillo claro, marcas por indicador con leyenda y recuadro emergente, bloque fijo al hacer scroll y panel desplegable; fija la norma común de los tres productos.
 - **#207** — **Decisiones sobre las dudas abiertas de s34** (S35-1 a S35-6): recarga arriba, paso hacia adelante en la ficha, bancos de prueba por estación, convención del puntero, instrumentos solo en el expediente y la Heavy 900 sin cambios.
+- **Sesión 36** (2026-12-18 / 2026-12-29): cambios **208–213** (detalle en v35 §4 y en los 2 expedientes de `50_documentacion/encargos/202612/`; cubre los encargos `20261218_avances_y_alertas` y `20261218_porcentaje_sin_espacio`, sin traspaso intermedio). Salto de 4° básico medido, pestaña «Avances y alertas» publicada con reglas en R y porcentajes sin espacio:
+- **#208** — **Salto de 4° básico en Costa Central medido antes de publicar**: de 3 a 13 establecimientos con sus cuatro indicadores bajo su GSE; no se explica por un cambio de GSE (2 de 13 cambiaron de grupo, hacia uno de promedio igual o menor) y 12 bajaron frente a 2024; en el país también subió. Resuelve el pendiente 2 de v34.
+- **#209** — **Pestaña «Avances y alertas» publicada**: reglas y textos en R con su prueba de 21 comprobaciones, el bloque en su propio marcador sin cambiar el hash del payload y la cuarta pantalla `#alertas`. Resuelve el pendiente 1 de v34.
+- **#210** — **La pestaña lleva solo 4° básico y 2° medio** (D-S36-1), para que toda fila abra la ficha en su grado; 6° y 8° básico quedan fuera mientras el motor no los muestre.
+- **#211** — **Leyenda alineada sobre la tinta y marcas en cajas de 30 px** (D-S36-5): el hueco entre la tinta de los títulos y cada borde es el mismo, y los textos de las dos filas empiezan en la misma columna.
+- **#212** — **Nada de la pestaña sale de su contenedor**: leyenda que se ajusta bajo 1.240 y 900 px, etiqueta «Sin comparación» y marcador dentro del párrafo, medido entre 360 y 1.920 px.
+- **#213** — **Porcentajes sin espacio antes del signo** en la pestaña y en los textos de las barras, con la prueba de alertas rechazando la forma vieja (regla canónica del titular del 2026-12-18).
 
 
 ---
@@ -580,3 +588,14 @@ mockups y la decisión de contraste.
 - **Reclasificaciones:** ninguna.
 - **Lectura:** La sesión sube el peso de las decisiones de producto, que preparan la sección común de alertas de los tres productos.
 - **Verificación de cuadre (cuatro totales):** suma de la columna N° de la tabla temática = **207** (5+6+14+73+4+23+11+12+23+9+10+6+4+7); correlativo global (detalle cronológico, último #207) = **207**; fila Total del resumen estadístico = **207**; encabezado del archivo = v34/**207**. Los cuatro cuadran. Suma de porcentajes redondeados: 99%.
+
+## Delta del backlog (consolidación v35)
+
+> Integra **s36** (sesión 36; dos encargos autónomos bajo un solo traspaso, v35, sin traspaso intermedio: `20261218_avances_y_alertas` y `20261218_porcentaje_sin_espacio`). Verificado contra el detalle cronológico (último #207 a v34). Séptimo cierre instrumentado del repositorio (`cierre_sesion_autonomo_cc_v21.md`).
+
+- **s36: +6 entradas** (208–213). Foco: Salto de 4° básico medido, pestaña «Avances y alertas» publicada con reglas en R y porcentajes sin espacio. Total 207 → **213**.
+- **Clasificación (reparto de autoría):** #208 → "Verificación / auditoría (independiente)"; #209 → "Pipeline / motor (código productivo)"; #210 → "Decisión / gobernanza de producto"; #211 → "Visualización / diseño — rediseño UI"; #212 → "Saneamiento / calidad de datos de presentación"; #213 → "Saneamiento / calidad de datos de presentación". "Verificación / auditoría (independiente)" 10 → **11**; "Pipeline / motor (código productivo)" 12 → **13**; "Decisión / gobernanza de producto" 6 → **7**; "Visualización / diseño — rediseño UI" 73 → **74**; "Saneamiento / calidad de datos de presentación" 23 → **25**.
+- **Categorías nuevas:** ninguna.
+- **Reclasificaciones:** ninguna.
+- **Lectura:** La sesión convierte en código la sección común de alertas decidida en la sesión 35, con las reglas en R y su prueba, y suma dos entradas de calidad de presentación.
+- **Verificación de cuadre (cuatro totales):** suma de la columna N° de la tabla temática = **213** (5+6+14+74+4+23+11+13+25+9+11+7+4+7); correlativo global (detalle cronológico, último #213) = **213**; fila Total del resumen estadístico = **213**; encabezado del archivo = v35/**213**. Los cuatro cuadran. Suma de porcentajes redondeados: 100%.

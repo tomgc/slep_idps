@@ -1,34 +1,28 @@
 # SETTINGS_Y_PROMPTS_OPERACIONALES.md
 
-> **Versión 55.** Emitida con la POLITICA 6.9 y el instrumento de cierre
-> v20 por el encargo `20261217_nada_fuera_del_repositorio` (M18) de
-> `herramientas_dev`, según las decisiones D-88 a D-104 (en los anexos de
-> ese expediente). Cambios, todos de la regla **«nada necesario para
-> continuar vive fuera del repositorio»** (POLITICA §0.7), salvo el
-> último: (1) §1.2.1 y §4.6.1, la base de conocimiento de un Project deja
-> de ser fuente de los insumos de la apertura y de la documentación de un
-> proyecto; (2) §1.2.2, punto 4quinquies nuevo, el gatillo de traslado al
-> repositorio, que en una sesión BIBLIOTECA rige desde §1.5; (3) §1.5, el
-> cierre liviano gana las secciones «Síntesis para la apertura» y «Fuera
-> del repositorio»; (4) §2.2 punto 16 y §2.2.18, nuevas: la sección «Fuera
-> del repositorio» del traspaso, que vale por su vacío, con su traza
-> `fuera_del_repositorio` en el paquete de cierre (§2.1, con la sección en
-> su lista), que el instrumento v20 verifica, y su regla 12 en §2.3;
-> (5) §2.2.15, el registro de errores de una sesión sin cierre formal se
-> deposita en el repositorio y ya no queda en el historial de la
-> conversación; (6) «Dónde vive cada normativo» y §1.2.2 punto 3, la
-> fuente de las custom instructions es el kit y la cuenta carga una
-> copia; y (7) §2.4, el semáforo del mensaje de apertura admite `cerrado`,
-> como `ESTADO.md`. Nada más cambia.
+> **Versión 57.** Emitida con el protocolo de encargos v1.18 por el encargo
+> `20261221_modelos_vigentes` de `herramientas_dev`, según el pedido del
+> titular del 2026-12-21 y las decisiones desde la D-155 (anexos de ese
+> expediente). Cambios: (1) §1.2.6, «Encargos a Claude Code», punto 4:
+> **modelo vigente**; este documento deja de nombrar los modelos: cada
+> encargo corre con el modelo vigente de su celda, que está en
+> `encargos_autonomos/modelos_vigentes.md` del kit, o con otro si el
+> redactor lo declara con su razón; y (2) las citas vivas del protocolo de
+> encargos pasan a la v1.18 (§1.2.6, §2.1, §4.5 y §4.7.1). Desde esta
+> versión, pasar a un modelo nuevo no emite versión de este documento.
+> Nada más cambia.
 >
 > **Entrada en vigor.** Rige desde que está en `gobernanza/` del kit;
 > `/apertura` lo copia a cada proyecto. `/cierre` y `/apertura` no cambian
 > con esta versión: no se reinstala nada en las estaciones. Un paquete de
-> cierre redactado con la versión 54 no trae la traza
-> `fuera_del_repositorio`, y su `settings_version` ya detiene ese cierre
-> (§2.1): la sesión lo reemite con esta versión.
+> cierre redactado con la versión 56 lleva otra `settings_version`, que
+> detiene ese cierre (§2.1): la sesión que cierra relee este documento y lo
+> reemite con esta versión. Vale también para una sesión abierta hace
+> tiempo: al cerrar, cita la versión que lee ese día.
 >
 > **Versiones anteriores (una línea cada una; texto íntegro en git).**
+> **v56:** modelo por celda en los encargos (§1.2.6, «Encargos a Claude Code», punto 4): el modelo único de la versión 50 deja de regir y cada encargo corre con el modelo de su celda en la matriz del protocolo §2.12, o con el otro si el redactor lo declara con su razón; la entrega abre la sesión con el `pull` y el lanzamiento en una sola línea; emitida con el protocolo v1.17.
+> **v55:** nada necesario para continuar vive fuera del repositorio (POLITICA §0.7): la base de conocimiento de un Project deja de ser fuente (§1.2.1 y §4.6.1); gatillo de traslado al repositorio (§1.2.2 punto 4quinquies y §1.5); «Síntesis para la apertura» y «Fuera del repositorio» en el cierre liviano (§1.5); sección «Fuera del repositorio» del traspaso con su traza en el paquete (§2.2 punto 16, §2.2.18, §2.1 y §2.3); el registro de errores se deposita aunque la sesión no cierre (§2.2.15); la fuente de las custom instructions es el kit; y `cerrado` en el semáforo del mensaje de apertura (§2.4); emitida con la POLITICA 6.9 y el instrumento de cierre v20.
 > **v54:** el contrato de ecos y el mensaje de apertura: la sesión de chat que cierra verifica el eco de cierre y emite el mensaje de apertura (§2.4); «Síntesis para la apertura» en el traspaso (§2.2.14); la síntesis del receptor en el acuse (§1.2.3); la guardia de repositorio por el nombre del remoto `origin` y `raiz_proyecto` fuera del paquete (§2.1); y `verificar_citas_kit.R` con `--no-init-file` (§1.5); emitida con el instrumento de cierre v19.
 > **v53:** el criterio único de versionado (POLITICA §3) en el cierre y en la apertura: la I10, «versionado conforme», en la compuerta de repositorio (§2.1), que no bloquea mientras el repositorio no registre su bloque 6; la línea `Versionado:` de `/apertura` en el gatillo de la ordenación (§1.2.2 punto 4bis); el bloque 6 de la ordenación (§4.7) con `prompts/prompt_ordenacion_repositorio_v4.md`; y las citas al protocolo de encargos v1.16; emitida con la POLITICA 6.8.
 > **v52:** los normativos dejan la knowledge base: POLITICA y este documento se leen de `gobernanza/` del kit o de su copia en `50_documentacion/activa/` del proyecto, con una sola tabla, «Dónde vive cada normativo», y su orden de lectura en este encabezado; emitida con la POLITICA 6.7 y las custom instructions v7.
@@ -599,8 +593,8 @@ indica [X]; lo que propones [riesgo]. ¿Procedemos o ajustamos?"
     las sesiones en la nube; R5 revisa lo que viaja en cada push. El
     historial ya publicado se corrige con
     `prompts/quitar_atribucion_repo_v1.md`, nunca de paso.
-- **Encargos a Claude Code (v39; v40; v41; v44; v45; v46; v48; v50; v51).** El protocolo es
-  `encargo_autonomo_claude_code_v1.md` (v1.16), y se lee desde
+- **Encargos a Claude Code (v39; v40; v41; v44; v45; v46; v48; v50; v51; v56; v57).** El protocolo es
+  `encargo_autonomo_claude_code_v1.md` (v1.18), y se lee desde
   `herramientas_dev/encargos_autonomos/` en la carpeta conectada del kit,
   sin pedirlo (v41: no vive en la knowledge base del Project; v46: vive en
   esa carpeta desde el 2026-11-16). Sin el kit conectado (claude.ai, chat
@@ -631,14 +625,18 @@ indica [X]; lo que propones [riesgo]. ¿Procedemos o ajustamos?"
      paso 5, escrita en `<EXPEDIENTE>/50_evaluacion.md` y commiteada con
      `docs(evaluacion): <tema>` (v51): es lo que lee el agregador de
      errores de la cartera.
-  4. *Modelo y esfuerzo (v45; v48; v50; v51).* El encargo corre con la celda, el
-     modelo y el esfuerzo que fija su línea `EJECUCIÓN:` (protocolo §2.12,
-     v1.16): modelo único `claude-opus-5-5`, en toda celda y en todo rol,
-     con esfuerzo `high` o superior (decisión del titular del 2026-11-19,
-     que reemplaza a la del 2026-11-16 en lo que nombraba a
-     `claude-fable-5-2`). La entrega abre la sesión con
-     `claude --model claude-opus-5-5 --effort <nivel>` en un bloque y lleva
-     la instrucción de ejecutar en otro, sin `/clear` ni `/effort` aparte.
+  4. *Modelo y esfuerzo (v45; v48; v50; v51; v56; v57).* El encargo corre
+     con la celda, el modelo y el esfuerzo que fija su línea `EJECUCIÓN:`
+     (protocolo §2.12, v1.18): el **modelo vigente** de su celda, que está
+     en `encargos_autonomos/modelos_vigentes.md` del kit y no aquí, u otro
+     si el redactor lo declara con su razón escrita, y esfuerzo `high` o
+     superior (decisiones D-89, D-155 y D-159). Al redactar, la sesión
+     compara esa tabla con la documentación de Anthropic; el titular decide
+     cada cambio, que son filas nuevas y no una versión de este documento. La entrega trae el repositorio y abre la sesión en una
+     sola línea,
+     `git -C <raíz> pull --ff-only && cd <raíz> && claude --model <ID> --effort <nivel>`,
+     en un bloque, y lleva la instrucción de ejecutar en otro,
+     sin `/clear` ni `/effort` aparte.
 - **El turno termina proponiendo.** En sesión de proyecto, un
   turno solo puede terminar en uno de tres estados: (a) propuesta concreta
   del siguiente paso con recomendación (política 0.1); (b) compuerta
@@ -1348,7 +1346,7 @@ la guarda de locale, el escáner y los normativos del kit, escribe el traspaso
 v01 con su backlog inicial, el log de cierres y `ESTADO.md`, y corre el
 escáner antes de los commits de documentación, en el orden de fases del
 instrumento vigente. El push queda al titular (protocolo de encargos §2.1,
-v1.16). Su reporte final trae el eco de cierre del instrumento vigente (F10
+v1.18). Su reporte final trae el eco de cierre del instrumento vigente (F10
 punto 4), con las mismas claves y la línea `Fin del eco:`, en un solo bloque
 de código; la línea que no aplica a un primer cierre lleva `no aplica`
 (v54). Así la sesión lo verifica como cualquier otro eco (§2.4); como el
@@ -2236,7 +2234,7 @@ no); y cada corrida deja una sección en
 (`plantillas/auditoria_helpers.R`) se copian idénticos al proyecto y el
 orquestador se rellena desde `plantillas/auditoria_orquestador_plantilla.R`;
 ambos llegan con arnés en `plantillas/tests/`. Se ejecuta como encargo
-autónomo (`encargo_autonomo_claude_code_v1.md`, v1.16, con `EXPEDIENTE:` y
+autónomo (`encargo_autonomo_claude_code_v1.md`, v1.18, con `EXPEDIENTE:` y
 FASE L; su log es `<EXPEDIENTE>/50_log.md`, distinto del acumulativo
 `auditorias_log.md`);
 su bloque A6 se copia tal cual a la subsección "Auditoría de cifras" del
@@ -2486,7 +2484,7 @@ por bloque, y la compuerta es la aprobación del encargo, antes de ejecutar.
 Hasta la v39 terminaba en un PR sin merge: el orden quedaba en una rama que
 `/apertura` no mira (0bis mide `origin/HEAD`) y la sesión siguiente volvía a
 trabajar sobre el árbol desordenado. El push lo autoriza el encargo, como
-intervención prevista del titular (protocolo de encargos §2.1, v1.16); sin esa
+intervención prevista del titular (protocolo de encargos §2.1, v1.18); sin esa
 autorización o sin su OK, los commits quedan locales y el reporte lo declara.
 
 #### 4.7.2 Alcance (siete bloques, un commit por bloque)
