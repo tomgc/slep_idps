@@ -3,21 +3,21 @@ slug: slep_idps
 nombre_real: Motor de comparación interactivo de los Indicadores de Desarrollo Personal y Social (IDPS)
 categoria: activo
 semaforo: activo
-sesion_actual: v34
-ultima_actividad: 2026-12-18
+sesion_actual: v35
+ultima_actividad: 2026-12-29
 maneja_sensibles: false
-tipo_pendiente: nuevo
-sesion_abierta: true
+tipo_pendiente: deuda_heredada
+sesion_abierta: false
 maquina: estacion_windows
-commit_cierre: 1622c16
-traspaso_vigente: traspaso_cierre_v34.md
+commit_cierre: bf7c50a
+traspaso_vigente: traspaso_cierre_v35.md
 cierre_incompleto: no
 insumos_verificados: 2026-10-07
 ventana_insumos: ./20_insumos
 ---
 ## En que vamos
-La sesión 35 publicó el filtro SLEP por año de traspaso (D-C1) y la ficha con paso hacia adelante. Además definió los criterios, la orientación de uso y el diseño de la sección «Avances y alertas», aprobados en un lienzo que fija la norma común de los tres productos.
+La sesión 36 publicó la pestaña «Avances y alertas» con las reglas y los textos en R y su prueba, solo para 4° básico y 2° medio, y aplicó al motor la regla de los porcentajes sin espacio antes del signo. El salto de 4° básico en Costa Central quedó medido y explicado antes de publicar. Al cierre se revisó el año de traspaso SLEP de 2027: cuatro SLEP agrupan hoy 5 comunas que postergaron su traspaso, pendiente de decisión.
 ## Proximo paso
-Medir el salto de 4° básico en Costa Central y redactar el encargo que implementa «Avances y alertas» con las reglas en R y la prueba de textos.
+Recibir la revisión del titular de la pestaña publicada y su prueba en Safari de iPhone, y corregir en un encargo lo que salga; decidir y encargar la corrección del año de traspaso de 2027 (pendiente 7).
 ## Bloqueantes
 - ninguno
