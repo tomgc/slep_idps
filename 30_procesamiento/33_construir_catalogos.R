@@ -17,8 +17,10 @@
 #
 # Insumos  : 20_insumos/auxiliares/directorio_oficial_ee_publico.csv
 #            20_insumos/auxiliares/20261126_directorio_slep_total_comuna.xlsx
+#            20_insumos/auxiliares/correccion_traspaso_slep.csv (postergaciones)
 #            20_insumos/auxiliares/referencias_idps/idps_corpus_conceptual.json
 #            10_utils/10_configuracion.R (crosswalk texto<->id)
+#            10_utils/10_traspaso_slep.R (reglas del anio y mes de traspaso)
 # Salidas  : 40_salidas/intermedios/comunas_chile.parquet
 #            40_salidas/intermedios/sleps_chile.parquet
 #            40_salidas/intermedios/establecimientos_chile.parquet
@@ -39,10 +41,16 @@ source(here::here("10_utils", "10_utils.R"))
 instalar_si_falta(c("readr", "readxl", "dplyr", "tidyr", "purrr", "tibble",
                     "stringr", "arrow", "jsonlite"))
 source(here::here("10_utils", "10_configuracion.R"))
+source(here::here("10_utils", "10_traspaso_slep.R"))
 
-# Ultimo anio con datos vigente (corte del directorio): gobierna la rama de
-# SLEP ya traspasados (COD_DEPE 6).
+# Ultimo anio y mes de traspaso que refleja la dependencia (COD_DEPE) del
+# directorio de establecimientos: gobiernan la rama de SLEP ya traspasados
+# (COD_DEPE 6). Segun sus glosas es al 30 de abril, pero el de 2025 trae ya como
+# SLEP a las comunas traspasadas en julio de 2025 (Costa Central y Elqui): por
+# eso el mes es 7. Con otro directorio se revisan los dos, y si no calzan con su
+# dependencia, traspaso_comprobar_dependencia() detiene el paso.
 ANIO_DATOS_VIGENTE <- 2025L
+MES_DATOS_VIGENTE  <- 7L
 
 # Anio en curso: gobierna la rama prospectiva (SLEP que asumen la educacion
 # hasta el anio siguiente, con sus establecimientos aun en COD_DEPE 1 o 2).
@@ -121,7 +129,9 @@ message(sprintf("    OK: %d establecimientos.", nrow(df_estab)))
 # El anio de traspaso es por comuna y se toma del anio de agno_mes_traspaso_educ
 # (decision de cartera D-C1, 2026-12-16: las comunas que postergaron siguen
 # municipales; igual en slep_simce_adecuado y slep_categoria_desempeno). Un SLEP
-# entra solo con las comunas que cumplen su rama.
+# entra solo con las comunas que cumplen su rama. Lo que una norma posterior a la
+# planilla cambio va en correccion_traspaso_slep.csv, nunca en la planilla
+# (50_documentacion/activa/decisiones/20261229_decision_traspaso_slep.md).
 message("[A4] sleps_chile.parquet...")
 df_sleps_raw <- readxl::read_excel(
   here::here("20_insumos", "auxiliares", "20261126_directorio_slep_total_comuna.xlsx"),
@@ -135,29 +145,32 @@ df_slep_comunas <- df_sleps_raw |>
   dplyr::transmute(
     cod_slep      = as.character(cod_slep),
     nombre_slep   = nombre_slep_formato,
-    anio_traspaso = suppressWarnings(as.integer(sub("-.*$", "", agno_mes_traspaso_educ))),
+    agno_mes      = agno_mes_traspaso_educ,
     cod_com_rbd   = as.character(cod_com_rbd)
   ) |>
   dplyr::distinct()
 stopifnot("Comuna repetida en el directorio de SLEP" =
             !anyDuplicated(df_slep_comunas$cod_com_rbd))
-stopifnot("Anio de traspaso no numerico en el directorio de SLEP (D-C1)" =
-            !anyNA(df_slep_comunas$anio_traspaso))
+correccion <- traspaso_leer_correccion(here::here(RUTA_CORRECCION))
+df_slep_comunas$agno_mes <- traspaso_corregir(df_slep_comunas$cod_com_rbd, df_slep_comunas$agno_mes, correccion)
+message(sprintf("    correccion de traspaso: %d comunas.", nrow(correccion)))
+am <- traspaso_anio_mes(df_slep_comunas$agno_mes)
+df_slep_comunas$anio_traspaso <- am$anio
+rama <- traspaso_rama(am$anio, am$mes, ANIO_DATOS_VIGENTE, MES_DATOS_VIGENTE, ANIO_EN_CURSO)
 
-# Rama traspasados: COD_DEPE 6 en comunas con traspaso <= ANIO_DATOS_VIGENTE.
-comunas_traspasadas <- df_slep_comunas |>
-  dplyr::filter(.data$anio_traspaso <= ANIO_DATOS_VIGENTE) |>
-  dplyr::pull(cod_com_rbd) |> unique()
-# Rama prospectiva: COD_DEPE 1 o 2 en comunas con traspaso posterior al corte
-# del directorio y no posterior al anio siguiente al anio en curso.
-comunas_prospectivas <- df_slep_comunas |>
-  dplyr::filter(.data$anio_traspaso > ANIO_DATOS_VIGENTE,
-                .data$anio_traspaso <= ANIO_EN_CURSO + 1L) |>
-  dplyr::pull(cod_com_rbd) |> unique()
+# Rama traspasados: COD_DEPE 6 en comunas traspasadas hasta el anio y mes que
+# refleja el directorio.
+comunas_traspasadas  <- df_slep_comunas$cod_com_rbd[rama == "traspasada"]
+# Rama prospectiva: COD_DEPE 1 o 2 en comunas con traspaso posterior a ese mes y
+# no posterior al anio siguiente al anio en curso.
+comunas_prospectivas <- df_slep_comunas$cod_com_rbd[rama == "prospectiva"]
 
-df_dir_slep <- df_dir |>
+df_dir_vigente <- df_dir |>
   dplyr::filter(.data$ESTADO_ESTAB == 1, .data$MATRICULA == 1) |>
-  dplyr::mutate(cod_com_rbd = as.character(COD_COM_RBD)) |>
+  dplyr::mutate(cod_com_rbd = as.character(COD_COM_RBD))
+traspaso_comprobar_dependencia(df_dir_vigente$COD_DEPE, df_dir_vigente$cod_com_rbd, comunas_traspasadas)
+
+df_dir_slep <- df_dir_vigente |>
   dplyr::filter(
     (.data$COD_DEPE == 6 & .data$cod_com_rbd %in% comunas_traspasadas) |
       (.data$COD_DEPE %in% c(1, 2) & .data$cod_com_rbd %in% comunas_prospectivas)
