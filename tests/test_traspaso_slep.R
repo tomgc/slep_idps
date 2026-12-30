@@ -10,8 +10,8 @@
 #                en vez de julio, si;
 #            (3) un directorio simulado al 30 de abril de 2027: las comunas que se
 #                traspasan en julio siguen municipales, y darlas por traspasadas detiene;
-#            (4) sleps_chile.parquet: sin las comunas corregidas, y el conjunto con
-#                traspaso 2027 que comparan los tres productos hermanos.
+#            (4) sleps_chile.parquet: sin las comunas corregidas, y el conjunto de
+#                establecimientos que comparan los tres productos hermanos.
 # Uso      : Rscript tests/test_traspaso_slep.R
 # Salida   : una linea por grupo y «=== TRASPASO OK (<n> comprobaciones) ===»; codigo 0
 #            si todo cuadra y 1 si algo falla. No imprime ningun RBD.
@@ -28,8 +28,6 @@ comprobar <- function(cond, que) {
 }
 # Mensaje con que se detiene una expresion, o "" si no se detiene.
 detiene <- function(expr) tryCatch({ force(expr); "" }, error = conditionMessage)
-# Mensaje del aviso que da una expresion, o "" si no avisa.
-avisa   <- function(expr) tryCatch({ force(expr); "" }, warning = conditionMessage)
 
 # --- 1. Reglas con casos armados a mano ----------------------------------------------
 rama <- function(anio, mes, datos = c(2025L, 7L), en_curso = 2026L) {
@@ -41,16 +39,18 @@ comprobar(identical(rama(c(2028L, 2035L), c(1L, 1L)), rep("fuera", 2)), "Rama: 2
 comprobar(identical(rama(c(2027L, 2027L, 2035L), c(1L, 7L, 1L), datos = c(2027L, 4L), en_curso = 2027L),
                     c("traspasada", "prospectiva", "fuera")), "Rama: al 30 de abril de 2027, julio sigue municipal")
 
-caso <- data.frame(cod_com_rbd = "2", nom_comuna = "Dos", agno_mes_planilla = "2027-1", agno_mes_correcto = "2035-1")
-comprobar(identical(traspaso_corregir(c("1", "2"), c("2027-1", "2027-1"), caso), c("2027-1", "2035-1")),
-          "Correccion: cambia solo la comuna de la fila")
-comprobar(grepl("sobran: Dos", avisa(traspaso_corregir(c("1", "2"), c("2027-1", "2035-1"), caso)), fixed = TRUE),
-          "Correccion: avisa si la planilla ya trae el valor correcto")
-comprobar(grepl("Dos (2028-1)", detiene(traspaso_corregir(c("1", "2"), c("2027-1", "2028-1"), caso)), fixed = TRUE),
-          "Correccion: se detiene si la planilla trae un tercer valor")
-comprobar(grepl("no esta en la planilla: Dos", detiene(traspaso_corregir("1", "2027-1", caso)), fixed = TRUE),
+caso <- data.frame(cod_com_rbd = "2", nom_comuna = "Dos", cod_slep = "9", agno_mes_planilla = "2027-1", agno_mes_corregido = "2035-1")
+corregir <- function(agno_mes, slep = c("8", "9"), com = c("1", "2")) traspaso_corregir(com, slep, agno_mes, caso)
+comprobar(identical(corregir(c("2027-1", "2027-1")), c("2027-1", "2035-1")), "Correccion: cambia solo la comuna de la fila")
+comprobar(grepl("Dos (2035-1). Su fila sobra", detiene(corregir(c("2027-1", "2035-1"))), fixed = TRUE),
+          "Correccion: se detiene si la planilla ya trae el valor corregido")
+comprobar(grepl("Dos (2028-1). Su fila sobra", detiene(corregir(c("2027-1", "2028-1"))), fixed = TRUE),
+          "Correccion: se detiene si la planilla trae otro valor")
+comprobar(grepl("con otro SLEP: Dos", detiene(corregir(c("2027-1", "2027-1"), com = c("1", "3"))), fixed = TRUE),
           "Correccion: se detiene si la comuna no esta en la planilla")
-comprobar(grepl("forma distinta de AAAA-M", detiene(traspaso_corregir(c("1", "2"), c("2027-1", NA), caso)), fixed = TRUE),
+comprobar(grepl("con otro SLEP: Dos", detiene(corregir(c("2027-1", "2027-1"), slep = c("9", "8"))), fixed = TRUE),
+          "Correccion: se detiene si la comuna esta en otro SLEP")
+comprobar(grepl("forma distinta de AAAA-M", detiene(corregir(c("2027-1", NA))), fixed = TRUE),
           "Correccion: se detiene si la planilla trae la celda vacia")
 comprobar(all(nzchar(c(detiene(traspaso_anio_mes("2027")), detiene(traspaso_anio_mes(NA)), detiene(traspaso_anio_mes("2027-13"))))),
           "Anio y mes: se detiene ante otra forma")
@@ -72,7 +72,14 @@ pla <- readxl::read_excel(
   sheet = "Sheet 1", col_types = "text"
 )
 corr <- traspaso_leer_correccion(here::here(RUTA_CORRECCION))
-am <- traspaso_anio_mes(traspaso_corregir(pla$cod_com_rbd, pla$agno_mes_traspaso_educ, corr))
+# El archivo es el mismo en los tres productos: su md5, sin contar un retorno de carro
+# que agregue la maquina.
+bytes <- readBin(here::here(RUTA_CORRECCION), "raw", n = file.size(here::here(RUTA_CORRECCION)))
+comprobar(identical(unclass(as.character(openssl::md5(bytes[bytes != as.raw(13L)]))), "51d5af3c958762831a74cd84c10af6bc"),
+          "Correccion: el archivo es el comun a los tres productos")
+comprobar(setequal(corr$cod_com_rbd, c("2102", "2103", "6115", "13120", "13605")) && all(corr$agno_mes_corregido == "2035-1"),
+          "Correccion: las cinco comunas, con 2035-1")
+am <- traspaso_anio_mes(traspaso_corregir(pla$cod_com_rbd, pla$cod_slep, pla$agno_mes_traspaso_educ, corr))
 dir <- readr::read_delim(
   here::here("20_insumos", "auxiliares", "directorio_oficial_ee_publico.csv"),
   delim = ";", locale = readr::locale(encoding = "UTF-8"), show_col_types = FALSE, progress = FALSE,
@@ -99,6 +106,10 @@ comprobar(detiene(traspaso_comprobar_dependencia(dep27, com, trasp(2027L, 4L, 20
 comprobar(grepl("20 comunas dadas por traspasadas", detiene(traspaso_comprobar_dependencia(dep27, com, trasp(2027L, 12L, 2027L))), fixed = TRUE),
           "2027: comparar solo el anio se detiene, por las 20 comunas de julio")
 comprobar(!any(corr$cod_com_rbd %in% trasp(2027L, 4L, 2027L)), "2027: las comunas postergadas no estan entre las traspasadas")
+# Con el anio en curso en 2027 entran los SLEP de 2028: ninguno queda con dos anios.
+entra <- traspaso_rama(am$anio, am$mes, anio_datos, mes_datos, 2027L) == "prospectiva"
+comprobar(all(tapply(am$anio[entra], pla$cod_slep[entra], function(a) length(unique(a))) == 1L),
+          "2027: con ANIO_EN_CURSO en 2027 ningun SLEP queda con dos anios")
 cat(sprintf("directorio: datos a %d-%d, %d comunas en julio de 2027\n", anio_datos, mes_datos, length(julio)))
 
 # --- 4. sleps_chile.parquet ----------------------------------------------------------------
@@ -115,11 +126,13 @@ comprobar(identical(comp("Costa Central"), c(4L, 73L)), "Catalogo: Costa Central
 S27 <- S[S$anio_traspaso == 2027L, ]
 comprobar(length(unique(S27$cod_slep)) == 9L && length(unique(S27$cod_com_rbd)) == 43L && nrow(S27) == 655L,
           "Catalogo: 9 SLEP, 43 comunas y 655 establecimientos con traspaso 2027")
-# Lo que comparan los tres productos (D-C1): una linea por establecimiento, ordenada por bytes.
-lineas <- sort(paste(S27$cod_slep, S27$cod_com_rbd, S27$rbd, sep = ";"), method = "radix")
-cat(sprintf("conjunto 2027: %d SLEP, %d comunas, %d establecimientos, md5 %s\n",
-            length(unique(S27$cod_slep)), length(unique(S27$cod_com_rbd)), nrow(S27),
-            unclass(as.character(openssl::md5(charToRaw(paste0(paste(lineas, collapse = "\n"), "\n")))))))
+# Lo que comparan los tres productos antes de publicar (decision, seccion 5): una linea por
+# establecimiento, «cod_slep cod_com_rbd rbd», ordenadas por bytes y sin salto final.
+lineas <- sort(unique(paste(S$cod_slep, S$cod_com_rbd, S$rbd)), method = "radix")
+md5 <- unclass(as.character(openssl::md5(charToRaw(paste(lineas, collapse = "\n")))))
+comprobar(length(lineas) == 2992L && identical(md5, "07719a36f9949145de8631d4b5ddd2dd"),
+          "Catalogo: el conjunto comun a los tres productos")
+cat(sprintf("catalogo: %d %s\n", length(lineas), md5))
 
 if (length(fallas) > 0L) {
   cat(sprintf("=== TRASPASO FALLA (%d de %d): %s ===\n", length(fallas), n_ok + length(fallas), fallas[1]))

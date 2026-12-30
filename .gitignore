@@ -134,3 +134,7 @@ diagnostico_*.md
 CLAUDE.md
 # Retirada por 98_alinear_gitignore.R v1.1 (2026-12-08): 50_documentacion/activa/POLITICA_PROYECTO.md (ignoraba copias mecánicas)
 # Retirada por 98_alinear_gitignore.R v1.1 (2026-12-08): 50_documentacion/activa/SETTINGS_Y_PROMPTS_OPERACIONALES.md (ignoraba copias mecánicas)
+# Reapertura de las postergaciones de traspaso (sesión 37); fila en 50_datos_versionados_autorizados.md
+!20_insumos/auxiliares/
+20_insumos/auxiliares/*
+!20_insumos/auxiliares/20261229_postergaciones_traspaso_slep.csv

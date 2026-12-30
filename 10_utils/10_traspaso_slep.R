@@ -13,10 +13,11 @@
 #            una fila por comuna, y estas funciones lo aplican.
 # =============================================================================
 
-# Archivo de correccion, relativo a la raiz del proyecto.
-RUTA_CORRECCION <- file.path("20_insumos", "auxiliares", "correccion_traspaso_slep.csv")
-COLS_CORRECCION <- c("cod_com_rbd", "nom_comuna", "agno_mes_planilla", "agno_mes_correcto",
-                     "norma", "resolucion", "fuente", "fecha_consulta")
+# Archivo de correccion, relativo a la raiz del proyecto. Es el mismo, sin cambios, en
+# slep_categoria_desempeno (su origen), slep_simce_adecuado y slep_idps.
+RUTA_CORRECCION <- file.path("20_insumos", "auxiliares", "20261229_postergaciones_traspaso_slep.csv")
+COLS_CORRECCION <- c("cod_com_rbd", "nom_comuna", "cod_slep", "agno_mes_planilla", "agno_mes_corregido",
+                     "norma", "fuente", "fecha_consulta", "observacion")
 
 # «AAAA-M» -> anio y mes enteros. Se detiene ante cualquier otra forma.
 traspaso_anio_mes <- function(x) {
@@ -41,36 +42,30 @@ traspaso_leer_correccion <- function(ruta) {
   if (anyNA(corr)) stop("[TRASPASO] el archivo de correccion trae celdas vacias.", call. = FALSE)
   if (anyDuplicated(corr$cod_com_rbd)) stop("[TRASPASO] comuna repetida en el archivo de correccion.", call. = FALSE)
   traspaso_anio_mes(corr$agno_mes_planilla)
-  traspaso_anio_mes(corr$agno_mes_correcto)
+  traspaso_anio_mes(corr$agno_mes_corregido)
   corr
 }
 
-# Aplica la correccion sobre el agno_mes de la planilla, comuna por comuna.
-#   - la planilla trae el valor que se corrige: se reemplaza;
-#   - la planilla ya trae el valor correcto: la fila sobra, y se avisa;
-#   - la planilla trae un tercer valor, o no trae la comuna: se detiene, porque la
-#     norma o la planilla cambiaron y hay que leerlas de nuevo.
-traspaso_corregir <- function(cod_com, agno_mes, corr) {
+# Aplica la correccion sobre el agno_mes de la planilla, comuna por comuna: el valor
+# corregido reemplaza al que la planilla traia. Se detiene y nombra la comuna si no esta
+# en la planilla con el mismo SLEP, o si la planilla ya no trae el valor anotado: esa
+# fila sobra, y hay que leer de nuevo la planilla y la norma.
+traspaso_corregir <- function(cod_com, cod_slep, agno_mes, corr) {
   i <- match(corr$cod_com_rbd, cod_com)
-  if (anyNA(i)) {
-    stop("[TRASPASO] comuna de la correccion que no esta en la planilla: ",
-         paste(corr$nom_comuna[is.na(i)], collapse = ", "), call. = FALSE)
+  ajena <- is.na(i) | corr$cod_slep != cod_slep[i]
+  if (any(ajena)) {
+    stop("[TRASPASO] comuna de la correccion que no esta en la planilla, o con otro SLEP: ",
+         paste(corr$nom_comuna[ajena], collapse = ", "), call. = FALSE)
   }
-  hoy   <- agno_mes[i]
+  hoy <- agno_mes[i]
   traspaso_anio_mes(hoy)   # se detiene si la planilla trae otra forma o una celda vacia
-  sobra <- hoy == corr$agno_mes_correcto
-  otro  <- !sobra & hoy != corr$agno_mes_planilla
-  if (any(otro)) {
-    stop("[TRASPASO] la planilla cambio y no trae ni el valor corregido ni el correcto: ",
-         paste0(corr$nom_comuna[otro], " (", hoy[otro], ")", collapse = ", "),
-         ". Revisa ", basename(RUTA_CORRECCION), ".", call. = FALSE)
-  }
+  sobra <- hoy != corr$agno_mes_planilla
   if (any(sobra)) {
-    warning("[TRASPASO] la planilla ya trae el valor correcto; estas filas de ",
-            basename(RUTA_CORRECCION), " sobran: ",
-            paste(corr$nom_comuna[sobra], collapse = ", "), call. = FALSE)
+    stop("[TRASPASO] la planilla ya no trae el valor anotado: ",
+         paste0(corr$nom_comuna[sobra], " (", hoy[sobra], ")", collapse = ", "),
+         ". Su fila sobra en ", basename(RUTA_CORRECCION), ": revisala.", call. = FALSE)
   }
-  agno_mes[i] <- corr$agno_mes_correcto
+  agno_mes[i] <- corr$agno_mes_corregido
   agno_mes
 }
 

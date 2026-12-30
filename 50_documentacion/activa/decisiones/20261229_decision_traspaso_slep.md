@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-29 (la regla base, D-C1, es del 2026-12-16)
 - **Sesiones:** 35 (D-C1), 36 (revisión de los traspasos de 2027) y 37 (corrección y regla con mes)
-- **Encargo que la implementa:** `50_documentacion/encargos/202612/20261229_traspaso_slep_2027/50_encargo.md`
+- **Encargo que la implementa:** `50_documentacion/encargos/202612/20261229_traspaso_slep_2027/50_encargo.md`; el archivo común reemplazó al propio el 2026-12-30
 - **Código:** reglas en `10_utils/10_traspaso_slep.R`, que usa el paso 33 (`30_procesamiento/33_construir_catalogos.R`); prueba en `tests/test_traspaso_slep.R`
 - **Tipo:** datos de referencia. No cambia ninguna cifra de un establecimiento; cambia qué establecimientos agrupa cada SLEP
 - **Estado:** aprobada por el titular. D-C1 rige igual en `slep_idps`, `slep_simce_adecuado` y `slep_categoria_desempeno`; hasta hoy no tenía un documento propio en el repositorio: su texto estaba en el encargo `20261216_slep_proximo_anio_dc1`, en los comentarios del paso 33 y en la base de conocimiento del Project
@@ -21,7 +21,7 @@
 
 La Ley 21.859, publicada el 17 de diciembre de 2026, permitió pedir la postergación del traspaso del 1 de enero de 2027. El Ministerio de Educación acogió cinco solicitudes el 21 de diciembre, según la prensa. La planilla es anterior y todavía trae `2027-1` para ellas.
 
-| Comuna | SLEP | Planilla | Correcto |
+| Comuna | SLEP | Planilla | Corregido |
 |---|---|---|---|
 | Mejillones (2102) | Antofagasta | `2027-1` | `2035-1` |
 | Sierra Gorda (2103) | Antofagasta | `2027-1` | `2035-1` |
@@ -30,11 +30,11 @@ La Ley 21.859, publicada el 17 de diciembre de 2026, permitió pedir la posterga
 | Peñaflor (13605) | Talagante | `2027-1` | `2035-1` |
 
 - **Por qué 2035 y no 2028.** La postergación no tiene una fecha de término cierta. El Ministerio evalúa cada año si la comuna sigue cumpliendo, y la comuna puede mantener sus establecimientos por un año adicional, renovable (Ley 21.040, artículo décimo transitorio, con los incisos que agregó la Ley 21.859). El tope es 2035 (Ley 21.819). La planilla ya marca así a Zapallar, El Carmen y Santo Domingo, con su postergación autorizada. Además, con 2028 el catálogo se detendría al pasar `ANIO_EN_CURSO` a 2027, porque los cuatro SLEP quedarían con dos años de traspaso.
-- **Dónde vive la corrección.** En `20_insumos/auxiliares/correccion_traspaso_slep.csv`, una fila por comuna, con el valor de la planilla, el correcto, la norma, la resolución y la fuente. El paso 33 la aplica. Si la planilla ya trae el valor correcto, avisa que la fila sobra. Si trae un tercer valor, se detiene.
+- **Dónde vive la corrección.** En `20_insumos/auxiliares/20261229_postergaciones_traspaso_slep.csv`, una fila por comuna, con el valor de la planilla, el corregido, la norma y la fuente. El paso 33 la aplica. Si la planilla deja de traer el valor anotado, el paso se detiene y nombra la comuna: esa fila sobra.
+- **El archivo es común a los tres productos** (titular, 2026-12-29). Su origen es `slep_categoria_desempeno`, con su propia decisión, `20261229_decision_postergaciones_traspaso.md`. Cada producto lleva una copia sin cambios, con md5 `51d5af3c958762831a74cd84c10af6bc`, hasta que exista en el repositorio común de bases. Reemplaza al archivo propio que este proyecto tuvo el 2026-12-30, `correccion_traspaso_slep.csv`, con las mismas cinco comunas y los mismos valores.
 - **Se revisa cada año.** Si una de las cinco deja de cumplir o no renueva, su fila cambia al año de traspaso que corresponda.
 - **Santo Domingo queda por aclarar.** La planilla le pone `2035-1`, pero su observación habla del 1 de julio de 2027. Sigue fuera del motor, como hasta ahora.
-- **Falta** el número de cada resolución: la columna dice «Sin dato».
-- **El archivo es de este proyecto por ahora.** El titular prevé un lugar común de bases para la cartera. Cuando exista ahí una corrección, este proyecto la adopta y retira la suya; el formato es el mismo para que se pueda copiar tal cual.
+- **Falta** el número de cada resolución: se conocen por la prensa. Un cambio en el archivo se hace en los tres productos a la vez.
 
 ## 3. Lo que se confirmó y no cambia
 
@@ -52,7 +52,7 @@ Comparar solo el año daría por traspasadas en 2027 a las 20 comunas de julio, 
 
 - En el catálogo, los cuatro SLEP quedan con: Antofagasta, 2 comunas y 58 establecimientos (antes, 4 y 65); Valle Cachapoal, 6 y 50 (antes, 7 y 77); La Quebrada, 2 y 40 (antes, 3 y 58); Talagante, 4 y 28 (antes, 5 y 41). El selector del motor cuenta solo los que tienen datos: 49, 47, 37 y 26 (antes, 55, 71, 53 y 38).
 - En el motor, 58 establecimientos con datos dejan de tener SLEP y siguen como municipales de su comuna. Cambian los agregados de esos cuatro SLEP en toda la serie y sus resúmenes de «Avances y alertas». Todo lo demás queda igual.
-- **Compuerta de cartera:** ninguno de los tres productos publica este cambio hasta que los tres den el mismo conjunto. Se compara con la línea `conjunto 2027` de `tests/test_traspaso_slep.R`: 9 SLEP, 43 comunas, 655 establecimientos y md5 `a991b06f1dca63b2886cf182d8ef0c80` (una línea `cod_slep;cod_com_rbd;rbd` por establecimiento, ordenadas por bytes). El conjunto de los 9 SLEP que comparaba D-C1 ya no basta: es el mismo antes y después.
+- **Compuerta de cartera:** ninguno de los tres productos publica este cambio hasta que los tres den el mismo conjunto: `2992 07719a36f9949145de8631d4b5ddd2dd`. Es la línea `catalogo` de `tests/test_traspaso_slep.R` (una línea `cod_slep cod_com_rbd rbd` por establecimiento de `sleps_chile.parquet`, ordenadas por bytes). Son 45 SLEP y 211 comunas; con traspaso 2027, 9 SLEP, 43 comunas y 655 establecimientos. El conjunto de los 9 SLEP que comparaba D-C1 ya no basta: es el mismo antes y después.
 - Mientras tanto, `40_salidas/motor_idps.html` trae el cambio y `docs/index.html`, no. `tests/verificar_motor.R` lo sabe (`HASH_PUBLICADO`). Al publicar, se copia el motor a `docs/index.html` y `HASH_PUBLICADO` vuelve a `NULL`, en el mismo commit.
 
 ## 6. Fuentes

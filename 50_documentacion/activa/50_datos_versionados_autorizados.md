@@ -32,6 +32,7 @@ Qué contienen los datos versionados:
 20_insumos/*                       # planillas públicas IDPS (Agencia de Calidad) y auxiliares
 20_insumos/*/*                     # historico/, auxiliares/
 20_insumos/*/*/*                   # historico/glosas/, auxiliares/referencias_idps/
+20_insumos/auxiliares/20261229_postergaciones_traspaso_slep.csv  # comunas que postergaron su traspaso a un SLEP, con norma y fuente; común a los tres productos (sesión 37); 0 líneas con forma de RUT en 6 líneas, 2026-12-30
 40_salidas/intermedios/*           # parquet derivados del pipeline (reproducibilidad del build)
 renv/settings.json                 # configuracion de renv, no es dato
 40_salidas/publico/contexto_idps.parquet  # contrato de contexto (paso 36, rama feat/contrato-contexto): derivado de planillas publicas, nivel establecimiento (s33l)

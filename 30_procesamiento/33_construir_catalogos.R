@@ -17,7 +17,7 @@
 #
 # Insumos  : 20_insumos/auxiliares/directorio_oficial_ee_publico.csv
 #            20_insumos/auxiliares/20261126_directorio_slep_total_comuna.xlsx
-#            20_insumos/auxiliares/correccion_traspaso_slep.csv (postergaciones)
+#            20_insumos/auxiliares/20261229_postergaciones_traspaso_slep.csv
 #            20_insumos/auxiliares/referencias_idps/idps_corpus_conceptual.json
 #            10_utils/10_configuracion.R (crosswalk texto<->id)
 #            10_utils/10_traspaso_slep.R (reglas del anio y mes de traspaso)
@@ -130,7 +130,8 @@ message(sprintf("    OK: %d establecimientos.", nrow(df_estab)))
 # (decision de cartera D-C1, 2026-12-16: las comunas que postergaron siguen
 # municipales; igual en slep_simce_adecuado y slep_categoria_desempeno). Un SLEP
 # entra solo con las comunas que cumplen su rama. Lo que una norma posterior a la
-# planilla cambio va en correccion_traspaso_slep.csv, nunca en la planilla
+# planilla cambio va en 20261229_postergaciones_traspaso_slep.csv, comun a los tres
+# productos, nunca en la planilla
 # (50_documentacion/activa/decisiones/20261229_decision_traspaso_slep.md).
 message("[A4] sleps_chile.parquet...")
 df_sleps_raw <- readxl::read_excel(
@@ -152,7 +153,8 @@ df_slep_comunas <- df_sleps_raw |>
 stopifnot("Comuna repetida en el directorio de SLEP" =
             !anyDuplicated(df_slep_comunas$cod_com_rbd))
 correccion <- traspaso_leer_correccion(here::here(RUTA_CORRECCION))
-df_slep_comunas$agno_mes <- traspaso_corregir(df_slep_comunas$cod_com_rbd, df_slep_comunas$agno_mes, correccion)
+df_slep_comunas$agno_mes <- traspaso_corregir(df_slep_comunas$cod_com_rbd, df_slep_comunas$cod_slep,
+                                              df_slep_comunas$agno_mes, correccion)
 message(sprintf("    correccion de traspaso: %d comunas.", nrow(correccion)))
 am <- traspaso_anio_mes(df_slep_comunas$agno_mes)
 df_slep_comunas$anio_traspaso <- am$anio
