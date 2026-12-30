@@ -1,0 +1,5 @@
+d3e9468f26b2406190d7f0fe77b7d93d  30_procesamiento/33_construir_catalogos.R
+bfc1a127bf44b67d658bc759cf065774  10_utils/10_traspaso_slep.R
+b6e2024e189181c3e26fe437a2685b9e  tests/test_traspaso_slep.R
+db5aeb3a79c138139fa3c132df412bd3  20_insumos/auxiliares/correccion_traspaso_slep.csv
+b568a79b76017c9fc42bae6c54c9818c  50_documentacion/activa/decisiones/20261229_decision_traspaso_slep.md

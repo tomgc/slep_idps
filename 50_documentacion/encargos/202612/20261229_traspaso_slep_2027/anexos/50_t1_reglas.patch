@@ -1,0 +1,421 @@
+diff --git a/10_utils/10_traspaso_slep.R b/10_utils/10_traspaso_slep.R
+new file mode 100644
+index 0000000..97cce64
+--- /dev/null
++++ b/10_utils/10_traspaso_slep.R
+@@ -0,0 +1,102 @@
++# =============================================================================
++# 10_utils/10_traspaso_slep.R
++# -----------------------------------------------------------------------------
++# Proyecto : slep_idps
++# Proposito: Reglas del anio de traspaso de cada comuna a su SLEP (D-C1 y su
++#            ampliacion). Fuente unica: las usa el paso 33 y las prueba
++#            tests/test_traspaso_slep.R.
++#            Decision: 50_documentacion/activa/decisiones/20261229_decision_traspaso_slep.md
++# Fecha    : 2026-12-29 (sesion 37)
++# Uso      : source(here::here("10_utils", "10_traspaso_slep.R"))
++# Contrato : la planilla de la Direccion de Educacion Publica no se corrige. Lo que
++#            una norma posterior cambio va en un archivo aparte (RUTA_CORRECCION),
++#            una fila por comuna, y estas funciones lo aplican.
++# =============================================================================
++
++# Archivo de correccion, relativo a la raiz del proyecto.
++RUTA_CORRECCION <- file.path("20_insumos", "auxiliares", "correccion_traspaso_slep.csv")
++COLS_CORRECCION <- c("cod_com_rbd", "nom_comuna", "agno_mes_planilla", "agno_mes_correcto",
++                     "norma", "resolucion", "fuente", "fecha_consulta")
++
++# «AAAA-M» -> anio y mes enteros. Se detiene ante cualquier otra forma.
++traspaso_anio_mes <- function(x) {
++  x <- as.character(x)
++  mal <- is.na(x) | !grepl("^[0-9]{4}-([1-9]|1[0-2])$", x)
++  if (any(mal)) {
++    stop("[TRASPASO] agno_mes con una forma distinta de AAAA-M: ",
++         paste(unique(x[mal]), collapse = ", "), call. = FALSE)
++  }
++  data.frame(anio = as.integer(sub("-.*$", "", x)), mes = as.integer(sub("^.*-", "", x)))
++}
++
++# Lee el archivo de correccion y comprueba su forma.
++traspaso_leer_correccion <- function(ruta) {
++  corr <- as.data.frame(readr::read_delim(
++    ruta, delim = ";", locale = readr::locale(encoding = "UTF-8"),
++    col_types = readr::cols(.default = readr::col_character()), progress = FALSE
++  ))
++  if (!identical(names(corr), COLS_CORRECCION)) {
++    stop("[TRASPASO] columnas del archivo de correccion distintas de las esperadas.", call. = FALSE)
++  }
++  if (anyNA(corr)) stop("[TRASPASO] el archivo de correccion trae celdas vacias.", call. = FALSE)
++  if (anyDuplicated(corr$cod_com_rbd)) stop("[TRASPASO] comuna repetida en el archivo de correccion.", call. = FALSE)
++  traspaso_anio_mes(corr$agno_mes_planilla)
++  traspaso_anio_mes(corr$agno_mes_correcto)
++  corr
++}
++
++# Aplica la correccion sobre el agno_mes de la planilla, comuna por comuna.
++#   - la planilla trae el valor que se corrige: se reemplaza;
++#   - la planilla ya trae el valor correcto: la fila sobra, y se avisa;
++#   - la planilla trae un tercer valor, o no trae la comuna: se detiene, porque la
++#     norma o la planilla cambiaron y hay que leerlas de nuevo.
++traspaso_corregir <- function(cod_com, agno_mes, corr) {
++  i <- match(corr$cod_com_rbd, cod_com)
++  if (anyNA(i)) {
++    stop("[TRASPASO] comuna de la correccion que no esta en la planilla: ",
++         paste(corr$nom_comuna[is.na(i)], collapse = ", "), call. = FALSE)
++  }
++  hoy   <- agno_mes[i]
++  traspaso_anio_mes(hoy)   # se detiene si la planilla trae otra forma o una celda vacia
++  sobra <- hoy == corr$agno_mes_correcto
++  otro  <- !sobra & hoy != corr$agno_mes_planilla
++  if (any(otro)) {
++    stop("[TRASPASO] la planilla cambio y no trae ni el valor corregido ni el correcto: ",
++         paste0(corr$nom_comuna[otro], " (", hoy[otro], ")", collapse = ", "),
++         ". Revisa ", basename(RUTA_CORRECCION), ".", call. = FALSE)
++  }
++  if (any(sobra)) {
++    warning("[TRASPASO] la planilla ya trae el valor correcto; estas filas de ",
++            basename(RUTA_CORRECCION), " sobran: ",
++            paste(corr$nom_comuna[sobra], collapse = ", "), call. = FALSE)
++  }
++  agno_mes[i] <- corr$agno_mes_correcto
++  agno_mes
++}
++
++# Rama de cada comuna, con anio y mes.
++#   anio_datos, mes_datos: hasta que anio y mes la dependencia del directorio de
++#     establecimientos refleja los traspasos (ver traspaso_comprobar_dependencia()).
++#   anio_en_curso: la rama prospectiva llega hasta el anio siguiente.
++# Devuelve «traspasada», «prospectiva» o «fuera».
++traspaso_rama <- function(anio, mes, anio_datos, mes_datos, anio_en_curso) {
++  traspasada <- anio < anio_datos | (anio == anio_datos & mes <= mes_datos)
++  ifelse(traspasada, "traspasada", ifelse(anio <= anio_en_curso + 1L, "prospectiva", "fuera"))
++}
++
++# El directorio de establecimientos es quien dice si una comuna ya fue traspasada:
++# COD_DEPE 6 es SLEP; 1 y 2, municipal. Se detiene si contradice a la rama, en
++# cualquiera de los dos sentidos. Asi, un anio_datos o un mes_datos mal puestos no
++# dan por traspasada a una comuna municipal ni dejan fuera a una que ya es del SLEP.
++traspaso_comprobar_dependencia <- function(cod_depe, cod_com, comunas_traspasadas) {
++  en    <- cod_com %in% comunas_traspasadas
++  sin   <- unique(cod_com[cod_depe %in% c(1, 2) & en])
++  demas <- unique(cod_com[cod_depe %in% 6 & !en])
++  if (length(sin) > 0L || length(demas) > 0L) {
++    stop("[TRASPASO] el directorio contradice el anio y mes de traspaso: ",
++         length(sin), " comunas dadas por traspasadas tienen establecimientos municipales y ",
++         length(demas), " comunas con establecimientos de SLEP no estan entre las traspasadas. ",
++         "Revisa ANIO_DATOS_VIGENTE y MES_DATOS_VIGENTE (paso 33).", call. = FALSE)
++  }
++  invisible(TRUE)
++}
+diff --git a/20_insumos/auxiliares/correccion_traspaso_slep.csv b/20_insumos/auxiliares/correccion_traspaso_slep.csv
+new file mode 100644
+index 0000000..4f5a704
+--- /dev/null
++++ b/20_insumos/auxiliares/correccion_traspaso_slep.csv
+@@ -0,0 +1,6 @@
++cod_com_rbd;nom_comuna;agno_mes_planilla;agno_mes_correcto;norma;resolucion;fuente;fecha_consulta
++2102;Mejillones;2027-1;2035-1;Ley 21.040, artículo décimo transitorio, modificado por las leyes 21.819 y 21.859: postergación que se evalúa cada año, con traspaso a más tardar en 2035;Sin dato (firmada el 21 de diciembre de 2026, según la prensa);https://www.bcn.cl/leychile/navegar?idNorma=1111237 y https://www.latercera.com/nacional/noticia/mineduc-ya-tiene-su-veredicto-cinco-municipios-cumplen-los-requisitos-para-aplazar-su-ingreso-a-los-slep/;2026-12-29
++2103;Sierra Gorda;2027-1;2035-1;Ley 21.040, artículo décimo transitorio, modificado por las leyes 21.819 y 21.859: postergación que se evalúa cada año, con traspaso a más tardar en 2035;Sin dato (firmada el 21 de diciembre de 2026, según la prensa);https://www.bcn.cl/leychile/navegar?idNorma=1111237 y https://www.latercera.com/nacional/noticia/mineduc-ya-tiene-su-veredicto-cinco-municipios-cumplen-los-requisitos-para-aplazar-su-ingreso-a-los-slep/;2026-12-29
++6115;Rengo;2027-1;2035-1;Ley 21.040, artículo décimo transitorio, modificado por las leyes 21.819 y 21.859: postergación que se evalúa cada año, con traspaso a más tardar en 2035;Sin dato (firmada el 21 de diciembre de 2026, según la prensa);https://www.bcn.cl/leychile/navegar?idNorma=1111237 y https://www.latercera.com/nacional/noticia/mineduc-ya-tiene-su-veredicto-cinco-municipios-cumplen-los-requisitos-para-aplazar-su-ingreso-a-los-slep/;2026-12-29
++13120;Ñuñoa;2027-1;2035-1;Ley 21.040, artículo décimo transitorio, modificado por las leyes 21.819 y 21.859: postergación que se evalúa cada año, con traspaso a más tardar en 2035;Sin dato (firmada el 21 de diciembre de 2026, según la prensa);https://www.bcn.cl/leychile/navegar?idNorma=1111237 y https://www.latercera.com/nacional/noticia/mineduc-ya-tiene-su-veredicto-cinco-municipios-cumplen-los-requisitos-para-aplazar-su-ingreso-a-los-slep/;2026-12-29
++13605;Peñaflor;2027-1;2035-1;Ley 21.040, artículo décimo transitorio, modificado por las leyes 21.819 y 21.859: postergación que se evalúa cada año, con traspaso a más tardar en 2035;Sin dato (firmada el 21 de diciembre de 2026, según la prensa);https://www.bcn.cl/leychile/navegar?idNorma=1111237 y https://www.latercera.com/nacional/noticia/mineduc-ya-tiene-su-veredicto-cinco-municipios-cumplen-los-requisitos-para-aplazar-su-ingreso-a-los-slep/;2026-12-29
+diff --git a/30_procesamiento/33_construir_catalogos.R b/30_procesamiento/33_construir_catalogos.R
+index c060d75..b2dcf8a 100644
+--- a/30_procesamiento/33_construir_catalogos.R
++++ b/30_procesamiento/33_construir_catalogos.R
+@@ -17,8 +17,10 @@
+ #
+ # Insumos  : 20_insumos/auxiliares/directorio_oficial_ee_publico.csv
+ #            20_insumos/auxiliares/20261126_directorio_slep_total_comuna.xlsx
++#            20_insumos/auxiliares/correccion_traspaso_slep.csv (postergaciones)
+ #            20_insumos/auxiliares/referencias_idps/idps_corpus_conceptual.json
+ #            10_utils/10_configuracion.R (crosswalk texto<->id)
++#            10_utils/10_traspaso_slep.R (reglas del anio y mes de traspaso)
+ # Salidas  : 40_salidas/intermedios/comunas_chile.parquet
+ #            40_salidas/intermedios/sleps_chile.parquet
+ #            40_salidas/intermedios/establecimientos_chile.parquet
+@@ -39,10 +41,16 @@ source(here::here("10_utils", "10_utils.R"))
+ instalar_si_falta(c("readr", "readxl", "dplyr", "tidyr", "purrr", "tibble",
+                     "stringr", "arrow", "jsonlite"))
+ source(here::here("10_utils", "10_configuracion.R"))
++source(here::here("10_utils", "10_traspaso_slep.R"))
+ 
+-# Ultimo anio con datos vigente (corte del directorio): gobierna la rama de
+-# SLEP ya traspasados (COD_DEPE 6).
++# Ultimo anio y mes de traspaso que refleja la dependencia (COD_DEPE) del
++# directorio de establecimientos: gobiernan la rama de SLEP ya traspasados
++# (COD_DEPE 6). Segun sus glosas es al 30 de abril, pero el de 2025 trae ya como
++# SLEP a las comunas traspasadas en julio de 2025 (Costa Central y Elqui): por
++# eso el mes es 7. Con otro directorio se revisan los dos, y si no calzan con su
++# dependencia, traspaso_comprobar_dependencia() detiene el paso.
+ ANIO_DATOS_VIGENTE <- 2025L
++MES_DATOS_VIGENTE  <- 7L
+ 
+ # Anio en curso: gobierna la rama prospectiva (SLEP que asumen la educacion
+ # hasta el anio siguiente, con sus establecimientos aun en COD_DEPE 1 o 2).
+@@ -121,7 +129,9 @@ message(sprintf("    OK: %d establecimientos.", nrow(df_estab)))
+ # El anio de traspaso es por comuna y se toma del anio de agno_mes_traspaso_educ
+ # (decision de cartera D-C1, 2026-12-16: las comunas que postergaron siguen
+ # municipales; igual en slep_simce_adecuado y slep_categoria_desempeno). Un SLEP
+-# entra solo con las comunas que cumplen su rama.
++# entra solo con las comunas que cumplen su rama. Lo que una norma posterior a la
++# planilla cambio va en correccion_traspaso_slep.csv, nunca en la planilla
++# (50_documentacion/activa/decisiones/20261229_decision_traspaso_slep.md).
+ message("[A4] sleps_chile.parquet...")
+ df_sleps_raw <- readxl::read_excel(
+   here::here("20_insumos", "auxiliares", "20261126_directorio_slep_total_comuna.xlsx"),
+@@ -135,29 +145,32 @@ df_slep_comunas <- df_sleps_raw |>
+   dplyr::transmute(
+     cod_slep      = as.character(cod_slep),
+     nombre_slep   = nombre_slep_formato,
+-    anio_traspaso = suppressWarnings(as.integer(sub("-.*$", "", agno_mes_traspaso_educ))),
++    agno_mes      = agno_mes_traspaso_educ,
+     cod_com_rbd   = as.character(cod_com_rbd)
+   ) |>
+   dplyr::distinct()
+ stopifnot("Comuna repetida en el directorio de SLEP" =
+             !anyDuplicated(df_slep_comunas$cod_com_rbd))
+-stopifnot("Anio de traspaso no numerico en el directorio de SLEP (D-C1)" =
+-            !anyNA(df_slep_comunas$anio_traspaso))
+-
+-# Rama traspasados: COD_DEPE 6 en comunas con traspaso <= ANIO_DATOS_VIGENTE.
+-comunas_traspasadas <- df_slep_comunas |>
+-  dplyr::filter(.data$anio_traspaso <= ANIO_DATOS_VIGENTE) |>
+-  dplyr::pull(cod_com_rbd) |> unique()
+-# Rama prospectiva: COD_DEPE 1 o 2 en comunas con traspaso posterior al corte
+-# del directorio y no posterior al anio siguiente al anio en curso.
+-comunas_prospectivas <- df_slep_comunas |>
+-  dplyr::filter(.data$anio_traspaso > ANIO_DATOS_VIGENTE,
+-                .data$anio_traspaso <= ANIO_EN_CURSO + 1L) |>
+-  dplyr::pull(cod_com_rbd) |> unique()
+-
+-df_dir_slep <- df_dir |>
++correccion <- traspaso_leer_correccion(here::here(RUTA_CORRECCION))
++df_slep_comunas$agno_mes <- traspaso_corregir(df_slep_comunas$cod_com_rbd, df_slep_comunas$agno_mes, correccion)
++message(sprintf("    correccion de traspaso: %d comunas.", nrow(correccion)))
++am <- traspaso_anio_mes(df_slep_comunas$agno_mes)
++df_slep_comunas$anio_traspaso <- am$anio
++rama <- traspaso_rama(am$anio, am$mes, ANIO_DATOS_VIGENTE, MES_DATOS_VIGENTE, ANIO_EN_CURSO)
++
++# Rama traspasados: COD_DEPE 6 en comunas traspasadas hasta el anio y mes que
++# refleja el directorio.
++comunas_traspasadas  <- df_slep_comunas$cod_com_rbd[rama == "traspasada"]
++# Rama prospectiva: COD_DEPE 1 o 2 en comunas con traspaso posterior a ese mes y
++# no posterior al anio siguiente al anio en curso.
++comunas_prospectivas <- df_slep_comunas$cod_com_rbd[rama == "prospectiva"]
++
++df_dir_vigente <- df_dir |>
+   dplyr::filter(.data$ESTADO_ESTAB == 1, .data$MATRICULA == 1) |>
+-  dplyr::mutate(cod_com_rbd = as.character(COD_COM_RBD)) |>
++  dplyr::mutate(cod_com_rbd = as.character(COD_COM_RBD))
++traspaso_comprobar_dependencia(df_dir_vigente$COD_DEPE, df_dir_vigente$cod_com_rbd, comunas_traspasadas)
++
++df_dir_slep <- df_dir_vigente |>
+   dplyr::filter(
+     (.data$COD_DEPE == 6 & .data$cod_com_rbd %in% comunas_traspasadas) |
+       (.data$COD_DEPE %in% c(1, 2) & .data$cod_com_rbd %in% comunas_prospectivas)
+diff --git a/50_documentacion/activa/decisiones/20261229_decision_traspaso_slep.md b/50_documentacion/activa/decisiones/20261229_decision_traspaso_slep.md
+new file mode 100644
+index 0000000..2722329
+--- /dev/null
++++ b/50_documentacion/activa/decisiones/20261229_decision_traspaso_slep.md
+@@ -0,0 +1,66 @@
++# Decisión: año de traspaso de las comunas a su SLEP (D-C1, ampliada)
++
++- **Fecha:** 2026-12-29 (la regla base, D-C1, es del 2026-12-16)
++- **Sesiones:** 35 (D-C1), 36 (revisión de los traspasos de 2027) y 37 (corrección y regla con mes)
++- **Encargo que la implementa:** `50_documentacion/encargos/202612/20261229_traspaso_slep_2027/50_encargo.md`
++- **Código:** reglas en `10_utils/10_traspaso_slep.R`, que usa el paso 33 (`30_procesamiento/33_construir_catalogos.R`); prueba en `tests/test_traspaso_slep.R`
++- **Tipo:** datos de referencia. No cambia ninguna cifra de un establecimiento; cambia qué establecimientos agrupa cada SLEP
++- **Estado:** aprobada por el titular. D-C1 rige igual en `slep_idps`, `slep_simce_adecuado` y `slep_categoria_desempeno`; hasta hoy no tenía un documento propio en el repositorio: su texto estaba en el encargo `20261216_slep_proximo_anio_dc1`, en los comentarios del paso 33 y en la base de conocimiento del Project
++
++## 1. La regla base (D-C1, titular, 2026-12-16)
++
++- La fuente de SLEP por comuna es la planilla de la Dirección de Educación Pública, `20_insumos/auxiliares/20261126_directorio_slep_total_comuna.xlsx`, hoja `Sheet 1`. No se corrige nunca.
++- El año de traspaso de cada comuna es el de `agno_mes_traspaso_educ`, porque esa columna registra las postergaciones. No se usa `agno_traspaso_educ`.
++- **Comunas traspasadas:** sus establecimientos con `COD_DEPE` 6.
++- **Comunas por traspasar** hasta el año siguiente al año en curso: sus establecimientos con `COD_DEPE` 1 o 2.
++- Una comuna con un año posterior sigue siendo municipal y no se asocia a un SLEP. `2035-1` es la marca de «postergada sin fecha», no un año de traspaso: la ley fija 2035 como último año para traspasar.
++- Si una norma cambia después de la planilla, se agrega una fila al archivo de corrección de §2. Reemplaza lo que decía D-C1, que era esperar otra planilla.
++- La fecha del sistema no filtra. `ANIO_EN_CURSO` se cambia a mano, y el paso 33 avisa cuando quedó atrás.
++
++## 2. Las cinco comunas que postergaron en diciembre de 2026 (titular, 2026-12-29)
++
++La Ley 21.859, publicada el 17 de diciembre de 2026, permitió pedir la postergación del traspaso del 1 de enero de 2027. El Ministerio de Educación acogió cinco solicitudes el 21 de diciembre, según la prensa. La planilla es anterior y todavía trae `2027-1` para ellas.
++
++| Comuna | SLEP | Planilla | Correcto |
++|---|---|---|---|
++| Mejillones (2102) | Antofagasta | `2027-1` | `2035-1` |
++| Sierra Gorda (2103) | Antofagasta | `2027-1` | `2035-1` |
++| Rengo (6115) | Valle Cachapoal | `2027-1` | `2035-1` |
++| Ñuñoa (13120) | La Quebrada | `2027-1` | `2035-1` |
++| Peñaflor (13605) | Talagante | `2027-1` | `2035-1` |
++
++- **Por qué 2035 y no 2028.** La postergación no tiene una fecha de término cierta. El Ministerio evalúa cada año si la comuna sigue cumpliendo, y la comuna puede mantener sus establecimientos por un año adicional, renovable (Ley 21.040, artículo décimo transitorio, con los incisos que agregó la Ley 21.859). El tope es 2035 (Ley 21.819). La planilla ya marca así a Zapallar, El Carmen y Santo Domingo, con su postergación autorizada. Además, con 2028 el catálogo se detendría al pasar `ANIO_EN_CURSO` a 2027, porque los cuatro SLEP quedarían con dos años de traspaso.
++- **Dónde vive la corrección.** En `20_insumos/auxiliares/correccion_traspaso_slep.csv`, una fila por comuna, con el valor de la planilla, el correcto, la norma, la resolución y la fuente. El paso 33 la aplica. Si la planilla ya trae el valor correcto, avisa que la fila sobra. Si trae un tercer valor, se detiene.
++- **Se revisa cada año.** Si una de las cinco deja de cumplir o no renueva, su fila cambia al año de traspaso que corresponda.
++- **Santo Domingo queda por aclarar.** La planilla le pone `2035-1`, pero su observación habla del 1 de julio de 2027. Sigue fuera del motor, como hasta ahora.
++- **Falta** el número de cada resolución: la columna dice «Sin dato».
++- **El archivo es de este proyecto por ahora.** El titular prevé un lugar común de bases para la cartera. Cuando exista ahí una corrección, este proyecto la adopta y retira la suya; el formato es el mismo para que se pueda copiar tal cual.
++
++## 3. Lo que se confirmó y no cambia
++
++- **Traspasos de julio de 2027:** del Litoral, Los Cerezos y Los Copihues traspasan el 1 de julio de 2027 (Ley 21.859, artículo segundo transitorio). La planilla trae `2027-7`.
++- **Chacabuco y Los Viñedos** no traspasan en 2027 (Ley 21.864, de Presupuestos 2027, artículo 39). La ley no fija la fecha nueva: `2028-1` es de la planilla.
++- **Calbuco y Requínoa:** su solicitud fue rechazada y podían apelar hasta el 29 de diciembre de 2026, según la prensa. Siguen con `2027-1`. Si una apelación se acoge, se agrega su fila al archivo de corrección.
++
++## 4. La regla usa año y mes, y el directorio la comprueba
++
++Comparar solo el año daría por traspasadas en 2027 a las 20 comunas de julio, que al 30 de abril siguen siendo municipales. El paso 33 compara ahora el año y el mes (`ANIO_DATOS_VIGENTE` y `MES_DATOS_VIGENTE`).
++
++**El mes no es siempre abril.** Las glosas del directorio de establecimientos dicen que su información es al 30 de abril de cada año (`20_insumos/auxiliares/glosas_directorio_oficial_ee.pdf`), pero el de 2025 trae ya como SLEP a las comunas que traspasaron en julio de 2025: Costa Central y Elqui. Con el mes en 4, Costa Central habría desaparecido del motor. Por eso `MES_DATOS_VIGENTE` es 7 con el directorio de 2025, y el paso 33 se detiene si la dependencia del directorio contradice a la regla, en cualquiera de los dos sentidos. Al cambiar de directorio se revisan las dos constantes.
++
++## 5. Efecto y publicación
++
++- En el catálogo, los cuatro SLEP quedan con: Antofagasta, 2 comunas y 58 establecimientos (antes, 4 y 65); Valle Cachapoal, 6 y 50 (antes, 7 y 77); La Quebrada, 2 y 40 (antes, 3 y 58); Talagante, 4 y 28 (antes, 5 y 41). El selector del motor cuenta solo los que tienen datos: 49, 47, 37 y 26 (antes, 55, 71, 53 y 38).
++- En el motor, 58 establecimientos con datos dejan de tener SLEP y siguen como municipales de su comuna. Cambian los agregados de esos cuatro SLEP en toda la serie y sus resúmenes de «Avances y alertas». Todo lo demás queda igual.
++- **Compuerta de cartera:** ninguno de los tres productos publica este cambio hasta que los tres den el mismo conjunto. Se compara con la línea `conjunto 2027` de `tests/test_traspaso_slep.R`: 9 SLEP, 43 comunas, 655 establecimientos y md5 `a991b06f1dca63b2886cf182d8ef0c80` (una línea `cod_slep;cod_com_rbd;rbd` por establecimiento, ordenadas por bytes). El conjunto de los 9 SLEP que comparaba D-C1 ya no basta: es el mismo antes y después.
++- Mientras tanto, `40_salidas/motor_idps.html` trae el cambio y `docs/index.html`, no. `tests/verificar_motor.R` lo sabe (`HASH_PUBLICADO`). Al publicar, se copia el motor a `docs/index.html` y `HASH_PUBLICADO` vuelve a `NULL`, en el mismo commit.
++
++## 6. Fuentes
++
++Consultadas el 2026-12-29.
++
++- Ley 21.859: https://www.bcn.cl/leychile/navegar?idNorma=1231832
++- Ley 21.040, artículo décimo transitorio, texto vigente, que señala lo que agregó cada ley: https://www.bcn.cl/leychile/navegar?idNorma=1111237
++- Ley 21.864, artículo 39: https://www.bcn.cl/leychile/navegar?idNorma=1231937
++- Postergaciones acogidas y rechazadas: https://www.latercera.com/nacional/noticia/mineduc-ya-tiene-su-veredicto-cinco-municipios-cumplen-los-requisitos-para-aplazar-su-ingreso-a-los-slep/
++- Plazo de apelación: https://ellibero.cl/newsletter/pwc-chile-presenta-gobierno-dice-que-agua-del-mapocho-es-segura-para-el-riego-razones-del-mineduc-para-no-posponer-traslados-a-slep-en-dos-comunas/
+diff --git a/tests/test_traspaso_slep.R b/tests/test_traspaso_slep.R
+new file mode 100644
+index 0000000..12a65df
+--- /dev/null
++++ b/tests/test_traspaso_slep.R
+@@ -0,0 +1,128 @@
++# =============================================================================
++# tests/test_traspaso_slep.R
++# -----------------------------------------------------------------------------
++# Proyecto : slep_idps
++# Proposito: Prueba de las reglas del anio y mes de traspaso de cada comuna a su SLEP
++#            (10_utils/10_traspaso_slep.R; decision 20261229_decision_traspaso_slep.md).
++#            (1) reglas con casos armados a mano;
++#            (2) la planilla, la correccion y el directorio reales: con las constantes
++#                del paso 33 el directorio no contradice a la rama; con el mes de abril
++#                en vez de julio, si;
++#            (3) un directorio simulado al 30 de abril de 2027: las comunas que se
++#                traspasan en julio siguen municipales, y darlas por traspasadas detiene;
++#            (4) sleps_chile.parquet: sin las comunas corregidas, y el conjunto con
++#                traspaso 2027 que comparan los tres productos hermanos.
++# Uso      : Rscript tests/test_traspaso_slep.R
++# Salida   : una linea por grupo y «=== TRASPASO OK (<n> comprobaciones) ===»; codigo 0
++#            si todo cuadra y 1 si algo falla. No imprime ningun RBD.
++# =============================================================================
++
++source(here::here("10_utils", "10_locale.R"))
++asegurar_locale_utf8("test_traspaso_slep")
++source(here::here("10_utils", "10_traspaso_slep.R"))
++
++n_ok <- 0L; fallas <- character(0)
++comprobar <- function(cond, que) {
++  if (isTRUE(cond)) n_ok <<- n_ok + 1L else fallas <<- c(fallas, que)
++  invisible(isTRUE(cond))
++}
++# Mensaje con que se detiene una expresion, o "" si no se detiene.
++detiene <- function(expr) tryCatch({ force(expr); "" }, error = conditionMessage)
++# Mensaje del aviso que da una expresion, o "" si no avisa.
++avisa   <- function(expr) tryCatch({ force(expr); "" }, warning = conditionMessage)
++
++# --- 1. Reglas con casos armados a mano ----------------------------------------------
++rama <- function(anio, mes, datos = c(2025L, 7L), en_curso = 2026L) {
++  traspaso_rama(anio, mes, datos[1], datos[2], en_curso)
++}
++comprobar(identical(rama(c(2018L, 2025L, 2025L), c(7L, 1L, 7L)), rep("traspasada", 3)), "Rama: hasta julio de 2025, traspasadas")
++comprobar(identical(rama(c(2026L, 2027L, 2027L), c(1L, 1L, 7L)), rep("prospectiva", 3)), "Rama: 2026 y 2027, prospectivas")
++comprobar(identical(rama(c(2028L, 2035L), c(1L, 1L)), rep("fuera", 2)), "Rama: 2028 y 2035, fuera en 2026")
++comprobar(identical(rama(c(2027L, 2027L, 2035L), c(1L, 7L, 1L), datos = c(2027L, 4L), en_curso = 2027L),
++                    c("traspasada", "prospectiva", "fuera")), "Rama: al 30 de abril de 2027, julio sigue municipal")
++
++caso <- data.frame(cod_com_rbd = "2", nom_comuna = "Dos", agno_mes_planilla = "2027-1", agno_mes_correcto = "2035-1")
++comprobar(identical(traspaso_corregir(c("1", "2"), c("2027-1", "2027-1"), caso), c("2027-1", "2035-1")),
++          "Correccion: cambia solo la comuna de la fila")
++comprobar(grepl("sobran: Dos", avisa(traspaso_corregir(c("1", "2"), c("2027-1", "2035-1"), caso)), fixed = TRUE),
++          "Correccion: avisa si la planilla ya trae el valor correcto")
++comprobar(grepl("Dos (2028-1)", detiene(traspaso_corregir(c("1", "2"), c("2027-1", "2028-1"), caso)), fixed = TRUE),
++          "Correccion: se detiene si la planilla trae un tercer valor")
++comprobar(grepl("no esta en la planilla: Dos", detiene(traspaso_corregir("1", "2027-1", caso)), fixed = TRUE),
++          "Correccion: se detiene si la comuna no esta en la planilla")
++comprobar(grepl("forma distinta de AAAA-M", detiene(traspaso_corregir(c("1", "2"), c("2027-1", NA), caso)), fixed = TRUE),
++          "Correccion: se detiene si la planilla trae la celda vacia")
++comprobar(all(nzchar(c(detiene(traspaso_anio_mes("2027")), detiene(traspaso_anio_mes(NA)), detiene(traspaso_anio_mes("2027-13"))))),
++          "Anio y mes: se detiene ante otra forma")
++cat(sprintf("reglas: %d comprobaciones, %d fallas\n", n_ok + length(fallas), length(fallas)))
++
++# --- 2. Planilla, correccion y directorio reales ---------------------------------------
++paso33 <- readLines(here::here("30_procesamiento", "33_construir_catalogos.R"), encoding = "UTF-8", warn = FALSE)
++constante <- function(nombre) {
++  l <- grep(paste0("^", nombre, " +<- [0-9]+L$"), paso33, value = TRUE)
++  stopifnot("Constante del paso 33 ausente o repetida" = length(l) == 1L)
++  as.integer(sub("L$", "", sub("^.*<- ", "", l)))
++}
++anio_datos <- constante("ANIO_DATOS_VIGENTE")
++mes_datos  <- constante("MES_DATOS_VIGENTE")
++en_curso   <- constante("ANIO_EN_CURSO")
++
++pla <- readxl::read_excel(
++  here::here("20_insumos", "auxiliares", "20261126_directorio_slep_total_comuna.xlsx"),
++  sheet = "Sheet 1", col_types = "text"
++)
++corr <- traspaso_leer_correccion(here::here(RUTA_CORRECCION))
++am <- traspaso_anio_mes(traspaso_corregir(pla$cod_com_rbd, pla$agno_mes_traspaso_educ, corr))
++dir <- readr::read_delim(
++  here::here("20_insumos", "auxiliares", "directorio_oficial_ee_publico.csv"),
++  delim = ";", locale = readr::locale(encoding = "UTF-8"), show_col_types = FALSE, progress = FALSE,
++  col_types = readr::cols(.default = readr::col_character())
++)
++dir <- dir[dir$ESTADO_ESTAB == "1" & dir$MATRICULA == "1", ]
++dep <- as.integer(dir$COD_DEPE); com <- as.character(as.integer(dir$COD_COM_RBD))
++
++trasp <- function(anio, mes, curso) pla$cod_com_rbd[traspaso_rama(am$anio, am$mes, anio, mes, curso) == "traspasada"]
++comprobar(detiene(traspaso_comprobar_dependencia(dep, com, trasp(anio_datos, mes_datos, en_curso))) == "",
++          "Directorio real: no contradice a las constantes del paso 33")
++comprobar(nzchar(detiene(traspaso_comprobar_dependencia(dep, com, trasp(2025L, 4L, 2026L)))),
++          "Directorio real: con corte en abril de 2025 se detiene (Costa Central y Elqui)")
++comprobar(nzchar(detiene(traspaso_comprobar_dependencia(dep, com, trasp(2026L, 4L, 2026L)))),
++          "Directorio real: con datos de 2026 se detiene (comunas aun municipales)")
++
++# --- 3. Directorio simulado al 30 de abril de 2027 ---------------------------------------
++enero  <- pla$cod_com_rbd[am$anio < 2027L | (am$anio == 2027L & am$mes == 1L)]
++julio  <- pla$cod_com_rbd[am$anio == 2027L & am$mes == 7L]
++dep27  <- dep; dep27[dep %in% c(1, 2) & com %in% enero] <- 6L
++comprobar(length(julio) == 20L, "2027: 20 comunas con traspaso en julio")
++comprobar(detiene(traspaso_comprobar_dependencia(dep27, com, trasp(2027L, 4L, 2027L))) == "" &&
++            !any(julio %in% trasp(2027L, 4L, 2027L)), "2027: al 30 de abril, julio sigue municipal")
++comprobar(grepl("20 comunas dadas por traspasadas", detiene(traspaso_comprobar_dependencia(dep27, com, trasp(2027L, 12L, 2027L))), fixed = TRUE),
++          "2027: comparar solo el anio se detiene, por las 20 comunas de julio")
++comprobar(!any(corr$cod_com_rbd %in% trasp(2027L, 4L, 2027L)), "2027: las comunas postergadas no estan entre las traspasadas")
++cat(sprintf("directorio: datos a %d-%d, %d comunas en julio de 2027\n", anio_datos, mes_datos, length(julio)))
++
++# --- 4. sleps_chile.parquet ----------------------------------------------------------------
++S <- as.data.frame(arrow::read_parquet(here::here("40_salidas", "intermedios", "sleps_chile.parquet")))
++comprobar(!any(S$cod_com_rbd %in% corr$cod_com_rbd), "Catalogo: sin las comunas corregidas")
++comp <- function(slep) {
++  x <- S[S$nombre_slep == slep, ]
++  c(length(unique(x$cod_com_rbd)), length(unique(x$rbd)))
++}
++comprobar(identical(comp("Antofagasta"), c(2L, 58L)) && identical(comp("Valle Cachapoal"), c(6L, 50L)) &&
++            identical(comp("La Quebrada"), c(2L, 40L)) && identical(comp("Talagante"), c(4L, 28L)),
++          "Catalogo: comunas y establecimientos de los cuatro SLEP")
++comprobar(identical(comp("Costa Central"), c(4L, 73L)), "Catalogo: Costa Central, 4 comunas y 73 establecimientos")
++S27 <- S[S$anio_traspaso == 2027L, ]
++comprobar(length(unique(S27$cod_slep)) == 9L && length(unique(S27$cod_com_rbd)) == 43L && nrow(S27) == 655L,
++          "Catalogo: 9 SLEP, 43 comunas y 655 establecimientos con traspaso 2027")
++# Lo que comparan los tres productos (D-C1): una linea por establecimiento, ordenada por bytes.
++lineas <- sort(paste(S27$cod_slep, S27$cod_com_rbd, S27$rbd, sep = ";"), method = "radix")
++cat(sprintf("conjunto 2027: %d SLEP, %d comunas, %d establecimientos, md5 %s\n",
++            length(unique(S27$cod_slep)), length(unique(S27$cod_com_rbd)), nrow(S27),
++            unclass(as.character(openssl::md5(charToRaw(paste0(paste(lineas, collapse = "\n"), "\n")))))))
++
++if (length(fallas) > 0L) {
++  cat(sprintf("=== TRASPASO FALLA (%d de %d): %s ===\n", length(fallas), n_ok + length(fallas), fallas[1]))
++  quit(status = 1L)
++}
++cat(sprintf("=== TRASPASO OK (%d comprobaciones) ===\n", n_ok))
