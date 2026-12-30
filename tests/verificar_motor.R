@@ -15,7 +15,7 @@
 # Qué verifica, en cada HTML:
 #   (i)   el hash del payload con la convención §8.2 (log de s29: la fecha de
 #         generación se sustituye por 0000-00-00 y se calcula el SHA-256 del JSON en
-#         UTF-8, sin salto final) contra HASH_ESPERADO;
+#         UTF-8, sin salto final) contra HASH_ESPERADO (o HASH_PUBLICADO, ver abajo);
 #   (ii)  16 celdas ancla del payload frente a 40_salidas/intermedios/idps_largo.parquet:
 #         puntaje (el entero de presentación, round(prom, 0)), difgru y sigdifgru, en
 #         celdas elegidas por una regla determinista (verificar_motor_helpers.R) que
@@ -35,7 +35,9 @@
 # reemplaza la verificación de cada encargo.
 #
 # El valor de HASH_ESPERADO se cambia solo cuando cambia el dato publicado, en el mismo
-# commit que construye el motor nuevo y con la razón en su log.
+# commit que construye el motor nuevo y con la razón en su log. Si el motor nuevo
+# todavía no se publica, lo publicado conserva su hash en HASH_PUBLICADO, que se
+# compara solo con docs/index.html; al publicar vuelve a NULL (s37).
 #
 # No imprime RBD ni nombres de establecimiento.
 # -----------------------------------------------------------------------------
@@ -43,13 +45,23 @@
 suppressMessages(here::i_am("tests/verificar_motor.R"))
 source(here::here("tests", "verificar_motor_helpers.R"))
 
-HASH_ESPERADO <- "36b14fa161b10dd320ff6b9429d66dada3c29851a4405a1cb25a86f195e8a96d"
+# s37: cinco comunas que postergaron su traspaso salen de cuatro SLEP de 2027
+# (50_documentacion/activa/decisiones/20261229_decision_traspaso_slep.md).
+HASH_ESPERADO  <- "ea83f8f3f8b5107fbdd46260dcf6ae861e3d3f4a206cc4f1f12da3bd40a589d0"
+# Lo publicado espera a los productos hermanos (compuerta D-C1, misma decisión, §5).
+HASH_PUBLICADO <- "36b14fa161b10dd320ff6b9429d66dada3c29851a4405a1cb25a86f195e8a96d"
 
 args <- commandArgs(trailingOnly = TRUE)
 rutas <- if (length(args) > 0L) {
   normalizePath(args, mustWork = FALSE)
 } else {
   c(here::here("docs", "index.html"), here::here("40_salidas", "motor_idps.html"))
+}
+# Hash que le toca a cada archivo: el publicado, solo a docs/index.html y mientras espera.
+publicado <- normalizePath(here::here("docs", "index.html"), winslash = "/", mustWork = FALSE)
+esperado_de <- function(r) {
+  es_publicado <- identical(normalizePath(r, winslash = "/", mustWork = FALSE), publicado)
+  if (es_publicado && !is.null(HASH_PUBLICADO)) HASH_PUBLICADO else HASH_ESPERADO
 }
 etiqueta <- \(r) if (length(args) > 0L) basename(r) else sub(paste0(here::here(), "/"), "", r, fixed = TRUE)
 
@@ -79,9 +91,10 @@ for (r in rutas) {
     informar(FALSE, paste0(e, " · payload: no hay exactamente uno (o quedó el marcador __JSON_DATA__)"))
   } else {
     h <- hash_82(json)
-    informar(identical(h$hash, HASH_ESPERADO),
+    esp <- esperado_de(r)
+    informar(identical(h$hash, esp),
              sprintf("%s · hash §8.2 %s (%s)", e, if (is.na(h$hash)) paste0("sin calcular: ", h$n_fechas, " fechas de generación") else h$hash,
-                     if (identical(h$hash, HASH_ESPERADO)) "= esperado" else paste0("esperado ", HASH_ESPERADO)))
+                     if (identical(h$hash, esp)) "= esperado" else paste0("esperado ", esp)))
     clave <- if (is.na(h$hash)) r else h$hash
     if (is.null(leidos[[clave]])) leidos[[clave]] <- jsonlite::fromJSON(json)$ind
     res <- comparar_anclas(leidos[[clave]], anclas)
