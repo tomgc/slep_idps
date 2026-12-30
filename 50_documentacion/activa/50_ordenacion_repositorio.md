@@ -19,3 +19,18 @@ Este archivo apaga el gatillo de SETTINGS §1.2.2 punto 4bis: la ordenación del
 ## Cambio del escáner (bloque 4)
 
 `00_escanear_proyecto.R` excluye además `node_modules`, `packrat`, `venv` (E-1) y `.quarto` (E-2), por POLITICA §7.2. Ninguna de esas carpetas existe: la foto da 32 carpetas y 350 archivos antes y después del cambio. `.claude/` y `.DS_Store` no se excluyen (ni POLITICA §7.2 ni SETTINGS §4.7.2 los nombran). `activa/encargos/` queda como está.
+
+## Bloques 5 y 6 (sesión 37, 2026-12-30)
+
+El censo del kit daba 14 desvíos, 5 de ellos estructurales. Se resolvieron así:
+
+| Desvío | Qué se hizo |
+|---|---|
+| `00_build.R`, `docs/`, `50_documentacion/decisiones/50_equivalencia_firma.txt` | Se quedan, con su fila en `50_excepciones_estructura.md`. |
+| `activa/prototipos/idps_radar_prototipo.jsx` | Pasó a `andamios/diseno/radar/`: sigue conservado como referencia de diseño (decisión B del traspaso v02), junto a los demás diseños. Ningún código lo usa. |
+| `traspasos/.gitkeep` | Retirado: la carpeta ya tiene archivos. |
+| Cinco nombres heredados (React, logos y tipografía) | Se quedan, con su fila en `50_excepciones_estructura.md`. |
+
+Quedan cuatro desvíos menores: documentos de `activa/` sin el prefijo `50_`. No se renombran: el paso 36 cita el contrato por su nombre, y los otros tres se citan en documentos ya cerrados.
+
+Bloque 6: la planilla `20261126_directorio_slep_total_comuna.xlsx` tiene su línea `!` en el bloque local del `.gitignore`. El fin de línea (`.gitattributes`) sigue pendiente y va en un cambio propio.

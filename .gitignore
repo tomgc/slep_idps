@@ -138,3 +138,5 @@ CLAUDE.md
 !20_insumos/auxiliares/
 20_insumos/auxiliares/*
 !20_insumos/auxiliares/20261229_postergaciones_traspaso_slep.csv
+# Directorio de SLEP por comuna de la DEP, ya versionado (bloque 6 de la ordenación, sesión 37)
+!20_insumos/auxiliares/20261126_directorio_slep_total_comuna.xlsx
