@@ -117,6 +117,11 @@ cat(sprintf("directorio: datos a %d-%d, %d comunas en julio de 2027\n", anio_dat
 # --- 4. sleps_chile.parquet ----------------------------------------------------------------
 S <- as.data.frame(arrow::read_parquet(here::here("40_salidas", "intermedios", "sleps_chile.parquet")))
 comprobar(!any(S$cod_com_rbd %in% corr$cod_com_rbd), "Catalogo: sin las comunas corregidas")
+# El catalogo guardado sale de las constantes que hoy tiene el paso 33: cambiar una sin
+# volver a correr el paso, o sin cambiar la regla, falla aqui. Se cuentan las comunas con
+# algun establecimiento publico en el directorio (la Antartica no tiene).
+vigentes <- pla$cod_com_rbd[traspaso_rama(am$anio, am$mes, anio_datos, mes_datos, en_curso) != "fuera"]
+comprobar(setequal(S$cod_com_rbd, intersect(vigentes, com[dep %in% c(1, 2, 6)])), "Catalogo: sus comunas son las de las constantes del paso 33")
 comp <- function(slep) {
   x <- S[S$nombre_slep == slep, ]
   c(length(unique(x$cod_com_rbd)), length(unique(x$rbd)))
