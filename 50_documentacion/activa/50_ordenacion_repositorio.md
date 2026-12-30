@@ -20,7 +20,7 @@ Este archivo apaga el gatillo de SETTINGS §1.2.2 punto 4bis: la ordenación del
 
 `00_escanear_proyecto.R` excluye además `node_modules`, `packrat`, `venv` (E-1) y `.quarto` (E-2), por POLITICA §7.2. Ninguna de esas carpetas existe: la foto da 32 carpetas y 350 archivos antes y después del cambio. `.claude/` y `.DS_Store` no se excluyen (ni POLITICA §7.2 ni SETTINGS §4.7.2 los nombran). `activa/encargos/` queda como está.
 
-## Bloques 5 y 6 (sesión 37, 2026-12-30)
+## Bloque 5, desvíos de estructura (sesión 37, 2026-12-30)
 
 El censo del kit daba 14 desvíos, 5 de ellos estructurales. Se resolvieron así:
 
@@ -33,4 +33,6 @@ El censo del kit daba 14 desvíos, 5 de ellos estructurales. Se resolvieron así
 
 Quedan cuatro desvíos menores: documentos de `activa/` sin el prefijo `50_`. No se renombran: el paso 36 cita el contrato por su nombre, y los otros tres se citan en documentos ya cerrados.
 
-Bloque 6: la planilla `20261126_directorio_slep_total_comuna.xlsx` tiene su línea `!` en el bloque local del `.gitignore`. El fin de línea (`.gitattributes`) sigue pendiente y va en un cambio propio.
+**Nombres de insumos.** Seis planillas estaban versionadas con mayúscula (`idps2M2024_*`, `idps6B2024_*`) y el paso 34 solo acepta minúsculas: en un clon limpio, el pipeline se detenía. Se renombraron, sin cambiar su contenido. Con eso corren los pasos 32 a 36, y los datos del motor salen idénticos. En `idps_largo.parquet` cambian 4.017 puntajes de 2017 a 2019, en 1,1 × 10⁻¹³ como máximo: es ruido numérico, y se conserva el archivo ya versionado.
+
+**El bloque 6 sigue pendiente.** Solo se resolvió una línea: la de `20261126_directorio_slep_total_comuna.xlsx` en el bloque local del `.gitignore`. El inventario de versionado del kit todavía marca archivos versionados que una regla ignora (los insumos y los intermedios), el motor de `40_salidas/` y las reglas heredadas por revisar. Va en un encargo propio, igual que el fin de línea (`.gitattributes`).
