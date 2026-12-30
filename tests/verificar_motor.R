@@ -48,8 +48,8 @@ source(here::here("tests", "verificar_motor_helpers.R"))
 # s37: cinco comunas que postergaron su traspaso salen de cuatro SLEP de 2027
 # (50_documentacion/activa/decisiones/20261229_decision_traspaso_slep.md).
 HASH_ESPERADO  <- "ea83f8f3f8b5107fbdd46260dcf6ae861e3d3f4a206cc4f1f12da3bd40a589d0"
-# Lo publicado espera a los productos hermanos (compuerta D-C1, misma decisión, §5).
-HASH_PUBLICADO <- "36b14fa161b10dd320ff6b9429d66dada3c29851a4405a1cb25a86f195e8a96d"
+# NULL: docs/index.html y 40_salidas/motor_idps.html son el mismo motor.
+HASH_PUBLICADO <- NULL
 
 args <- commandArgs(trailingOnly = TRUE)
 rutas <- if (length(args) > 0L) {

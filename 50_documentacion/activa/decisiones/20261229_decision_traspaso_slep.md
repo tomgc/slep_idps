@@ -53,7 +53,7 @@ Comparar solo el año daría por traspasadas en 2027 a las 20 comunas de julio, 
 - En el catálogo, los cuatro SLEP quedan con: Antofagasta, 2 comunas y 58 establecimientos (antes, 4 y 65); Valle Cachapoal, 6 y 50 (antes, 7 y 77); La Quebrada, 2 y 40 (antes, 3 y 58); Talagante, 4 y 28 (antes, 5 y 41). El selector del motor cuenta solo los que tienen datos: 49, 47, 37 y 26 (antes, 55, 71, 53 y 38).
 - En el motor, 58 establecimientos con datos dejan de tener SLEP y siguen como municipales de su comuna. Cambian los agregados de esos cuatro SLEP en toda la serie y sus resúmenes de «Avances y alertas». Todo lo demás queda igual.
 - **Compuerta de cartera:** ninguno de los tres productos publica este cambio hasta que los tres den el mismo conjunto: `2992 07719a36f9949145de8631d4b5ddd2dd`. Es la línea `catalogo` de `tests/test_traspaso_slep.R` (una línea `cod_slep cod_com_rbd rbd` por establecimiento de `sleps_chile.parquet`, ordenadas por bytes). Son 45 SLEP y 211 comunas; con traspaso 2027, 9 SLEP, 43 comunas y 655 establecimientos. El conjunto de los 9 SLEP que comparaba D-C1 ya no basta: es el mismo antes y después.
-- Mientras tanto, `40_salidas/motor_idps.html` trae el cambio y `docs/index.html`, no. `tests/verificar_motor.R` lo sabe (`HASH_PUBLICADO`). Al publicar, se copia el motor a `docs/index.html` y `HASH_PUBLICADO` vuelve a `NULL`, en el mismo commit.
+- **Publicado el 2026-12-30**, cuando los tres productos dieron ese resultado: `docs/index.html` es el mismo archivo que `40_salidas/motor_idps.html`, y `HASH_PUBLICADO` volvió a `NULL` en `tests/verificar_motor.R`.
 
 ## 6. Fuentes
 

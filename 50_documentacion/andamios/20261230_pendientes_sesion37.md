@@ -2,11 +2,7 @@
 
 ## Publicación del sitio
 
-Espera la condición común: los tres productos con el mismo catálogo (`2992 07719a36f9949145de8631d4b5ddd2dd`) y la revisión del titular. Ensayada en una copia el 2026-12-30. Va en un solo commit:
-
-1. Copiar `40_salidas/motor_idps.html` (md5 `2332536fb89b86e04f00a6be2b7699b6`) sobre `docs/index.html`.
-2. En `tests/verificar_motor.R`, `HASH_PUBLICADO <- NULL`, y retirar el comentario de la línea anterior.
-3. `Rscript tests/verificar_motor.R`: «todo cuadra», con los dos archivos iguales.
+Hecha el 2026-12-30, después de medir el mismo catálogo en los tres productos (`2992 07719a36f9949145de8631d4b5ddd2dd`) y con la revisión del titular. `docs/index.html` es el mismo archivo que `40_salidas/motor_idps.html` (md5 `2332536fb89b86e04f00a6be2b7699b6`).
 
 En el sitio cambian cuatro SLEP (Antofagasta, Valle Cachapoal, La Quebrada y Talagante), que quedan sin las cinco comunas que postergaron su traspaso: su composición, sus promedios en todos los años y sus textos de «Avances y alertas». Ninguna cifra de un establecimiento cambia.
 
