@@ -100,6 +100,30 @@ alertas_parrafo_cerrar <- function(p) {
   I(out)   # siempre arreglo en el JSON, aunque tenga un solo trozo
 }
 
+# --- Vigencia de los anios -------------------------------------------------------
+# ALERTAS_ULTIMA y ALERTAS_ANTERIOR se fijan a mano (D-S36-1). Cuando entra una
+# evaluacion nueva y nadie las cambia, la pestana seguiria diciendo «la ultima
+# evaluacion (2025)» junto a un motor que ya muestra la siguiente. Se detiene
+# aqui, antes de generar nada, y dice que hay que cambiar.
+alertas_vigencia <- function(P) {
+  ind <- P |>
+    dplyr::filter(.data$familia == "indicador", !is.na(.data$rbd),
+                  .data$grado %in% ALERTAS_GRADOS) |>
+    dplyr::distinct(.data$grado, .data$agno)
+  for (g in ALERTAS_GRADOS) {
+    del_dato <- utils::head(sort(as.integer(ind$agno[ind$grado == g]), decreasing = TRUE), 2L)
+    fijados  <- unname(c(ALERTAS_ULTIMA[g], ALERTAS_ANTERIOR[g]))
+    if (!identical(del_dato, fijados)) {
+      stop("[ALERTAS] ", g, ": las dos ultimas evaluaciones del dato son ",
+           paste(del_dato, collapse = " y "), ", y la pestana compara ",
+           paste(fijados, collapse = " y "),
+           ". Revisa ALERTAS_ULTIMA y ALERTAS_ANTERIOR (10_utils/10_alertas.R) y ",
+           "las cifras aprobadas de tests/test_alertas.R.", call. = FALSE)
+    }
+  }
+  invisible(TRUE)
+}
+
 # --- Clasificacion por fila ------------------------------------------------------
 # P: idps_largo (todas las familias); devuelve una fila por establecimiento y
 # grado con dato en la ultima evaluacion del grado.
@@ -112,6 +136,7 @@ alertas_parrafo_cerrar <- function(p) {
 #   GSE de los cuatro indicadores, en el orden del catalogo, separados por «|».
 #   k: clase de la fila (NA si no tiene avance ni alerta).
 alertas_filas <- function(P) {
+  alertas_vigencia(P)
   ind <- P |>
     dplyr::filter(.data$familia == "indicador", !is.na(.data$rbd),
                   .data$grado %in% ALERTAS_GRADOS) |>

@@ -21,6 +21,8 @@
 
 La pestaña lleva **solo 4° básico y 2° medio**, los grados del motor (`GRADOS_MOTOR`), para que toda fila abra la ficha del establecimiento en su grado. Última evaluación: 2025 en los dos; evaluación anterior: 2024 en los dos. El lienzo aprobado en la sesión 35 incluía 6° y 8° básico; el titular lo acotó el 2026-12-18 al ver que el motor no muestra esos grados. Ampliar el motor a 6° y 8° básico es otra decisión, que cambiaría `GRADOS_MOTOR` y todas las vistas.
 
+**Guarda de los años (2026-12-30).** Los años se fijan a mano. Si el dato trae una evaluación más nueva, `alertas_vigencia()` detiene el paso 35 antes de escribir el motor y dice qué constantes cambiar. Así la pestaña no sigue diciendo «la última evaluación (2025)» junto a un motor que ya muestra la siguiente.
+
 Constantes: `ALERTAS_GRADOS`, `ALERTAS_ULTIMA`, `ALERTAS_ANTERIOR`, `ALERTAS_NIVEL`, `ALERTAS_CRITICA`, `ALERTAS_ALTA_MIN`, `ALERTAS_AVANCE_MIN` y `ALERTAS_MAX_COMUNAS`, en `10_utils/10_alertas.R`.
 
 ## 3. Unidad, niveles y cambio (D-S35-C)

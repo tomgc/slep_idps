@@ -122,6 +122,13 @@ cat(sprintf("textos: %d casos, %d fallas\n", length(casos), sum(startsWith(falla
 P   <- arrow::read_parquet(here::here("40_salidas", "intermedios", "idps_largo.parquet"))
 SLE <- arrow::read_parquet(here::here("40_salidas", "intermedios", "sleps_chile.parquet"))
 cc  <- unique(SLE$rbd[SLE$nombre_slep == "Costa Central"])
+# Vigencia: con el dato de hoy pasa; con una evaluacion mas nueva, se detiene.
+comprobar(isTRUE(tryCatch(alertas_vigencia(P), error = function(e) FALSE)), "Vigencia: los anios fijados son los del dato")
+nueva <- P[P$familia == "indicador" & P$grado == "4b" & P$agno == ALERTAS_ULTIMA["4b"], , drop = FALSE]
+nueva$agno <- nueva$agno + 1L
+aviso <- tryCatch({ alertas_filas(rbind(P, nueva)); "" }, error = conditionMessage)
+comprobar(grepl(as.character(ALERTAS_ULTIMA["4b"] + 1L), aviso, fixed = TRUE) && grepl("ALERTAS_ULTIMA", aviso, fixed = TRUE),
+          "Vigencia: una evaluacion nueva detiene la generacion y dice que cambiar")
 f   <- alertas_filas(P)
 fcc <- f[f$rbd %in% cc, , drop = FALSE]
 k_cc <- as.integer(table(factor(fcc$k, levels = ALERTAS_CLASES)))
