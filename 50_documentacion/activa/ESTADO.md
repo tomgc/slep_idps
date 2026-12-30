@@ -3,21 +3,21 @@ slug: slep_idps
 nombre_real: Motor de comparación interactivo de los Indicadores de Desarrollo Personal y Social (IDPS)
 categoria: activo
 semaforo: activo
-sesion_actual: v35
-ultima_actividad: 2026-12-29
+sesion_actual: v36
+ultima_actividad: 2026-12-30
 maneja_sensibles: false
-tipo_pendiente: deuda_heredada
-sesion_abierta: true
+tipo_pendiente: deuda_tecnica
+sesion_abierta: false
 maquina: estacion_windows
-commit_cierre: bf7c50a
-traspaso_vigente: traspaso_cierre_v35.md
+commit_cierre: c138bc3
+traspaso_vigente: traspaso_cierre_v36.md
 cierre_incompleto: no
-insumos_verificados: 2026-10-07
+insumos_verificados: 2026-12-30
 ventana_insumos: ./20_insumos
 ---
 ## En que vamos
-La sesión 36 publicó la pestaña «Avances y alertas» con las reglas y los textos en R y su prueba, solo para 4° básico y 2° medio, y aplicó al motor la regla de los porcentajes sin espacio antes del signo. El salto de 4° básico en Costa Central quedó medido y explicado antes de publicar. Al cierre se revisó el año de traspaso SLEP de 2027: cuatro SLEP agrupan hoy 5 comunas que postergaron su traspaso, pendiente de decisión.
+La sesión 37 sacó de cuatro SLEP a las cinco comunas que postergaron su traspaso, con la misma regla y el mismo archivo que los otros dos productos SIMCE, y el sitio quedó publicado. Ninguna cifra de un establecimiento cambió. El pipeline corre desde una copia limpia, salvo el paso 31, que necesita un directorio con RUT que no está en el repositorio.
 ## Proximo paso
-Recibir la revisión del titular de la pestaña publicada y su prueba en Safari de iPhone, y corregir en un encargo lo que salga; decidir y encargar la corrección del año de traspaso de 2027 (pendiente 7).
+Leer el directorio de establecimientos desde el espacio común de bases, en reemplazo del paso 31, para que el pipeline completo corra en cualquier máquina del equipo.
 ## Bloqueantes
 - ninguno
