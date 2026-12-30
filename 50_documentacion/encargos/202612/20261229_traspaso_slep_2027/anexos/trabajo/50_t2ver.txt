@@ -1,0 +1,12 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+[OK]    regla de anclas: 16 celdas, 2 niveles, 4 años (2014, 2018, 2024, 2025), 4 indicadores, 6 con sigdifgru nulo
+[OK]    docs/index.html · hash §8.2 36b14fa161b10dd320ff6b9429d66dada3c29851a4405a1cb25a86f195e8a96d (= esperado)
+[OK]    docs/index.html · celdas ancla 16/16 iguales al parquet (puntaje, difgru, sigdifgru)
+[OK]    docs/index.html · red: 0 src="http, 0 href="http, 0 text/babel
+[OK]    docs/index.html · fuentes: 8 caras, 0 con salto o espacio, 0 con firma inválida
+[OK]    40_salidas/motor_idps.html · hash §8.2 ea83f8f3f8b5107fbdd46260dcf6ae861e3d3f4a206cc4f1f12da3bd40a589d0 (= esperado)
+[OK]    40_salidas/motor_idps.html · celdas ancla 16/16 iguales al parquet (puntaje, difgru, sigdifgru)
+[OK]    40_salidas/motor_idps.html · red: 0 src="http, 0 href="http, 0 text/babel
+[OK]    40_salidas/motor_idps.html · fuentes: 8 caras, 0 con salto o espacio, 0 con firma inválida
+[INFO]  docs/index.html y 40_salidas/motor_idps.html: distintos, md5 c2a9225cdc554ef7df87ba0f98e0843c y 2332536fb89b86e04f00a6be2b7699b6
+verificar_motor: todo cuadra
