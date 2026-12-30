@@ -15,7 +15,7 @@
 > anteriores; un error se corrige con una entrada nueva. La numeración global es
 > permanente y no se reinicia.
 >
-> **Versión:** consolidado a v35 (2026-12-29). **Total reconciliado: 213 cambios.**
+> **Versión:** consolidado a v36 (2026-12-30). **Total reconciliado: 219 cambios.**
 
 ---
 
@@ -80,7 +80,8 @@ distinguibles que el titular pidió, no como cada commit técnico.
 | 34 | v33 | 8 | 194–201 | Opus 5.5 | Atrás y posición por vista, cabecera con el logo del servicio, fuentes de marca que cargan, gobCL Bold y verificador de fuentes, todo desplegado |
 | 35 | v34 | 6 | 202–207 | Opus 5.5 | Filtro SLEP D-C1 publicado, ficha con paso hacia adelante y criterios, orientación y lienzo de «Avances y alertas» |
 | 36 | v35 | 6 | 208–213 | Opus 5.5 | Salto de 4° básico medido, pestaña «Avances y alertas» publicada con reglas en R y porcentajes sin espacio |
-| **Total** | | **213** | **1–213** | | |
+| 37 | v36 | 6 | 214–219 | Opus 5.6 | Cinco comunas que postergaron su traspaso fuera de sus SLEP, con la misma regla en los tres productos, sitio publicado y pipeline desde una copia limpia |
+| **Total** | | **219** | **1–219** | | |
 
 > **Nota de reconciliación A22 (sesión 14):** las sesiones 1–9 mantuvieron
 > numeración global verificable y taxonomía recalculada en cada cierre (total 83
@@ -94,7 +95,7 @@ distinguibles que el titular pidió, no como cada commit técnico.
 
 ---
 
-## Clasificación temática (actualizada a v35, sobre 213 cambios)
+## Clasificación temática (actualizada a v36, sobre 219 cambios)
 
 > Taxonomía orgánica heredada de v09 (10 categorías), con dos categorías nuevas
 > que emergen al consolidar v10–v14. Categorías mutuamente excluyentes por
@@ -105,16 +106,16 @@ distinguibles que el titular pidió, no como cada commit técnico.
 |---|---|---|---|
 | Infraestructura y scaffold | 5 | 2% | Estructura canónica, stubs, git, repo remoto, orquestador run_all |
 | Gobernanza de datos | 6 | 3% | Verificación sensibilidad, decisión Rama A, depuración directorio, ignore, gitignore inventarios scratch |
-| Visualización / diseño — motor base/datos | 14 | 7% | Prototipo, motor base, nacional, GSE eje, drill-down, estética, radares, evolución, EntityModal |
-| Visualización / diseño — rediseño UI | 74 | 35% | Rediseño 3 pantallas, auditoría de fidelidad, lote de corrección, barras vista histórica, pestaña SLEP, rampa de niveles + separador de dimensión (P-PALETA-v2), tanda s19 de 9 ítems UI/UX del motor (#111–119: ancla GSE primaria, signo %, definición abierta, techo 100, realce año vigente, media móvil, grados por EE, modal multiselección, botón comparador), lote UI directo s20 (#121–130: leyenda redundante, comunas por SLEP, nivel seleccionado, nombre completo rcard, definición estática, leyenda subdim, preliminar/significancia, comparador nombre/Territorio), s21 (#131–133: polígono GSE en el radar, texto del bloque azul, leyenda duplicada), s22 (#135–140: alto de barras, leyenda media móvil, tope comparador 4→10, color sin-diferencia, señalética sigdif temporal, etiqueta externa segmentos finos) y s23 (#142–144: anclas del indicador en una fila, etiquetas del radar sin colisión, eliminación del rótulo "Mirada integral") y s25 (#145–147: valor de la media móvil en la vista histórica, distancia vs GSE en el tooltip de indicador, señalética «·» para años históricos sin comparación publicada) |
+| Visualización / diseño — motor base/datos | 14 | 6% | Prototipo, motor base, nacional, GSE eje, drill-down, estética, radares, evolución, EntityModal |
+| Visualización / diseño — rediseño UI | 74 | 34% | Rediseño 3 pantallas, auditoría de fidelidad, lote de corrección, barras vista histórica, pestaña SLEP, rampa de niveles + separador de dimensión (P-PALETA-v2), tanda s19 de 9 ítems UI/UX del motor (#111–119: ancla GSE primaria, signo %, definición abierta, techo 100, realce año vigente, media móvil, grados por EE, modal multiselección, botón comparador), lote UI directo s20 (#121–130: leyenda redundante, comunas por SLEP, nivel seleccionado, nombre completo rcard, definición estática, leyenda subdim, preliminar/significancia, comparador nombre/Territorio), s21 (#131–133: polígono GSE en el radar, texto del bloque azul, leyenda duplicada), s22 (#135–140: alto de barras, leyenda media móvil, tope comparador 4→10, color sin-diferencia, señalética sigdif temporal, etiqueta externa segmentos finos) y s23 (#142–144: anclas del indicador en una fila, etiquetas del radar sin colisión, eliminación del rótulo "Mirada integral") y s25 (#145–147: valor de la media móvil en la vista histórica, distancia vs GSE en el tooltip de indicador, señalética «·» para años históricos sin comparación publicada) |
 | Perfilado / exploración de datos | 4 | 2% | Censo, mapa de cobertura, lectura utils madre, diagnóstico P4 |
-| Limpieza / deuda técnica | 23 | 11% | P1-P2, commits atómicos, consolidación 20_insumos, gobernanza s5, fix encoding, higiene andamios, renombrado de glosas, snapshot escáner, reorganización del directorio (P-ORG), consolidación del backlog a v16/107 (#108), tokenización tipográfica a 7 tokens --fs-* (P-TIPOGRAFIA, #120, s20), jerarquía `.axis-lab.b` por peso (#134, s22, cierra REVISAR s20) |
+| Limpieza / deuda técnica | 25 | 11% | P1-P2, commits atómicos, consolidación 20_insumos, gobernanza s5, fix encoding, higiene andamios, renombrado de glosas, snapshot escáner, reorganización del directorio (P-ORG), consolidación del backlog a v16/107 (#108), tokenización tipográfica a 7 tokens --fs-* (P-TIPOGRAFIA, #120, s20), jerarquía `.axis-lab.b` por peso (#134, s22, cierra REVISAR s20) |
 | Documentación conceptual / contenido | 11 | 5% | Corpus dual IDPS, niveles por ciclo, reconciliación, serialización de textos de nivel, P-meta, texto "qué refleja un puntaje alto" por indicador (#141, s22, nivel indicador desde el corpus) |
-| Pipeline / motor (código productivo) | 13 | 6% | Catálogos (33), lectura/normalización (34), exposición anio_traspaso (35), carga histórica 2014–2019, serie histórica server-side |
-| Saneamiento / calidad de datos de presentación | 25 | 12% | Auditoría FASE I, correcciones H1-H8, tildes, dependencia vigente, saneamiento de nombres, bugfix dedup de establecimientos por RBD (#93, s12) |
+| Pipeline / motor (código productivo) | 15 | 7% | Catálogos (33), lectura/normalización (34), exposición anio_traspaso (35), carga histórica 2014–2019, serie histórica server-side |
+| Saneamiento / calidad de datos de presentación | 26 | 12% | Auditoría FASE I, correcciones H1-H8, tildes, dependencia vigente, saneamiento de nombres, bugfix dedup de establecimientos por RBD (#93, s12) |
 | Deploy / publicación | 9 | 4% | Deploy Pages inicial, republicaciones, verificación byte a byte docs/, deploys s9–s14 |
 | Verificación / auditoría (independiente) | 11 | 5% | Auditoría de integración histórica, censo de valores, fidelidad censal del build, auditoría de decimales nativos |
-| Decisión / gobernanza de producto | 7 | 3% | Decisión de ponderación, decisión H-FID-2 (dependencia vigente), decisión de paleta del folleto |
+| Decisión / gobernanza de producto | 8 | 4% | Decisión de ponderación, decisión H-FID-2 (dependencia vigente), decisión de paleta del folleto |
 | Documentación de proyecto (suite/política) | 4 | 2% | Suite `suitedoc` (4 HTML, v14) + P-DOC-RENDER (HTML autocontenidos + tema versionado, v15) + saneamiento del paquete `suitedoc` con inlining offline integrado (#109, v17) + regeneración de la suite como 4 standalone offline y retiro de `inline_suite.R` (#110, v17) |
 | Exportación de datos | 7 | 3% | sacar del motor, como archivo, lo que la pantalla ya dibuja, para que el equipo lo abra fuera de la herramienta. Ejemplo del proyecto: #154, CSV del comparador con los filtros vigentes, en formato Excel español. Se crea porque las tres entradas no son presentación (no cambian lo que se ve) ni pipeline (no tocan el dato), y meterlas en "Visualización / diseño — rediseño UI" habría engordado la categoría que ya está en observación por umbral con entradas que no son suyas. |
 
@@ -284,6 +285,13 @@ mockups y la decisión de contraste.
 - **#211** — **Leyenda alineada sobre la tinta y marcas en cajas de 30 px** (D-S36-5): el hueco entre la tinta de los títulos y cada borde es el mismo, y los textos de las dos filas empiezan en la misma columna.
 - **#212** — **Nada de la pestaña sale de su contenedor**: leyenda que se ajusta bajo 1.240 y 900 px, etiqueta «Sin comparación» y marcador dentro del párrafo, medido entre 360 y 1.920 px.
 - **#213** — **Porcentajes sin espacio antes del signo** en la pestaña y en los textos de las barras, con la prueba de alertas rechazando la forma vieja (regla canónica del titular del 2026-12-18).
+- **Sesión 37** (2026-12-29 / 2026-12-30): cambios **214–219** (detalle en v36 §4 y en el expediente de `50_documentacion/encargos/202612/`; cubre el encargo `20261229_traspaso_slep_2027`, sin traspaso intermedio). Cinco comunas que postergaron su traspaso fuera de sus SLEP, con la misma regla en los tres productos, sitio publicado y pipeline desde una copia limpia:
+- **#214** — **Cinco comunas que postergaron su traspaso salen de sus SLEP** (Mejillones, Sierra Gorda, Rengo, Ñuñoa y Peñaflor), con un archivo de postergaciones común a los tres productos SIMCE y la planilla oficial intacta; cambian cuatro SLEP y ninguna cifra de un establecimiento. Resuelve el pendiente 7 de v35.
+- **#215** — **Regla de traspaso con año y mes, contrastada con el directorio**: el catálogo se detiene si la dependencia de alguna comuna contradice la regla, para que los traspasos de julio de 2027 no se den por hechos antes de tiempo.
+- **#216** — **Guarda de los años de «Avances y alertas»**: el motor no se construye si el dato trae una evaluación más nueva que la que nombran los textos, y dice qué constantes cambiar.
+- **#217** — **El catálogo de SLEP llega hasta el año en curso, 2027**, y no hasta el siguiente (decisión del titular del 2026-12-30, común a los tres productos): los SLEP de 2028 entran cuando empiece ese año.
+- **#218** — **Repositorio en orden y `renv` sin avisos**: excepciones de estructura declaradas, prototipo del radar en andamios y los anexos de los encargos fuera de la revisión de dependencias. Resuelve parte del pendiente 3 de v35.
+- **#219** — **El pipeline corre desde una copia limpia, del paso 32 al 36**: seis planillas con mayúscula en el nombre detenían el paso 34; se renombraron sin cambiar su contenido.
 
 
 ---
@@ -599,3 +607,14 @@ mockups y la decisión de contraste.
 - **Reclasificaciones:** ninguna.
 - **Lectura:** La sesión convierte en código la sección común de alertas decidida en la sesión 35, con las reglas en R y su prueba, y suma dos entradas de calidad de presentación.
 - **Verificación de cuadre (cuatro totales):** suma de la columna N° de la tabla temática = **213** (5+6+14+74+4+23+11+13+25+9+11+7+4+7); correlativo global (detalle cronológico, último #213) = **213**; fila Total del resumen estadístico = **213**; encabezado del archivo = v35/**213**. Los cuatro cuadran. Suma de porcentajes redondeados: 100%.
+
+## Delta del backlog (consolidación v36)
+
+> Integra **s37** (sesión 37; un encargo autónomo bajo un solo traspaso, v36, sin traspaso intermedio: `20261229_traspaso_slep_2027`). Verificado contra el detalle cronológico (último #213 a v35). Octavo cierre instrumentado del repositorio (`cierre_sesion_autonomo_cc_v21.md`).
+
+- **s37: +6 entradas** (214–219). Foco: Cinco comunas que postergaron su traspaso fuera de sus SLEP, con la misma regla en los tres productos, sitio publicado y pipeline desde una copia limpia. Total 213 → **219**.
+- **Clasificación (reparto de autoría):** #214 → "Saneamiento / calidad de datos de presentación"; #215 → "Pipeline / motor (código productivo)"; #216 → "Pipeline / motor (código productivo)"; #217 → "Decisión / gobernanza de producto"; #218 → "Limpieza / deuda técnica"; #219 → "Limpieza / deuda técnica". "Saneamiento / calidad de datos de presentación" 25 → **26**; "Pipeline / motor (código productivo)" 13 → **15**; "Decisión / gobernanza de producto" 7 → **8**; "Limpieza / deuda técnica" 23 → **25**.
+- **Categorías nuevas:** ninguna.
+- **Reclasificaciones:** ninguna.
+- **Lectura:** La sesión corrige qué comunas forman cada SLEP y deja esa regla igual en los tres productos SIMCE. Lo demás es prevención: guardas que detienen el pipeline ante un año atrasado y un repositorio que vuelve a correr fuera de la máquina donde se creó.
+- **Verificación de cuadre (cuatro totales):** suma de la columna N° de la tabla temática = **219** (5+6+14+74+4+25+11+15+26+9+11+8+4+7); correlativo global (detalle cronológico, último #219) = **219**; fila Total del resumen estadístico = **219**; encabezado del archivo = v36/**219**. Los cuatro cuadran. Suma de porcentajes redondeados: 100%.
