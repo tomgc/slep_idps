@@ -30,12 +30,13 @@ comprobar <- function(cond, que) {
 detiene <- function(expr) tryCatch({ force(expr); "" }, error = conditionMessage)
 
 # --- 1. Reglas con casos armados a mano ----------------------------------------------
-rama <- function(anio, mes, datos = c(2025L, 7L), en_curso = 2026L) {
+rama <- function(anio, mes, datos = c(2025L, 7L), en_curso = 2027L) {
   traspaso_rama(anio, mes, datos[1], datos[2], en_curso)
 }
 comprobar(identical(rama(c(2018L, 2025L, 2025L), c(7L, 1L, 7L)), rep("traspasada", 3)), "Rama: hasta julio de 2025, traspasadas")
 comprobar(identical(rama(c(2026L, 2027L, 2027L), c(1L, 1L, 7L)), rep("prospectiva", 3)), "Rama: 2026 y 2027, prospectivas")
-comprobar(identical(rama(c(2028L, 2035L), c(1L, 1L)), rep("fuera", 2)), "Rama: 2028 y 2035, fuera en 2026")
+comprobar(identical(rama(c(2028L, 2035L), c(1L, 1L)), rep("fuera", 2)), "Rama: 2028 y 2035, fuera en 2027")
+comprobar(identical(rama(2028L, 1L, en_curso = 2028L), "prospectiva"), "Rama: 2028, prospectiva en 2028")
 comprobar(identical(rama(c(2027L, 2027L, 2035L), c(1L, 7L, 1L), datos = c(2027L, 4L), en_curso = 2027L),
                     c("traspasada", "prospectiva", "fuera")), "Rama: al 30 de abril de 2027, julio sigue municipal")
 
@@ -106,10 +107,11 @@ comprobar(detiene(traspaso_comprobar_dependencia(dep27, com, trasp(2027L, 4L, 20
 comprobar(grepl("20 comunas dadas por traspasadas", detiene(traspaso_comprobar_dependencia(dep27, com, trasp(2027L, 12L, 2027L))), fixed = TRUE),
           "2027: comparar solo el anio se detiene, por las 20 comunas de julio")
 comprobar(!any(corr$cod_com_rbd %in% trasp(2027L, 4L, 2027L)), "2027: las comunas postergadas no estan entre las traspasadas")
-# Con el anio en curso en 2027 entran los SLEP de 2028: ninguno queda con dos anios.
-entra <- traspaso_rama(am$anio, am$mes, anio_datos, mes_datos, 2027L) == "prospectiva"
-comprobar(all(tapply(am$anio[entra], pla$cod_slep[entra], function(a) length(unique(a))) == 1L),
-          "2027: con ANIO_EN_CURSO en 2027 ningun SLEP queda con dos anios")
+# Los SLEP de 2028 entran cuando el anio en curso sea 2028, y ninguno queda con dos anios.
+entra <- function(curso) traspaso_rama(am$anio, am$mes, anio_datos, mes_datos, curso) == "prospectiva"
+comprobar(!any(am$anio[entra(2027L)] > 2027L) && any(am$anio[entra(2028L)] == 2028L), "2028: entra con ANIO_EN_CURSO en 2028, no antes")
+comprobar(all(tapply(am$anio[entra(2028L)], pla$cod_slep[entra(2028L)], function(a) length(unique(a))) == 1L),
+          "2028: con ANIO_EN_CURSO en 2028 ningun SLEP queda con dos anios")
 cat(sprintf("directorio: datos a %d-%d, %d comunas en julio de 2027\n", anio_datos, mes_datos, length(julio)))
 
 # --- 4. sleps_chile.parquet ----------------------------------------------------------------

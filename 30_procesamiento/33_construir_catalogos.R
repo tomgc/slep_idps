@@ -53,9 +53,10 @@ ANIO_DATOS_VIGENTE <- 2025L
 MES_DATOS_VIGENTE  <- 7L
 
 # Anio en curso: gobierna la rama prospectiva (SLEP que asumen la educacion
-# hasta el anio siguiente, con sus establecimientos aun en COD_DEPE 1 o 2).
-# Constante con nombre, no la fecha del sistema: se actualiza a mano cada anio.
-ANIO_EN_CURSO <- 2026L
+# hasta este anio, con sus establecimientos aun en COD_DEPE 1 o 2). Los de un anio
+# posterior no se muestran (decision 20261229_decision_traspaso_slep.md, seccion 1).
+# Constante con nombre, no la fecha del sistema: se actualiza a mano cada enero.
+ANIO_EN_CURSO <- 2027L
 if (as.integer(format(Sys.Date(), "%Y")) != ANIO_EN_CURSO) {
   warning(sprintf("ANIO_EN_CURSO = %d, pero el anio del sistema es %s: revisa la constante.",
                   ANIO_EN_CURSO, format(Sys.Date(), "%Y")), call. = FALSE)
@@ -164,7 +165,7 @@ rama <- traspaso_rama(am$anio, am$mes, ANIO_DATOS_VIGENTE, MES_DATOS_VIGENTE, AN
 # refleja el directorio.
 comunas_traspasadas  <- df_slep_comunas$cod_com_rbd[rama == "traspasada"]
 # Rama prospectiva: COD_DEPE 1 o 2 en comunas con traspaso posterior a ese mes y
-# no posterior al anio siguiente al anio en curso.
+# no posterior al anio en curso.
 comunas_prospectivas <- df_slep_comunas$cod_com_rbd[rama == "prospectiva"]
 
 df_dir_vigente <- df_dir |>

@@ -72,11 +72,12 @@ traspaso_corregir <- function(cod_com, cod_slep, agno_mes, corr) {
 # Rama de cada comuna, con anio y mes.
 #   anio_datos, mes_datos: hasta que anio y mes la dependencia del directorio de
 #     establecimientos refleja los traspasos (ver traspaso_comprobar_dependencia()).
-#   anio_en_curso: la rama prospectiva llega hasta el anio siguiente.
+#   anio_en_curso: la rama prospectiva llega hasta ese anio, incluido. Un traspaso de un
+#     anio posterior no se muestra: todavia puede postergarse por decreto.
 # Devuelve «traspasada», «prospectiva» o «fuera».
 traspaso_rama <- function(anio, mes, anio_datos, mes_datos, anio_en_curso) {
   traspasada <- anio < anio_datos | (anio == anio_datos & mes <= mes_datos)
-  ifelse(traspasada, "traspasada", ifelse(anio <= anio_en_curso + 1L, "prospectiva", "fuera"))
+  ifelse(traspasada, "traspasada", ifelse(anio <= anio_en_curso, "prospectiva", "fuera"))
 }
 
 # El directorio de establecimientos es quien dice si una comuna ya fue traspasada:
